@@ -1,0 +1,2 @@
+createSrcSidebar('[["journey_to_the_west",["",[["chapters",[],["chapter_001.rs","mod.rs"]],["world",[],["characters.rs","mod.rs","tribulations.rs"]]],["lib.rs"]]]]');
+//{"start":19,"fragment_lengths":[143]}
