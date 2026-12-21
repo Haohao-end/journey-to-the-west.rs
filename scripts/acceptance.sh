@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# Journey to the West.rs 验收脚本
+# Acceptance script for Journey to the West.rs
 #
-# 用法：
+# Usage:
 #   bash scripts/acceptance.sh
 #   bash scripts/acceptance.sh --full
 #   bash scripts/acceptance.sh --full --base <SHA>
 #
-# 输出目录：$HOME/.journey-to-the-west-qa/<UTC时间戳>/
+# Output directory: $HOME/.journey-to-the-west-qa/<UTC timestamp>/
 
 set -uo pipefail
 
@@ -23,34 +23,33 @@ while [[ $# -gt 0 ]]; do
     --base)
       shift
       if [[ $# -eq 0 ]]; then
-        echo "缺少 base SHA" >&2
+        echo "ERROR: missing base SHA" >&2
         exit 2
       fi
       BASE_SHA="$1"
       shift
       ;;
     *)
-      echo "未知参数：$1" >&2
+      echo "Unknown parameter: $1" >&2
       exit 2
       ;;
   esac
 done
 
-# 确保 clippy / rustfmt 可用（CI 同配置）。
+# Ensure cargo / clippy / rustfmt are available (same as CI).
+export PATH="$HOME/.cargo/bin:$PATH"
 if ! command -v cargo &>/dev/null; then
-  echo "错误：cargo 未安装" >&2
+  echo "ERROR: cargo not installed" >&2
   exit 1
 fi
-
-export PATH="$HOME/.cargo/bin:$PATH"
 
 TS="$(date +%s%3N 2>/dev/null || date +%s)"
 OUT="$HOME/.journey-to-the-west-qa/${TS}"
 mkdir -p "$OUT"
 
-# 记录环境信息。
+# Record environment information.
 {
-  echo "== 环境 =="
+  echo "== Environment =="
   echo "ROOT=$ROOT"
   pwd
   echo "--- git status --short (untracked only) ---"
@@ -64,40 +63,40 @@ mkdir -p "$OUT"
   echo "--- rustc/cargo ---"
   rustc --version
   cargo --version
-  echo "--- 工具链组件 ---"
+  echo "--- toolchain components ---"
   rustup component list --installed 2>/dev/null | grep -E "clippy|rustfmt" || true
 } > "$OUT/GIT_STATUS.txt" 2>&1
 
 echo "OUT=$OUT"
 
 # --------------------------------------------------------------
-# A. 原著完整性
+# A. Original text integrity
 # --------------------------------------------------------------
 {
-  echo "== 原著完整性 =="
+  echo "== Original text =="
   ORIG="original/pg23962.txt"
   if [[ ! -f "$ORIG" ]]; then
-    echo "ERROR: 原著文件缺失 $ORIG"
+    echo "ERROR: original file missing $ORIG"
     exit 1
   fi
   echo "SHA256:"
   shasum -a 256 "$ORIG"
   echo "LINES: $(wc -l < "$ORIG")"
-  echo "--- 第1回 ---"
+  echo "--- Chapter 1 ---"
   grep -n "第一回" "$ORIG" | head -2
-  echo "--- 第100回 ---"
-  grep -n "第一"第一〇〇回" "$ORIG" | head -2
-  echo "--- 中文回目计数 ---"
+  echo "--- Chapter 100 ---"
+  grep -n "第一〇〇回" "$ORIG" | head -2
+  echo "--- Chinese chapter heading count ---"
   grep -c "^第[一二三四五六七八九十]回" "$ORIG" || true
-  echo "--- 第1回标题内容 ---"
+  echo "--- Chapter 1 heading content ---"
   grep -n "靈根育孕" "$ORIG" | head -2
 } > "$OUT/ORIGINAL.txt" 2>&1
 
 # --------------------------------------------------------------
-# B. 文学版完整性（文件存在性 + 占位符 + 字数）
+# B. Literary version integrity (files + placeholder + char count)
 # --------------------------------------------------------------
 {
-  echo "== 文学版完整性 =="
+  echo "== Literary version =="
   LIT_COUNT=0
   MISSING=()
   PLACEHOLDER=()
@@ -108,13 +107,13 @@ echo "OUT=$OUT"
       continue
     fi
     LIT_COUNT=$((LIT_COUNT + 1))
-    # 占位符检测。
+    # Placeholder detection.
     if grep -q "占位\|placeholder\|TODO\|XXX" "$f"; then
       PLACEHOLDER+=("$f")
     fi
-    # 字数。
+    # Char count.
     wc=$(wc -m < "$f" | tr -d ' ')
-    echo "chapter_${i}: ${wc} 字符"
+    echo "chapter_${i}: ${wc} chars"
   done
   echo "LITERARY_CHAPTERS=$LIT_COUNT"
   if [[ ${#MISSING[@]} -gt 0 ]]; then
@@ -126,39 +125,39 @@ echo "OUT=$OUT"
 } > "$OUT/LITERARY_REVIEW.md" 2>&1
 
 # --------------------------------------------------------------
-# C. Rust源码完整性（真实章节注册情况 + 未实现路径）
+# C. Rust source completeness (registered chapters + missing paths)
 # --------------------------------------------------------------
 {
-  echo "== Rust源码完整性 =="
-  echo "--- chapters 目录文件 ---"
+  echo "== Rust source =="
+  echo "--- chapters directory ---"
   ls src/chapters/
-  echo "--- chapters 注册章节数 ---"
+  echo "--- registered chapter count in mod.rs ---"
   grep -c "pub mod chapter_" src/chapters/mod.rs || true
-  echo "--- 章节 run 匹配分支数 ---"
+  echo "--- run matching branches ---"
   grep -c "=> chapter_0" src/chapters/mod.rs || true
-  echo "--- 未实现章节（无对应 run_chapter）---"
-  # 列出 src/chapters/ 下所有 rs 文件。
+  echo "--- unimplemented chapters (no run_chapter) ---"
+  # List all rs files under src/chapters/.
   for f in src/chapters/chapter_*.rs; do
     num="${f##*chapter_}"
     num="${num%.rs}"
     echo "chapter_${num}"
   done
-  echo "--- 空实现 / todo! / unimplemented! 检测 ---"
+  echo "--- empty impl / todo! / unimplemented! detection ---"
   grep -rn "todo!\|unimplemented!\|// .*占位" src/chapters/ 2>/dev/null || true
-  echo "--- unsafe 检测 ---"
+  echo "--- unsafe detection ---"
   grep -rn "unsafe" src/ 2>/dev/null || true
-  echo "--- Chapter 1 是否有真实逻辑（非空） ---"
+  echo "--- Chapter 1 has real logic (non-empty) ---"
   if [[ -f "src/chapters/chapter_001.rs" ]]; then
     lines=$(wc -l < src/chapters/chapter_001.rs)
-    echo "chapter_001.rs 行数: $lines"
+    echo "chapter_001.rs lines: $lines"
   fi
 } > "$OUT/RUST_REVIEW.md" 2>&1
 
 # --------------------------------------------------------------
-# D. 工程验收（fmt / clippy / test / doc / build / run）
+# D. Engineering acceptance (fmt / clippy / test / doc / build / run)
 # --------------------------------------------------------------
 {
-  echo "== 工程验收 =="
+  echo "== Engineering acceptance =="
 
   # 1) cargo fmt
   echo "--- cargo fmt --all -- --check ---"
@@ -180,7 +179,7 @@ echo "OUT=$OUT"
   echo "--- cargo test --all-targets --all-features ---"
   cargo test --all-targets --all-features > "$OUT/TESTS.log" 2>&1
   if grep -q "test result: ok" "$OUT/TESTS.log"; then
-    echo "PASS (test result: ok)"
+    echo "PASS"
     grep "test result" "$OUT/TESTS.log"
   else
     echo "FAIL"
@@ -204,34 +203,34 @@ echo "OUT=$OUT"
   fi
 
   # 6) cargo run -- --all
-  #  未实现章节存在时必然失败；全部实现后应成功。
+  #  Must fail when unimplemented chapters exist; must succeed after all are implemented.
   echo "--- cargo run --release -- --all ---"
   if cargo run --release -- --all; then
     echo "PASS"
   else
-    echo "FAIL (未实现章节存在 / 剧情失败)"
+    echo "FAIL"
   fi
 } > "$OUT/COMMANDS.log" 2>&1
 
 # --------------------------------------------------------------
-# E. 章节连续性 & 劫难核验（若章节已实现，则执行）
+# E. Chapter continuity & tribulation verification (if chapters exist)
 # --------------------------------------------------------------
 {
-  echo "== 章节连续性 =="
-  echo "当前已实现章节：$(ls src/chapters/chapter_*.rs | wc -l | tr -d ' ')"
-  echo "当前未实现章节：任何 src/chapters/chapter_*.rs 未注册到 chapters/mod.rs 的 run 分支。"
-  echo "--- 劫难静态目录核验 ---"
+  echo "== Chapter continuity =="
+  echo "Currently implemented chapters: $(ls src/chapters/chapter_*.rs | wc -l | tr -d ' ')"
+  echo "Currently unimplemented chapters: any chapter_*.rs not registered in chapters/mod.rs run branch."
+  echo "--- static tribulation directory verification ---"
   grep -c "Tribulation {" src/world/tribulations.rs || true
-  echo "--- 劫难已通过测试记录 ---"
+  echo "--- tribulation passed via test records ---"
   grep "tribulation\|Tribulation" tests/tribulations.rs 2>/dev/null || true
 } > "$OUT/CONTINUITY.txt" 2>&1
 
 # --------------------------------------------------------------
-# F. 完整 diff（若 BASE_SHA 提供）
+# F. Full diff (if BASE_SHA provided)
 # --------------------------------------------------------------
 if [[ -n "$BASE_SHA" ]]; then
   {
-    echo "== 完整 diff (base=$BASE_SHA) =="
+    echo "== Full diff base=$BASE_SHA =="
     git diff --stat "$BASE_SHA" HEAD
     echo "--- name-status ---"
     git diff --name-status "$BASE_SHA" HEAD
@@ -244,7 +243,7 @@ if [[ -n "$BASE_SHA" ]]; then
 fi
 
 # --------------------------------------------------------------
-# G. GitHub 验收
+# G. GitHub acceptance
 # --------------------------------------------------------------
 {
   echo "== GitHub =="
@@ -281,6 +280,6 @@ echo "TESTS=$OUT/TESTS.log"
 echo "GITHUB=$OUT/GITHUB.txt"
 echo "========== DONE =========="
 
-# 任何失败，返回非零。
+# Non-zero exit on any FAIL.
 grep -q "FAIL" "$OUT/COMMANDS.log" 2>/dev/null && exit 1
 exit 0
