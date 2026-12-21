@@ -60,8 +60,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 白龍吞馬——唐僧失馬，心灰意冷。
-    next.knowledge
-        .push("白龍在鷹愁澗吞食唐僧白馬".to_string());
+    next.knowledge.push("白龍在鷹愁澗吞食唐僧白馬".to_string());
 
     // 五方揭諦晝夜護持——眾神暗佑。
     next.knowledge.push("揭諦護持唐僧，眾神暗佑".to_string());

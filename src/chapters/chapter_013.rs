@@ -35,30 +35,33 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("唐僧出長安，西行赴西天".to_string());
 
     // 虎穴陷坑——寅將軍、熊山君、特處士擒唐僧。
-    next.knowledge.push(format!("唐僧陷坑，被{}所擒", TIGER_DEMON));
-    next.knowledge.push(format!("{}、{}同妖魔擾亂", BEAR_DEMON, BULL_DEMON));
+    next.knowledge
+        .push(format!("唐僧陷坑，被{}所擒", TIGER_DEMON));
+    next.knowledge
+        .push(format!("{}、{}同妖魔擾亂", BEAR_DEMON, BULL_DEMON));
 
     // 太白金星搭救——施法解縛，引唐僧出險。
-    next.knowledge.push(format!(
-        "唐僧被{}以老叟之相搭救",
-        GOLDEN_SPARKLE
-    ));
+    next.knowledge
+        .push(format!("唐僧被{}以老叟之相搭救", GOLDEN_SPARKLE));
 
     // 金星留偈——「前行自有神徒助，莫為艱難報怨經」。
     next.knowledge
         .push("太白金星留偈：前行自有神徒助".to_string());
 
     // 劉伯欽殺虎救唐僧，留僧家住，其母設素齋。
-    next.knowledge.push(format!(
-        "{}殺虎救唐僧，留僧於家",
-        BOWEN
-    ));
+    next.knowledge
+        .push(format!("{}殺虎救唐僧，留僧於家", BOWEN));
 
     // 唐僧誦經超薦伯欽亡父。
-    next.knowledge.push("唐僧誦《度亡經》，超薦劉伯欽亡父".to_string());
+    next.knowledge
+        .push("唐僧誦《度亡經》，超薦劉伯欽亡父".to_string());
 
     // 伯欽送至兩界山，唐僧聞山腳下「師父來也」——五行山神猴將出。
-    if !next.locations.iter().any(|l| l.contains(TWO_BOUNDARIES_MOUNTAIN)) {
+    if !next
+        .locations
+        .iter()
+        .any(|l| l.contains(TWO_BOUNDARIES_MOUNTAIN))
+    {
         next.locations.push(TWO_BOUNDARIES_MOUNTAIN.to_string());
     }
 

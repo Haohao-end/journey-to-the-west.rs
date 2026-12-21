@@ -36,7 +36,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 觀音菩薩化身老母示警——行者識破，勸三眾不入滅法國。
-    next.knowledge.push("觀音菩薩化老母，勸唐僧勿入滅法國".to_string());
+    next.knowledge
+        .push("觀音菩薩化老母，勸唐僧勿入滅法國".to_string());
 
     // 行者借衣巾、扮販馬客商——趙寡婦店、王小二店均受其便。
     next.knowledge.push(format!(
@@ -45,7 +46,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 賊抬櫃出城——官軍奪櫃擒馬，唐僧等困櫃中。
-    next.knowledge.push("賊夥抬櫃出城，官軍奪櫃擒馬，唐僧與三眾困櫃中".to_string());
+    next.knowledge
+        .push("賊夥抬櫃出城，官軍奪櫃擒馬，唐僧與三眾困櫃中".to_string());
 
     // 夜闖皇城，剃盡文武髮髻——法王滅法，法法歸一。
     next.knowledge.push(format!(

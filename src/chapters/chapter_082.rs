@@ -36,9 +36,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         "八戒變黑胖和尚，套出{}之言：{}攝唐僧於{}，設素筵，欲與成親，求陽長生",
         TWO_FEMAL_DEMONS, FLOWER_SHOE_DEMON, WUDI_CAVE
     ));
-    next.knowledge.push(format!(
-        "唐僧立志：真陽一喪，身墮輪迴；金蟬再世，不改西行"
-    ));
+    next.knowledge
+        .push(format!("唐僧立志：真陽一喪，身墮輪迴；金蟬再世，不改西行"));
 
     // 行者潛入、螫蜂打筵——姹女求陽被護道元神所破。
     next.knowledge.push(format!(

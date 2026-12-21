@@ -1,66 +1,57 @@
-# Journey to the West, rewritten in Rust
+# Journey to the West.rs
 
-历经九九八十一难，终于通过编译。
+Journey to the West, rewritten in Rust. Tang Sanzang no longer implements Clone.
 
-If Wu Cheng'en wrote Journey to the West in Rust,
-demons would have to satisfy the borrow checker
-before eating Tang Sanzang.
+If Wu Cheng'en wrote Journey to the West in Rust, demons would have to satisfy the borrow checker before eating Tang Sanzang.
 
-## Overview
+## Synopsis
 
-A complete, runnable, testable re-imagining of Wu Cheng'en's
-*Journey to the West* in real Rust. One hundred chapters,
-a working CLI, real ownership semantics, and all 81 tribulations
-in the integration tests.
+A chapter-by-chapter Rust reimagining of Wu Cheng'en's *Journey to the West*:
+compileable, runnable, testable. The original text is preserved verbatim in
+`original/` (Project Gutenberg, pg23962, public domain).
 
-The original text is preserved verbatim under `original/`
-(Project Gutenberg, pg23962).
+## Refactoring Notes
 
-## Refactoring report
+- Tang Sanzang no longer implements `Clone` or `Copy`.
+- Demons kidnapping Tang Sanzang transfer ownership, not a borrow.
+- Sun Wukong's hair clones are `Clone`.
+- The Ruyi Jingu Bang passes through ownership transfer from the Dragon Palace to the stone monkey.
+- The 81 tribulations are catalogued per the original Chapter 99 Jiedì scroll, and included in integration tests.
+- Unimplemented chapters make the CLI fail for real, not pretend.
+- "Five Saints Attain Perfection" at Chapter 100 results from the actual final chapter's plot, driven by the state accumulated through all previous chapters.
+- `unsafe`: zero blocks.
 
-- The Tang Monk does not implement `Clone` or `Copy`.
-- Demons take ownership of the Tang Monk through transfer,
-  not by borrowing.
-- The Monkey King's hair clones are allowed to `Clone`.
-- The golden cudgel moves from Dragon Palace to the monkey's
-  hand through explicit ownership transfer.
-- All 81 tribulations are cataloged from the original text and
-  checked by integration tests.
-- Failed chapters fail the CLI with a real exit code,
-  not a false success.
-- `unsafe` blocks: none written so far.
-
-## Quick start
+## Quick Start
 
 ```bash
 cargo run -- --help
 cargo run -- --chapter 1
 cargo run -- --tribulations
-cargo run -- --all        # runs every implemented chapter; exits non-zero until all 100 are complete
+cargo run -- --all        # all 100 chapters implemented; runs the full book
 ```
 
-## A taste of the source
+## A Glimpse of Code
 
-Ownership transfer when a demon takes the Tang Monk:
+The demon takes ownership of Tang Sanzang:
 
 ```rust
-/// The Monkey King captured — the demon now holds the monk.
+/// Sun Wukong captured — the demon gains ownership of Tang Sanzang.
 let mut tang = Character::tang_sanzang();
 tang.captured_by(CharacterId::REZHI_BUDA);
 assert!(matches!(tang.status, CharacterStatus::Captured { by } if by == CharacterId::REZHI_BUDA));
 ```
 
-And the rescue:
+Released and back with the group:
 
 ```rust
 tang.rescued_by(CharacterId::SUN_WUKONG);
 ```
 
-The monkey's `Clone` still works — the monk's does not.
+The monkey's `Clone` holds. Tang Sanzang's does not.
 
-## The full 100 chapters
+## The Hundred Chapters
 
-Run `cargo run -- --list` to see every chapter title from the original text.
+Run `cargo run -- --list` to see all chapter titles from the original.
 
 1. 靈根育孕源流出　心性修持大道生
 2. 悟徹菩提真妙理　斷魔歸本合元神
@@ -107,7 +98,7 @@ Run `cargo run -- --list` to see every chapter title from the original text.
 43. 黑河妖孽擒僧去　西洋龍子捉鼉回
 44. 法身元運逢車力　心正妖邪度脊關
 45. 三清觀大聖留名　車迟国猴王显法
-46. 外道弄强欺正法　心猿显圣灭诸邪
+46. 外道弄强欺正法　心猿显圣灭諸邪
 47. 圣僧夜阻通天水
 48. 魔弄寒风飄大雪　僧思拜佛履層冰
 49. 三藏有灾沉水宅　觀音救難現鱼籃
@@ -135,12 +126,12 @@ Run `cargo run -- --list` to see every chapter title from the original text.
 71. 行者假名降怪　觀音現像伏妖王
 72. 盤絲洞七情迷本　濯垢泉八戒忘形
 73. 情因旧恨生灾毒　心主遭魔幸破光
-74. 長庚傳報魔頭狠　行者施為变化能
+74. 長庚傳報魔头狠　行者施為变化能
 75. 心猿鑽透陰陽體　魔王還歸大道真
 76. 心神居舍魔歸性　木母同降怪體真
 77. 群魔欺本性　一體拜真如
 78. 比丘憐子遣陰神　金殿識魔談道德
-79. 尋洞擒妖逢老壽　當朝正主救嬰兒
+79. 尋洞擒妖逢老壽　當朝正主救婴儿
 80. 女育陽求配偶　心猿護主識妖邪
 81. 鎮海寺心猿知怪　黑松林三眾尋師
 82. 姹女求陽　元神護道
@@ -163,11 +154,15 @@ Run `cargo run -- --list` to see every chapter title from the original text.
 99. 九九數完魔滅盡　三三行滿道歸根
 100. 徑回東土　五聖成真
 
-## Original source
+## Original Text Sources
 
-- **Text**: *Journey to the West* by Wu Cheng'en, public domain.
-- **Edition**: Project Gutenberg pg23962
+- Author: Wu Cheng'en (public domain)
+- Edition: Project Gutenberg pg23962
   (https://www.gutenberg.org/cache/epub/23962/pg23962.txt)
-- **Saved as**: `original/pg23962.txt`, SHA256:
-  `bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb`
-- The original text is unmodified; the Rust re-imagining is released under MIT.
+- Location: `original/pg23962.txt`
+- SHA256: `bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb`
+- The original is untouched; the Rust adaptation is licensed MIT.
+
+## License
+
+MIT

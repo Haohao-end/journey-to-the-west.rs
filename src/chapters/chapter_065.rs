@@ -7,7 +7,7 @@
 //! 唐僧、八戒、沙僧及眾神皆被擄獲，懸梁吊縛。行者力不能支，南瞻部
 //! 洲請蕩魔天尊出山，龜蛇二將、五龍隨行者再討小西天。
 
-use crate::world::{CharacterId, CharacterKind, TribulationId, WorldState};
+use crate::world::{CharacterId, TribulationId, WorldState};
 
 /// 小雷音寺——黃眉老佛僭建之假雷音。
 const SMALL_LEIYIN_TEMPLE: &str = "小雷音寺";
@@ -24,18 +24,25 @@ const HUANGMEI_DEMON: &str = "黃眉老佛";
 /// 播放第六五回：妖邪假設小雷音，四眾皆遭大厄難。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 小雷音寺——假雷音在彼，三藏入拜被擒。
-    if !next.locations.iter().any(|l| l.contains(SMALL_LEIYIN_TEMPLE)) {
+    if !next
+        .locations
+        .iter()
+        .any(|l| l.contains(SMALL_LEIYIN_TEMPLE))
+    {
         next.locations.push(SMALL_LEIYIN_TEMPLE.to_string());
     }
 
     // 四眾被擒——唐僧、八戒、沙僧、白馬俱遭綁縛。
-    next.knowledge.push("唐僧師徒四人一馬皆被黃眉怪擒獲，懸梁吊縛".to_string());
+    next.knowledge
+        .push("唐僧師徒四人一馬皆被黃眉怪擒獲，懸梁吊縛".to_string());
 
     // 諸天神遭困——二十八宿、五方揭諦盡被后天袋裝去。
-    next.knowledge.push("二十八宿、五方揭諦盡被黃眉后天袋收縛".to_string());
+    next.knowledge
+        .push("二十八宿、五方揭諦盡被黃眉后天袋收縛".to_string());
 
     // 金鐃被困——行者遭金鐃合縫罩困，亢金龍借角度出。
-    next.knowledge.push("行者為金鐃所罩，亢金龍以角透鐃救之".to_string());
+    next.knowledge
+        .push("行者為金鐃所罩，亢金龍以角透鐃救之".to_string());
 
     // 劫難簿——小雷音遇難（第 53 難）、諸天神遭困（第 54 難）。
     let _karma53 = TribulationId::of(53);

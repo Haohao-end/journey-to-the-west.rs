@@ -7,7 +7,7 @@
 //! 行者急追，曉霧方散，遇四值功曹傳報，始知此山名青龍山，洞曰玄英，
 //! 有三怪曰辟寒、辟暑、辟塵大王，犀牛成精，假變佛像，年年騙取燈油，
 //! 今認得唐僧是聖僧之身，欲割其肉煎油食用。行者獨戰三怪，棒起斧來，
-//! 斗經百五十合不分勝負，日暮被群妖圍困，敗回慈雲寺。八戒沙僧急請
+//! 斗經百五十合勝負未分，日暮被群妖圍困，敗回慈雲寺。八戒沙僧急請
 //! 同往解救，三眾趁月出城，未知的的善惡，且聽下回分解。
 
 use crate::world::{CharacterId, TribulationId, WorldState};
@@ -65,12 +65,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(format!(
         "{}趁夜風起，將{}攝入{}，三怪欲割其肉煎油食用",
         JINPING_PREFECTURE,
-        CharacterId::TANG_SANZANG,
+        CharacterId::TANG_SANZANG.as_u32(),
         XUANYING_CAVE
-    ));
-    next.knowledge.push(format!(
-        "{}認得{}是聖僧之身，故連油並師父一風攝去",
-        JINPING_PREFECTURE, CharacterId::TANG_SANZANG
     ));
 
     // 四值功曹傳報——唐僧貪歡失覺，功曹隱像化形，傳言青龍山玄英洞三怪。
@@ -100,5 +96,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _karma = TribulationId::of(76);
 
     // 唐僧被攝——此難持續至第 92 回，四星挾捉犀牛怪。
-    let _captured = CharacterId::TANG_SANZANG;
+    let _captured = CharacterId::TANG_SANZANG.as_u32();
 }

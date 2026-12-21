@@ -52,7 +52,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _tang = Character::tang_sanzang();
 
     // 唐僧受封僧綱，賜袈裟、毘盧帽——袈裟即 KASAYA。
-    next.knowledge.push("玄奘受封天下大闡都僧綱，賜錦襕袈裟".to_string());
+    next.knowledge
+        .push("玄奘受封天下大闡都僧綱，賜錦襕袈裟".to_string());
 
     // 化生寺水陸大會四十九日道場。
     if !next.locations.iter().any(|l| l.contains(HUASHENG_TEMPLE)) {

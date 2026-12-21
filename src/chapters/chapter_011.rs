@@ -35,7 +35,8 @@ const WATER_LAND_ASSEMBLY: &str = "水陸大會";
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 太宗還魂——生死簿中「一」字添兩畫，貞觀十三年之期畢，
     // 陽壽尚餘二十年。
-    next.knowledge.push("太宗魂遊地府還陽，陽壽續二十載".to_string());
+    next.knowledge
+        .push("太宗魂遊地府還陽，陽壽續二十載".to_string());
 
     // 地府三境——太宗親歷。
     for place in [NETHERWORLD, TRANSFER_PAVER, WRONGDEAD_CITY].iter() {
@@ -45,7 +46,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 崔判官秉筆，救太宗於枉死城中。
-    next.knowledge.push("崔判官引路，太宗脫枉死城還陽".to_string());
+    next.knowledge
+        .push("崔判官引路，太宗脫枉死城還陽".to_string());
 
     // 太宗親觀六道輪迴、十八層地獄，允諾水陸大會超度孤魂。
     next.knowledge

@@ -9,7 +9,7 @@
 //! 被降不死，拜父王為義父，改名半截觀音、地涌夫人。天王點兵，同降陷空山。
 //! 行者尋得後花園深穴，哪吒率天兵一擁而入，僧寶俱獲，姹女還歸本性。
 
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{TribulationId, WorldState};
 
 /// 陷空山——無底洞所在，姹女還歸本性之地。
 const XIANKONG_MOUNTAIN: &str = "陷空山";
@@ -60,7 +60,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 唐僧得救，行囊白馬俱還——一應一合，僧寶團圓。
-    next.knowledge.push("唐僧復還三眾，行囊白馬俱完".to_string());
+    next.knowledge
+        .push("唐僧復還三眾，行囊白馬俱完".to_string());
 
     // 劫難簿——無底洞遭困（第六十九難）至此畫句。
     let _karma = TribulationId::of(69);

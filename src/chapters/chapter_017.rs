@@ -66,11 +66,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 行者打死白衣秀士（白花蛇精）——不教其走脫。
-    next.knowledge
-        .push("行者打死白花蛇精".to_string());
+    next.knowledge.push("行者打死白花蛇精".to_string());
 
     // 行者再戰黑熊精，不分勝負。
-    next.knowledge.push("行者與黑熊精大戰數十回合，不分勝負".to_string());
+    next.knowledge
+        .push("行者與黑熊精大戰數十回合，不分勝負".to_string());
 
     // 行者變作老院主模樣潛入黑風洞——探袈裟，被巡山小妖看破。
     next.knowledge
@@ -87,8 +87,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("菩薩以金箍收伏黑熊精".to_string());
 
     // 黑熊精皈依——成為菩薩座下守山大神。
-    next.knowledge
-        .push(format!("{}皈依，為{}守山大神", BLACK_BEAR, GUANYIN_MOUNTAIN));
+    next.knowledge.push(format!(
+        "{}皈依，為{}守山大神",
+        BLACK_BEAR, GUANYIN_MOUNTAIN
+    ));
 
     // 袈裟奪回——唐僧重新持袈裟西行。
     next.knowledge

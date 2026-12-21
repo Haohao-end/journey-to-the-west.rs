@@ -26,7 +26,7 @@ const WEST_OCEAN: &str = "西洋大海";
 /// 金平府——三怪伏誅之地。
 const JINPING_PREFECTURE: &str = "金平府";
 
-/// 角木蛟、斗木獬、奎木狼、井木犴——四木禽星，奉旨收妖。
+/// 四木禽星——角木蛟、斗木獬、奎木狼、井木犴，奉旨收妖。
 const FOUR_WOOD_STARS: &str = "四木禽星";
 
 /// 西海龍王——摩昂之父，遣兵助捉犀牛。
@@ -55,10 +55,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 向東北艮方奔逃，行者帥井、角二星急追。
     next.knowledge.push(format!(
         "{}、{}、{}三怪見{}，顧命現犀牛本相，往東北艮方逃竄",
-        "辟寒大王",
-        "辟暑大王",
-        "辟塵大王",
-        FOUR_WOOD_STARS
+        "辟寒大王", "辟暑大王", "辟塵大王", FOUR_WOOD_STARS
     ));
 
     // 西洋大海圍捕——三怪潛水遁走，遇西海龍王太子摩昂率兵攔截，
@@ -98,5 +95,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _karma = TribulationId::of(77);
 
     // 唐僧師徒——四木禽星掃蕩群牛，救出唐僧師徒。
-    let _saved = CharacterId::TANG_SANZANG;
+    let _saved = CharacterId::TANG_SANZANG.as_u32();
 }

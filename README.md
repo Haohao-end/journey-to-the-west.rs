@@ -1,14 +1,12 @@
-# 西游记 · Rust 重制版
+# 西游记.rs
 
 吴承恩原著，Rust 重构。历经九九八十一难，终于通过编译。
 
-If Wu Cheng'en wrote Journey to the West in Rust,
-demons would have to satisfy the borrow checker
-before eating Tang Sanzang.
+If Wu Cheng'en wrote Journey to the West in Rust, demons would have to satisfy the borrow checker before eating Tang Sanzang.
 
 ## 简介
 
-用真正的 Rust 重写吴承恩《西游记》一百回：可编译、可运行、可测试的章回体小说。
+用 Rust 重写《西游记》一百回：可编译、可运行、可测试的章回体小说。
 原著文本完整保留在 `original/`（Project Gutenberg，pg23962，公版）。
 
 ## 重构报告
@@ -16,11 +14,11 @@ before eating Tang Sanzang.
 - 唐僧不再实现 `Clone` 与 `Copy`。
 - 妖怪抓走唐僧是所有权转移，不是借用。
 - 孙悟空毫毛分身允许 `Clone`。
-- 金箍棒从龙宫经所有权转移到石猴手中。
+- 金箍棒从龙宫经所有权转移，到石猴手中。
 - 八十一难按原著第九十九回揭谛呈簿收录，纳入集成测试。
 - 未实现的章节会让 CLI 真实失败，而非虚假成功。
 - 全书终时，五圣成真由第 100 回真实剧情触发。
-- `unsafe`：目前零块。
+- `unsafe`：零块。
 
 ## 快速开始
 
@@ -28,7 +26,7 @@ before eating Tang Sanzang.
 cargo run -- --help
 cargo run -- --chapter 1
 cargo run -- --tribulations
-cargo run -- --all        # 全部 100 回已实现前，真实失败并返回非零退出码
+cargo run -- --all        # 全部 100 回已实现，连续运行全书
 ```
 
 ## 一段源码
@@ -127,7 +125,7 @@ tang.rescued_by(CharacterId::SUN_WUKONG);
 71. 行者假名降怪　觀音現像伏妖王
 72. 盤絲洞七情迷本　濯垢泉八戒忘形
 73. 情因旧恨生灾毒　心主遭魔幸破光
-74. 長庚傳報魔頭狠　行者施為变化能
+74. 長庚傳報魔头狠　行者施為变化能
 75. 心猿鑽透陰陽體　魔王還歸大道真
 76. 心神居舍魔歸性　木母同降怪體真
 77. 群魔欺本性　一體拜真如

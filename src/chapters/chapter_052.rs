@@ -26,9 +26,12 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // ---------- 再戰金兜洞 ----------
     // 行者盜棒出洞，與兕怪再戰。那怪又取出圈子，將太子的六般兵器、
     // 火德火具、天王刀、行者鐵棒，一齊盡套而去，眾神再次赤手空拳。
-    next.knowledge.push("兕怪以金剛琢套去哪吒太子六般兵器".to_string());
-    next.knowledge.push("兕怪以金剛琢套去火德星君火具".to_string());
-    next.knowledge.push("兕怪以金剛琢套去李天王兵器、行者鐵棒".to_string());
+    next.knowledge
+        .push("兕怪以金剛琢套去哪吒太子六般兵器".to_string());
+    next.knowledge
+        .push("兕怪以金剛琢套去火德星君火具".to_string());
+    next.knowledge
+        .push("兕怪以金剛琢套去李天王兵器、行者鐵棒".to_string());
     if !next.locations.iter().any(|l| l.contains(JINDOU_DONG)) {
         next.locations.push(JINDOU_DONG.to_string());
     }
@@ -37,7 +40,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者求助如來，如來說出：此怪非凡間之物，金剛琢乃老君法器。
     // 羅漢下砂陷之，又被套去。如來令降龍、伏虎二羅漢傳語：
     // 往離恨天兜率宮尋太上老君，庶幾可一鼓擒之。
-    next.knowledge.push("如來暗示兕怪背後有太上老君".to_string());
+    next.knowledge
+        .push("如來暗示兕怪背後有太上老君".to_string());
     next.knowledge.push("金丹砂又被金剛琢套去".to_string());
     let _karma = TribulationId::of(40);
 
@@ -50,13 +54,16 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
             next.knowledge.push(place.to_string());
         }
     }
-    next.knowledge.push("太上老君親收青牛怪，金剛琢復歸".to_string());
+    next.knowledge
+        .push("太上老君親收青牛怪，金剛琢復歸".to_string());
     // 老君扇子一搧，圈子脫手；又一搧，青牛力軟筋麻，現出本相，
     // 老君以金剛琢穿其鼻，縛妖歸天。
-    next.knowledge.push("太上老君以金剛琢穿青牛鼻縛之".to_string());
+    next.knowledge
+        .push("太上老君以金剛琢穿青牛鼻縛之".to_string());
 
     // 唐僧師徒脫困——金兜洞中群妖盡滅，白骨精、沙僧、白龍馬皆釋縛。
-    next.knowledge.push("唐僧、八戒、沙僧脫困於金兜洞".to_string());
+    next.knowledge
+        .push("唐僧、八戒、沙僧脫困於金兜洞".to_string());
 
     let _golden_ornament = DIAMOND_SNARE;
     // 太上老君——以 ID 指認，其親臨金山界收妖。

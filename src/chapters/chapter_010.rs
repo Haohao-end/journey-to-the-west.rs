@@ -35,7 +35,7 @@
 //! 冥府，託酆都掌案判官崔判官——乃太宗故交魏徵之先輩。太宗崩，
 //! 三晝夜復還魂，歷六道輪迴，遊枉死城，賜錢賙鬼，得歸陽世。
 
-use crate::world::{Character, CharacterId, ItemId, TribulationId, WorldState};
+use crate::world::WorldState; // note;
 
 /// 涇河龍王——八河都總管，司雨大龍神，因改時辰、克雨點犯天條。
 const JING_HE_DRAGON: &str = "涇河龍王";
@@ -103,26 +103,35 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 涇河龍王——八河都總管，因改時辰、克雨點犯天條。
     next.knowledge.push(JING_HE_DRAGON.to_string());
-    next.knowledge.push(format!("涇河龍王夜至皇宮門首求見{}，叩首哀告", TANG_TAI_ZONG));
-    next.knowledge.push("唐太宗夢醒念念不忘，設朝文武獨不見魏徵".to_string());
-    next.knowledge.push(format!("太宗以計留{}，命其在御前弈棋，不得出宮", WEI_ZHENG));
+    next.knowledge.push(format!(
+        "涇河龍王夜至皇宮門首求見{}，叩首哀告",
+        TANG_TAI_ZONG
+    ));
+    next.knowledge
+        .push("唐太宗夢醒念念不忘，設朝文武獨不見魏徵".to_string());
+    next.knowledge
+        .push(format!("太宗以計留{}，命其在御前弈棋，不得出宮", WEI_ZHENG));
 
     // 魏徵——人曹官，夢斬涇河老龍。
     next.knowledge.push(WEI_ZHENG.to_string());
-    next.knowledge.push("魏徵奉玉帝金旨，午時三刻夢斬涇河老龍".to_string());
+    next.knowledge
+        .push("魏徵奉玉帝金旨，午時三刻夢斬涇河老龍".to_string());
 
     // 觀音菩薩——領佛旨，上東土尋取經人。
     next.knowledge.push(GUANYIN.to_string());
-    next.knowledge.push("觀音菩薩領佛旨，上東土尋取經人，夜聞鬼泣神號，特來喝退業龍".to_string());
+    next.knowledge
+        .push("觀音菩薩領佛旨，上東土尋取經人，夜聞鬼泣神號，特來喝退業龍".to_string());
 
     // 酆都判官崔判官——魏徵遺書所託。
     next.knowledge.push(CUI_PAN_GUAN.to_string());
-    next.knowledge.push("魏徵遣使賫書赴冥府，託酆都掌案判官崔判官".to_string());
+    next.knowledge
+        .push("魏徵遣使賫書赴冥府，託酆都掌案判官崔判官".to_string());
 
     // 唐太宗死而復生——歷六道輪迴、枉死城。
     next.knowledge.push(TANG_TAI_ZONG.to_string());
     next.knowledge.push(NETHERWORLD.to_string());
     next.knowledge.push(SIX_PATHS.to_string());
     next.knowledge.push(WRONG_DEATH_CIVIL.to_string());
-    next.knowledge.push("唐太宗死而復生，歷六道輪迴、枉死城，賜錢賙鬼，得歸陽世".to_string());
+    next.knowledge
+        .push("唐太宗死而復生，歷六道輪迴、枉死城，賜錢賙鬼，得歸陽世".to_string());
 }

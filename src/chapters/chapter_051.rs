@@ -36,7 +36,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 天王父子助陣——太子出陣，變三頭六臂，拋擲砍妖劍等六般兵器，
     // 被兕怪拋起圈子一撈而空，太子赤手逃生。
-    next.knowledge.push("哪吒太子六般兵器被金剛琢套去".to_string());
+    next.knowledge
+        .push("哪吒太子六般兵器被金剛琢套去".to_string());
 
     // 火德星君縱火——火鴉、火馬、火槍、火箭盡皆騰空，那怪全然不惧，
     // 又將圈子拋起，把火部火具一撈而空。
@@ -44,7 +45,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 水德星君施水——黃河水伯傾白玉盂之水，浩浩湯湯，漫山漫野，
     // 竟不能灌入洞中，兕怪撐住二門，滴水不侵。
-    next.knowledge.push("黃河之水灌洞不著，反漫四野".to_string());
+    next.knowledge
+        .push("黃河之水灌洞不著，反漫四野".to_string());
     next.knowledge.push("金剛琢水火無能克".to_string());
 
     // 偷棒復出——行者變麻蒼蠅、獾頭精潛入，覓得金箍棒，一路棒出洞門。

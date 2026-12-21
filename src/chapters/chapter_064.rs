@@ -41,10 +41,12 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 悟能努力——八戒變化身軀，雙手開山破棘，師徒得度。
-    next.knowledge.push("八戒變化身軀，開破荊棘嶺八百里棘林".to_string());
+    next.knowledge
+        .push("八戒變化身軀，開破荊棘嶺八百里棘林".to_string());
 
     // 木仙談詩——三藏與孤直公、凌空子、拂雲叟、勁節十八公賦詩酬和。
-    next.knowledge.push("唐僧與木仙庵十八公賦詩談禪，杏仙獻醜求偶".to_string());
+    next.knowledge
+        .push("唐僧與木仙庵十八公賦詩談禪，杏仙獻醜求偶".to_string());
 
     // 劫難簿——取寶救僧（第 51 難）、棘林吟詠（第 52 難）。
     let _karma51 = TribulationId::of(51);

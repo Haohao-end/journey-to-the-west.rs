@@ -6,7 +6,7 @@
 //! 行者尋至黑松林，遇山神土地，始知千里之外有無底洞。三眾跨馬揚鞭，
 //! 直望陷空山尋師。
 
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 鎮海禪林寺——師徒投宿之所。
 const ZHENHAI_TEMPLE: &str = "鎮海禪林寺";

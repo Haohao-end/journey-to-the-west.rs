@@ -66,13 +66,16 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("唐僧賜混名「行者」".to_string());
 
     // 五行山、兩界山——此地一別，師徒西行。
-    if !next.locations.iter().any(|l| l.contains(FIVE_ELEMENTS_MOUNTAIN)) {
+    if !next
+        .locations
+        .iter()
+        .any(|l| l.contains(FIVE_ELEMENTS_MOUNTAIN))
+    {
         next.locations.push(FIVE_ELEMENTS_MOUNTAIN.to_string());
     }
 
     // 金箍棒——天河鎮底神珍鐵，如意金箍棒。
-    next.knowledge
-        .push("悟空持如意金箍棒".to_string());
+    next.knowledge.push("悟空持如意金箍棒".to_string());
 
     // 六賊殲滅——眼、耳、鼻、舌、身、意六賊，皆被行者一棍打殺。
     next.knowledge.push("行者殲滅六賊".to_string());
@@ -94,7 +97,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("觀音菩薩顯化老母，授唐僧密語緊箍咒".to_string());
 
     // 緊箍兒——金箍生根，再不可拔。
-    next.knowledge.push("行者戴緊箍兒，咒起金箍生根".to_string());
+    next.knowledge
+        .push("行者戴緊箍兒，咒起金箍生根".to_string());
 
     // 心猿歸正——行者執鞭護唐僧，從此西行不輟。
     next.knowledge.push("心猿歸正，行者護唐僧西行".to_string());

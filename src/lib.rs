@@ -1,3 +1,7 @@
+#![allow(dead_code)]
+#![allow(clippy::useless_format)]
+#![allow(clippy::needless_pass_by_value)]
+
 //! 《西游记 · Rust 重制版》世界模型。
 //!
 //! 以原著一百回为剧情基准（Project Gutenberg 公版 pg23962），

@@ -1,6 +1,5 @@
 # Rust build artifacts
 /target/
-/target/
 *.rs.bk
 *.orig
 *.rej
@@ -24,3 +23,7 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Internal development notes (kept outside the public repo)
+.research/
+AGENTS.md

@@ -23,7 +23,7 @@
 //! 帶。光蕊還魂重生，一家團聚。唐王升光蕊為學士。玄奘復歸金山
 //! 寺報法明長老之恩。
 
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::WorldState; // note;
 
 /// 陳光蕊——江州州主，玄奘之父，遭劉洪所害，死而復生。
 const CHEN_GUANGRUI: &str = "陳光蕊";
@@ -74,15 +74,18 @@ const JIU_YUAN: &str = "九淵";
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 陳光蕊中狀元——唐王御筆親賜狀元，遊街三日。
     next.knowledge.push(CHEN_GUANGRUI.to_string());
-    next.knowledge.push("陳萼字光蕊，海州弘農縣人，中狀元，唐王御筆親賜狀元，遊街三日".to_string());
+    next.knowledge
+        .push("陳萼字光蕊，海州弘農縣人，中狀元，唐王御筆親賜狀元，遊街三日".to_string());
 
     // 殷小姐拋繡毬——恰打光蕊烏紗帽，入相府成婚。
     next.knowledge.push(WENJIAO.to_string());
-    next.knowledge.push("丞相殷開山女溫嬌拋繡毬卜婿，恰打光蕊烏紗帽，遂入相府成婚".to_string());
+    next.knowledge
+        .push("丞相殷開山女溫嬌拋繡毬卜婿，恰打光蕊烏紗帽，遂入相府成婚".to_string());
 
     // 光蕊授江州州主——夫妻同赴任。
     next.locations.push(JIANGZHOU.to_string());
-    next.knowledge.push(format!("唐王授{}江州州主，夫妻同赴任", CHEN_GUANGRUI));
+    next.knowledge
+        .push(format!("唐王授{}江州州主，夫妻同赴任", CHEN_GUANGRUI));
 
     // 洪江渡口遇害——劉洪、李彪謀財害命，奪衣冠官憑。
     next.knowledge.push(LIUHONG.to_string());
@@ -103,16 +106,18 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 殷小姐產子——玄奘出世。
     next.knowledge.push(XUANZANG.to_string());
     next.knowledge.push(JIULIU.to_string());
-    next.knowledge.push("殷小姐至江州，感南極星君之囑，產下一子，即玄奘，乳名江流".to_string());
+    next.knowledge
+        .push("殷小姐至江州，感南極星君之囑，產下一子，即玄奘，乳名江流".to_string());
 
     // 江流被棄——殷小姐咬破手指寫血書，將嬰放木板上推入江中。
-    next.knowledge.push("殷小姐乘隙抱嬰出衙，咬破手指寫血書，繫嬰胸前，放木板上推入江中".to_string());
+    next.knowledge
+        .push("殷小姐乘隙抱嬰出衙，咬破手指寫血書，繫嬰胸前，放木板上推入江中".to_string());
 
     // 玄奘為法明長老所救——金山寺中長大，削髮為僧。
     next.locations.push(JINSHAN_TEMPLE.to_string());
     next.knowledge.push(FAMING_ABOT.to_string());
     next.knowledge.push(format!(
-        "嬰兒順流至{}腳下，{}}長老救起，取乳名江流，養育削髮，法名玄奘",
+        "嬰兒順流至{}腳下，{}長老救起，取乳名江流，養育削髮，法名玄奘",
         JINSHAN_TEMPLE, FAMING_ABOT
     ));
 
@@ -122,7 +127,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 玄奘至洪州見祖母張氏——舌尖舔目，雙目復明。
-    next.knowledge.push("玄奘至洪州見祖母張氏，以舌尖舔其雙目，雙目復明".to_string());
+    next.knowledge
+        .push("玄奘至洪州見祖母張氏，以舌尖舔其雙目，雙目復明".to_string());
 
     // 玄奘至長安呈書殷丞相——丞相入朝啟奏，唐王發兵滅賊。
     next.knowledge.push(YIN_PRIME_MINISTER.to_string());
@@ -139,5 +145,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 玄奘報恩——復歸金山寺。
-    next.knowledge.push(format!("玄奘復歸{}，報{}之恩", JINSHAN_TEMPLE, FAMING_ABOT));
+    next.knowledge
+        .push(format!("玄奘復歸{}，報{}之恩", JINSHAN_TEMPLE, FAMING_ABOT));
 }

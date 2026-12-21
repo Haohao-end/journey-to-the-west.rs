@@ -5,6 +5,8 @@
 //! 妖怪抓走唐僧 = 所有权转移；原持有者失去唐僧后，
 //! 再引用唐僧即违反借用规则（由 [`WorldState`] 中的 ownership 语义保证）。
 
+use std::fmt;
+
 /// 法宝 ID。
 #[allow(non_camel_case_types)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -44,6 +46,12 @@ impl CharacterId {
 
     pub fn as_u32(&self) -> u32 {
         self.0
+    }
+}
+
+impl fmt::Display for CharacterId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "CharacterId({})", self.0)
     }
 }
 

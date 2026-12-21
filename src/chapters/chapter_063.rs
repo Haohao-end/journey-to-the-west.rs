@@ -34,13 +34,16 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 鬧龍宮——八戒破殿打將，行者潛入偷鈀，老龍被擊斃。
-    next.knowledge.push("豬八戒與孫行者鬧碧波潭龍宮，老龍被擊斃".to_string());
+    next.knowledge
+        .push("豬八戒與孫行者鬧碧波潭龍宮，老龍被擊斃".to_string());
 
     // 群聖助戰——二郎顯聖率梅山六兄弟、細犬同來。
-    next.knowledge.push("二郎顯聖率梅山六兄弟、細犬助戰，九頭蟲被咬傷敗走".to_string());
+    next.knowledge
+        .push("二郎顯聖率梅山六兄弟、細犬助戰，九頭蟲被咬傷敗走".to_string());
 
     // 獲寶貝——舍利佛寶、九葉靈芝由行者詐取而歸，塔寶重光。
-    next.knowledge.push("舍利佛寶與九葉靈芝復歸金光寺塔頂寶瓶".to_string());
+    next.knowledge
+        .push("舍利佛寶與九葉靈芝復歸金光寺塔頂寶瓶".to_string());
 
     // 劫難簿——取寶救僧（第 51 難）。
     let _karma = TribulationId::of(51);
