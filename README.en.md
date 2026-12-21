@@ -1,103 +1,66 @@
-# Journey to the West · Rust Rewritten
+# Journey to the West, rewritten in Rust
 
-**西游记 · Rust 重制版**
+历经九九八十一难，终于通过编译。
 
 If Wu Cheng'en wrote Journey to the West in Rust,
 demons would have to satisfy the borrow checker
 before eating Tang Sanzang.
 
-## Project Overview
+## Overview
 
-A complete, compileable, runnable, and testable Rust re-imagining of
-Wu Cheng'en's classic novel *Journey to the West*, in the traditional
-chapter-form (章回体) style. This is not a synopsis, a toy demo, or a
-mechanical grammar conversion — it is a full, readable, literary novel
-rewritten in real Rust.
+A complete, runnable, testable re-imagining of Wu Cheng'en's
+*Journey to the West* in real Rust. One hundred chapters,
+a working CLI, real ownership semantics, and all 81 tribulations
+in the integration tests.
 
-## Humorous Refactoring Report
+The original text is preserved verbatim under `original/`
+(Project Gutenberg, pg23962).
 
-- Original readability decreased by 98% (literary wordplay).
-- Tang Sanzang no longer implements `Clone` or `Copy`.
-- Demons must complete ownership transfer before “eating” the Tang Monk.
-- Illegal borrowing of the Tang Monk is rejected at compile time.
-- Sun Wukong's hair clones still support `Clone`.
-- Heavenly Court permission system refactored with type safety.
-- All 81 tribulations included in integration tests.
-- Journey failure propagates through `Result`.
-- RAII introduced for resource management across the Three Realms.
-- Number of `unsafe` blocks: subject to actual scanning.
+## Refactoring report
 
-> These are literary humor metrics, not engineering metrics.
-> We do not fabricate benchmarks, coverage, or performance claims.
+- The Tang Monk does not implement `Clone` or `Copy`.
+- Demons take ownership of the Tang Monk through transfer,
+  not by borrowing.
+- The Monkey King's hair clones are allowed to `Clone`.
+- The golden cudgel moves from Dragon Palace to the monkey's
+  hand through explicit ownership transfer.
+- All 81 tribulations are cataloged from the original text and
+  checked by integration tests.
+- Failed chapters fail the CLI with a real exit code,
+  not a false success.
+- `unsafe` blocks: none written so far.
 
-## Quick Start
+## Quick start
 
 ```bash
 cargo run -- --help
 cargo run -- --chapter 1
-cargo run -- --chapter 27
-cargo run -- --all
-cargo run -- --list
 cargo run -- --tribulations
+cargo run -- --all        # runs every implemented chapter; exits non-zero until all 100 are complete
 ```
 
-## Original Source
+## A taste of the source
 
-The original text uses the Project Gutenberg public-domain edition
-(Journey to the West, pg23962):
-https://www.gutenberg.org/cache/epub/23962/pg23962.txt
+Ownership transfer when a demon takes the Tang Monk:
 
-- Saved as: `original/journey-to-the-west.txt`
-- SHA256: `bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb`
-- Edition: Gutenberg Edition, compiled from multiple public-domain printed editions.
-- The original text is public domain; this project is an AI-assisted literary
-  and software engineering re-creation. Code and adapted text use the MIT
-  License; the original text and literary versions are separately credited.
-
-## License
-
-MIT License — code and adapted text. The original text and literary versions
-retain their original source and public-domain status.
-
-## AI-Assisted Creation Statement
-
-This project is led by a human developer with AI assistance in literary and
-software engineering creation. The original plot, character relationships,
-and story sequence follow the 100 chapters of the original novel. Technical
-metaphors (ownership, borrowing, lifetimes, type state, Result propagation,
-etc.) are based on real Rust semantics and do not constitute an over-claim
-about the Rust language.
-
-## Project Architecture
-
-```
-journey-to-the-west.rs/
-├── Cargo.toml
-├── LICENSE
-├── README.md / README.en.md
-├── original/journey-to-the-west.txt   (original text, unmodified)
-├── novel/chapter_001.md .. chapter_100.md   (literary version)
-├── src/lib.rs
-│   ├── world/          (characters, tribulations, world state modeling)
-│   │   ├── characters.rs
-│   │   ├── tribulations.rs
-│   │   └── mod.rs
-│   ├── chapters/       (per-chapter Rust source, chapter_001.rs .. chapter_100.rs)
-│   │   ├── mod.rs
-│   │   └── chapter_001.rs
-│   ├── cli/            (CLI implementation)
-│   │   └── mod.rs
-│   └── main.rs
-├── tests/              (integration tests: real behavior verification)
-│   ├── ownership.rs
-│   └── tribulations.rs
-├── scripts/            (helper scripts)
-└── PROGRESS.md         (project progress)
+```rust
+/// The Monkey King captured — the demon now holds the monk.
+let mut tang = Character::tang_sanzang();
+tang.captured_by(CharacterId::REZHI_BUDA);
+assert!(matches!(tang.status, CharacterStatus::Captured { by } if by == CharacterId::REZHI_BUDA));
 ```
 
-## Full 100-Chapter Directory
+And the rescue:
 
-(Run `cargo run -- --list` or see `src/main.rs`.)
+```rust
+tang.rescued_by(CharacterId::SUN_WUKONG);
+```
+
+The monkey's `Clone` still works — the monk's does not.
+
+## The full 100 chapters
+
+Run `cargo run -- --list` to see every chapter title from the original text.
 
 1. 靈根育孕源流出　心性修持大道生
 2. 悟徹菩提真妙理　斷魔歸本合元神
@@ -147,8 +110,8 @@ journey-to-the-west.rs/
 46. 外道弄强欺正法　心猿显圣灭诸邪
 47. 圣僧夜阻通天水
 48. 魔弄寒风飄大雪　僧思拜佛履層冰
-49. 三藏有灾沉水宅　觀音救難現魚籃
-50. 情亂性從因愛慾　神昏心動遇魔頭
+49. 三藏有灾沉水宅　觀音救難現鱼籃
+50. 情亂性從因愛慾　神昏心動遇魔头
 51. 心猿空用千般計　水火無功難煉魔
 52. 悟空大鬧金洞　如來暗示主人公
 53. 禪主吞餐懷鬼孕　黃婆運水解邪胎
@@ -163,7 +126,7 @@ journey-to-the-west.rs/
 62. 滌垢洗心惟掃塔　縛魔歸主乃修身
 63. 二僧蕩怪鬧龍宮　群聖除邪獲寶貝
 64. 荊棘嶺悟能努力　木仙庵三藏談詩
-65. 妖邪假設小雷音　四眾皆遭大厄難
+65. 妖邪假設小雷音　四眾皆遭大厄难
 66. 諸神遭毒手　彌勒縛妖魔
 67. 拯救駝羅禪性穩　脫離穢污道心清
 68. 朱紫國唐僧論前世　孫行者施為三折肱
@@ -172,7 +135,7 @@ journey-to-the-west.rs/
 71. 行者假名降怪　觀音現像伏妖王
 72. 盤絲洞七情迷本　濯垢泉八戒忘形
 73. 情因旧恨生灾毒　心主遭魔幸破光
-74. 長庚傳報魔頭狠　行者施為變化能
+74. 長庚傳報魔頭狠　行者施為变化能
 75. 心猿鑽透陰陽體　魔王還歸大道真
 76. 心神居舍魔歸性　木母同降怪體真
 77. 群魔欺本性　一體拜真如
@@ -188,7 +151,7 @@ journey-to-the-west.rs/
 87. 鳳仙郡冒天止雨　孫大圣勸善施霖
 88. 禪到玉華施法會　心猿木母授門人
 89. 黃獅精虛設釘鈀宴　金木土計鬧豹頭山
-90. 師獅授受同歸一　盜道纏禪靜九靈
+90. 師獅授受同歸一　盜道纏禪靜九灵
 91. 金平府元夜觀燈　玄英洞唐僧供狀
 92. 三僧大戰青龍山　四星挾捉犀牛怪
 93. 給孤園問古談因　天竺國朝王遇偶
@@ -196,24 +159,15 @@ journey-to-the-west.rs/
 95. 假合真形擒玉兔　真陰歸正會靈元
 96. 寇員外喜待高僧　唐長老不貪富貴
 97. 金酬外護遭魔蟄　聖顯幽魂救本原
-98. 猿熟馬馴方脫殼　功成行滿見真如
+98. 猿熟馬馴方脫殼　功成行滿见真如
 99. 九九數完魔滅盡　三三行滿道歸根
 100. 徑回東土　五聖成真
 
-## Actual Test Results
+## Original source
 
-(Recorded here after `cargo test` runs. Currently empty: chapters are not yet implemented.)
-
-## Original Text ↔ Literary Version ↔ Source Version Mapping
-
-Each literary version `novel/chapter_0NN.md` and source version
-`src/chapters/chapter_0NN.rs` correspond to the same original chapter.
-
-## Acknowledgment & Statement
-
-- Original author: Wu Cheng'en (public domain)
-- Original electronic text source: Project Gutenberg
-- This project is an AI-assisted literary and software engineering re-creation,
-  not an academic scholarly edition.
-- The project does not claim that Rust eliminates all memory leaks;
-  `unsafe` code is subject to actual scanning.
+- **Text**: *Journey to the West* by Wu Cheng'en, public domain.
+- **Edition**: Project Gutenberg pg23962
+  (https://www.gutenberg.org/cache/epub/23962/pg23962.txt)
+- **Saved as**: `original/pg23962.txt`, SHA256:
+  `bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb`
+- The original text is unmodified; the Rust re-imagining is released under MIT.

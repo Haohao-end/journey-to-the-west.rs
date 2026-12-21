@@ -173,11 +173,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Some("chapter") | Some("--chapter") => {
             let Some(n) = args.get(1) else {
-                return Err(Box::new(CliError::MissingArgument("chapter 回数".to_string())));
+                return Err(Box::new(CliError::MissingArgument(
+                    "chapter 回数".to_string(),
+                )));
             };
-            let chapter = n
-                .parse::<u32>()
-                .map_err(|_| CliError::InvalidArgument(format!("回数必须为 1..=100，收到 \"{}\"", n)))?;
+            let chapter = n.parse::<u32>().map_err(|_| {
+                CliError::InvalidArgument(format!("回数必须为 1..=100，收到 \"{}\"", n))
+            })?;
             if !(1..=100).contains(&chapter) {
                 return Err(Box::new(CliError::InvalidArgument(format!(
                     "回数必须为 1..=100，收到 {}",
@@ -199,7 +201,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let mut state = WorldState::default();
             for chapter in 1..=100 {
                 let initial = state.clone();
-                WorldState::run_chapter(chapter, &initial, &mut state);
+                match WorldState::run_chapter(chapter, &initial, &mut state) {
+                    Ok(()) => {}
+                    Err(e) => {
+                        eprintln!("第 {} 回运行失败：{}", chapter, e);
+                        return Err(Box::new(CliError::UnknownChapter(chapter)));
+                    }
+                }
             }
             println!("全书终。唐僧四眾歷盡八十一難，至西天取得真經。");
         }

@@ -26,9 +26,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-
 
-      - name: cargo build
-        run: cargo build --release
+      - name: git check — no build artifacts in the index
+        run: |
+          git ls-files | grep -qE '^target/' && { echo 'ERROR: target/ must not be tracked by git'; git ls-files | grep -E '^target/' | head -20; exit 1; } || echo 'OK: no target/ in git index'
 
+      - name: cargo build --release
+        run: cargo build --release
       - name: cargo fmt --check
         run: cargo fmt --all -- --check
 

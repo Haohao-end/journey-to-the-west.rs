@@ -75,9 +75,13 @@ pub enum CharacterKind {
 /// 角色状态。
 #[derive(Debug, Clone, PartialEq)]
 pub enum CharacterStatus {
-    Alive { faith: u32 },
+    Alive {
+        faith: u32,
+    },
     /// 被囚禁/被摄/被变身等，持有时效性。
-    Captured { by: CharacterId },
+    Captured {
+        by: CharacterId,
+    },
     /// 已死而复活（如孙悟空）。
     Resurrected,
     /// 已升天/已成人。
@@ -175,7 +179,9 @@ impl Character {
 
     /// 唐僧脱困，所有权回归团队。
     pub fn rescued_by(&mut self, by: CharacterId) {
-        self.status = CharacterStatus::Alive { faith: self.faith_after_rescue() };
+        self.status = CharacterStatus::Alive {
+            faith: self.faith_after_rescue(),
+        };
         self.items.retain(|_| false); // 物品可能已丢失
         let _ = by;
     }

@@ -13,6 +13,10 @@ pub struct WorldState {
     pub pilgrims: Vec<CharacterId>,
     /// 已记录劫难（第八十九难簿）。
     pub tribulations: Vec<TribulationId>,
+    /// 世界已发生的重大事实（如"悟空已得长生妙道"），供跨章节剧情核验。
+    pub knowledge: Vec<String>,
+    /// 已到达过的地点。
+    pub locations: Vec<String>,
 }
 
 impl WorldState {
@@ -22,7 +26,11 @@ impl WorldState {
     ///
     /// # Errors
     /// 若章节未实现，返回明确错误，而非静默返回成功。
-    pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> Result<(), String> {
+    pub fn run_chapter(
+        chapter: u32,
+        state: &WorldState,
+        next: &mut WorldState,
+    ) -> Result<(), String> {
         crate::chapters::run(chapter, state, next)
     }
 }

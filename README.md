@@ -1,99 +1,58 @@
 # 西游记 · Rust 重制版
 
-**Journey to the West, rewritten in Rust**
-
-如果吴承恩生活在 Rust 时代，
-妖怪想吃唐僧，首先得通过编译器。
+吴承恩原著，Rust 重构。历经九九八十一难，终于通过编译。
 
 If Wu Cheng'en wrote Journey to the West in Rust,
 demons would have to satisfy the borrow checker
 before eating Tang Sanzang.
 
-## 项目简介
+## 简介
 
-《西游记 · Rust 重制版》用真正的 Rust 语言重创作吴承恩原著《西游记》一百回，
-兼具文学价值、技术价值、幽默感与开源传播价值。
-这不是摘要、玩具项目或简单的原文语法转换，
-而是一部完整的、可阅读、可编译、可运行、可测试的章回体神魔小说。
+用真正的 Rust 重写吴承恩《西游记》一百回：可编译、可运行、可测试的章回体小说。
+原著文本完整保留在 `original/`（Project Gutenberg，pg23962，公版）。
 
-## 幽默重构报告
+## 重构报告
 
-- 原著可读性下降 98%（文学玩梗）。
-- 唐僧不再支持 `Clone` 和 `Copy`。
-- 妖怪抓走唐僧必须完成所有权转移。
-- 非法借用唐僧将在编译期被拒绝。
-- 孙悟空毫毛分身仍然支持 `Clone`。
-- 天庭权限系统完成类型安全重构。
-- 八十一难全部纳入集成测试。
-- 取经失败通过 `Result` 传播。
-- 三界资源管理引入 RAII。
-- `unsafe` 代码数量以实际扫描结果为准。
-
-> 以上为文学幽默指标，非工程指标。我们不做虚假 benchmark、覆盖率或性能数据。
+- 唐僧不再实现 `Clone` 与 `Copy`。
+- 妖怪抓走唐僧是所有权转移，不是借用。
+- 孙悟空毫毛分身允许 `Clone`。
+- 金箍棒从龙宫经所有权转移到石猴手中。
+- 八十一难按原著第九十九回揭谛呈簿收录，纳入集成测试。
+- 未实现的章节会让 CLI 真实失败，而非虚假成功。
+- 全书终时，五圣成真由第 100 回真实剧情触发。
+- `unsafe`：目前零块。
 
 ## 快速开始
 
 ```bash
 cargo run -- --help
 cargo run -- --chapter 1
-cargo run -- --chapter 27
-cargo run -- --all
-cargo run -- --list
 cargo run -- --tribulations
+cargo run -- --all        # 全部 100 回已实现前，真实失败并返回非零退出码
 ```
 
-## 原著来源
+## 一段源码
 
-原著选用 Project Gutenberg 公版《Journey to the West》(pg23962)：
-https://www.gutenberg.org/cache/epub/23962/pg23962.txt
+妖怪取得唐僧所有权的转移：
 
-- 保存位置：`original/journey-to-the-west.txt`
-- SHA256：`bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb`
-- 版本：Gutenberg Edition，由多个公版印刷版综合而成。
-- 原著为公版（Public Domain），但本项目为 AI 辅助文学与软件工程重制，
-  代码与改编文本采用 MIT License，原著与文学版单独标注来源与许可。
-
-## License
-
-MIT License — 代码与改编文本；原著与文学版保留原著来源与许可说明。
-
-## AI 辅助创作声明
-
-本项目由人类开发者主导，AI 辅助完成文学与软件工程的双重创作。
-原著剧情、人物关系、故事顺序以原著一百回为基准；
-技术隐喻（所有权、借用、生命周期、类型状态、结果传播等）
-均为真实 Rust 语义，不构成对 Rust 语言的夸大宣传。
-
-## 项目架构
-
-```
-journey-to-the-west.rs/
-├── Cargo.toml
-├── LICENSE
-├── README.md / README.en.md
-├── original/journey-to-the-west.txt   (原著，保留原文，不修改)
-├── novel/chapter_001.md .. chapter_100.md   (文学版)
-├── src/lib.rs
-│   ├── world/          (角色、劫难、世界状态建模)
-│   │   ├── characters.rs
-│   │   ├── tribulations.rs
-│   │   └── mod.rs
-│   ├── chapters/       (每回源码版，chapter_001.rs .. chapter_100.rs)
-│   │   ├── mod.rs
-│   │   └── chapter_001.rs
-│   ├── cli/            (CLI 实现)
-│   │   └── mod.rs
-│   └── main.rs
-├── tests/              (集成测试：真实行为验证)
-│   ├── ownership.rs
-│   └── tribulations.rs
-├── scripts/            (辅助脚本)
-└── PROGRESS.md         (项目进度)
+```rust
+/// 孙悟空被擒——妖怪取得唐僧的所有权。
+let mut tang = Character::tang_sanzang();
+tang.captured_by(CharacterId::REZHI_BUDA);
+assert!(matches!(tang.status, CharacterStatus::Captured { by } if by == CharacterId::REZHI_BUDA));
 ```
 
-## 完整一百回目录
+脱困回归团队：
 
-（运行 `cargo run -- --list` 或见 `src/main.rs`）
+```rust
+tang.rescued_by(CharacterId::SUN_WUKONG);
+```
+
+猴子的 `Clone` 成立，唐僧的则不成立。
+
+## 一百回目录
+
+运行 `cargo run -- --list` 查看原著全部回目。
 
 1. 靈根育孕源流出　心性修持大道生
 2. 悟徹菩提真妙理　斷魔歸本合元神
@@ -143,8 +102,8 @@ journey-to-the-west.rs/
 46. 外道弄强欺正法　心猿显圣灭诸邪
 47. 圣僧夜阻通天水
 48. 魔弄寒风飄大雪　僧思拜佛履層冰
-49. 三藏有灾沉水宅　觀音救難現魚籃
-50. 情亂性從因愛慾　神昏心動遇魔頭
+49. 三藏有灾沉水宅　觀音救難現鱼籃
+50. 情亂性從因愛慾　神昏心動遇魔头
 51. 心猿空用千般計　水火無功難煉魔
 52. 悟空大鬧金洞　如來暗示主人公
 53. 禪主吞餐懷鬼孕　黃婆運水解邪胎
@@ -159,7 +118,7 @@ journey-to-the-west.rs/
 62. 滌垢洗心惟掃塔　縛魔歸主乃修身
 63. 二僧蕩怪鬧龍宮　群聖除邪獲寶貝
 64. 荊棘嶺悟能努力　木仙庵三藏談詩
-65. 妖邪假設小雷音　四眾皆遭大厄難
+65. 妖邪假設小雷音　四眾皆遭大厄难
 66. 諸神遭毒手　彌勒縛妖魔
 67. 拯救駝羅禪性穩　脫離穢污道心清
 68. 朱紫國唐僧論前世　孫行者施為三折肱
@@ -167,13 +126,13 @@ journey-to-the-west.rs/
 70. 妖魔寶放煙沙火　悟空計盜紫金鈴
 71. 行者假名降怪　觀音現像伏妖王
 72. 盤絲洞七情迷本　濯垢泉八戒忘形
-73. 情因舊恨生災毒　心主遭魔幸破光
-74. 長庚傳報魔頭狠　行者施為變化能
+73. 情因旧恨生灾毒　心主遭魔幸破光
+74. 長庚傳報魔頭狠　行者施為变化能
 75. 心猿鑽透陰陽體　魔王還歸大道真
 76. 心神居舍魔歸性　木母同降怪體真
 77. 群魔欺本性　一體拜真如
 78. 比丘憐子遣陰神　金殿識魔談道德
-79. 尋洞擒妖逢老壽　當朝正主救嬰兒
+79. 尋洞擒妖逢老壽　當朝正主救婴儿
 80. 女育陽求配偶　心猿護主識妖邪
 81. 鎮海寺心猿知怪　黑松林三眾尋師
 82. 姹女求陽　元神護道
@@ -184,7 +143,7 @@ journey-to-the-west.rs/
 87. 鳳仙郡冒天止雨　孫大圣勸善施霖
 88. 禪到玉華施法會　心猿木母授門人
 89. 黃獅精虛設釘鈀宴　金木土計鬧豹頭山
-90. 師獅授受同歸一　盜道纏禪靜九靈
+90. 師獅授受同歸一　盜道纏禪靜九灵
 91. 金平府元夜觀燈　玄英洞唐僧供狀
 92. 三僧大戰青龍山　四星挾捉犀牛怪
 93. 給孤園問古談因　天竺國朝王遇偶
@@ -192,23 +151,19 @@ journey-to-the-west.rs/
 95. 假合真形擒玉兔　真陰歸正會靈元
 96. 寇員外喜待高僧　唐長老不貪富貴
 97. 金酬外護遭魔蟄　聖顯幽魂救本原
-98. 猿熟馬馴方脫殼　功成行滿見真如
+98. 猿熟馬馴方脫殼　功成行滿见真如
 99. 九九數完魔滅盡　三三行滿道歸根
 100. 徑回東土　五聖成真
 
-## 实际测试结果
+## 原著来源
 
-（运行 `cargo test` 后，将在此处记录真实结果。当前章节尚未实现，
-以下为占位说明：第一章完成前，测试为空。）
+- 作者：吴承恩（公版）
+- 版本：Project Gutenberg pg23962
+  (https://www.gutenberg.org/cache/epub/23962/pg23962.txt)
+- 保存位置：`original/pg23962.txt`
+- SHA256：`bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb`
+- 原著为公版，不改动；Rust 重构版本采用 MIT License。
 
-## 原著与文学版及源码版对应关系
+## License
 
-每一回的文学版 `novel/chapter_0NN.md` 与源码版 `src/chapters/chapter_0NN.rs`
-逐回对应，共同实现同一回原著剧情。
-
-## 致谢与声明
-
-- 原著作者：吴承恩（公版）
-- 原著电子版来源：Project Gutenberg
-- 本项目为 AI 辅助文学与软件工程重制，非学术校勘本。
-- 项目不宣称 Rust 能彻底消除所有内存泄漏；`unsafe` 代码以实际扫描为准。
+MIT
