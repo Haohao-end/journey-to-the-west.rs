@@ -1,1 +1,0 @@
-rd_("Acjourney_to_the_west")

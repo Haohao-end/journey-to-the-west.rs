@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["characters","tribulations"],"struct":["WorldState"]};
