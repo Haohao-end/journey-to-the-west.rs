@@ -72,7 +72,10 @@ fn capture_records_explicit_holder() {
     let mut state = WorldState::default();
     // 九靈元聖噙走唐僧——持有关系显式登记。
     state.capture(CharacterId::TANG_SANZANG, CharacterId::TIANZUN);
-    assert_eq!(state.holders.get(&CharacterId::TANG_SANZANG), Some(&CharacterId::TIANZUN));
+    assert_eq!(
+        state.holders.get(&CharacterId::TANG_SANZANG),
+        Some(&CharacterId::TIANZUN)
+    );
 }
 
 #[test]
@@ -81,8 +84,14 @@ fn capture_overwrites_previous_holder() {
     state.capture(CharacterId::TANG_SANZANG, CharacterId::REZHI_BUDA);
     // 另一妖怪再从前者手中夺走唐僧——旧持有者失去所有权。
     state.capture(CharacterId::TANG_SANZANG, CharacterId::TIANZUN);
-    assert_eq!(state.holders.get(&CharacterId::TANG_SANZANG), Some(&CharacterId::TIANZUN));
-    assert!(!state.holders.values().any(|&id| id == CharacterId::REZHI_BUDA));
+    assert_eq!(
+        state.holders.get(&CharacterId::TANG_SANZANG),
+        Some(&CharacterId::TIANZUN)
+    );
+    assert!(!state
+        .holders
+        .values()
+        .any(|&id| id == CharacterId::REZHI_BUDA));
 }
 
 #[test]
@@ -98,7 +107,10 @@ fn golden_staff_transfer_recorded() {
     let mut state = WorldState::default();
     // 金箍棒自龙宫入悟空手。
     state.take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG);
-    assert_eq!(state.item_holders.get(&ItemId::JIN_GU_BANG), Some(&CharacterId::SUN_WUKONG));
+    assert_eq!(
+        state.item_holders.get(&ItemId::JIN_GU_BANG),
+        Some(&CharacterId::SUN_WUKONG)
+    );
     // 丢棒——持有记录清除。
     state.drop_item(ItemId::JIN_GU_BANG);
     assert!(!state.item_holders.contains_key(&ItemId::JIN_GU_BANG));
@@ -112,5 +124,8 @@ fn world_state_carries_holders_chapter_90() {
     next.pilgrims.push(CharacterId::TANG_SANZANG);
     WorldState::run_chapter(90, &base, &mut next).unwrap();
     // 第 90 回九靈元聖噙走唐僧——持有关系记录。
-    assert_eq!(next.holders.get(&CharacterId::TANG_SANZANG), Some(&CharacterId::TIANZUN));
+    assert_eq!(
+        next.holders.get(&CharacterId::TANG_SANZANG),
+        Some(&CharacterId::TIANZUN)
+    );
 }
