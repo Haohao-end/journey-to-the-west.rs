@@ -5,8 +5,7 @@
 //! 搧飄至小須彌山，幸遇靈吉菩薩，授定風丹。行者復至，以真手段搧之不
 //! 動，遂變蟭蟟蟲鑽入公主腹中，脅以痛楚，公主情願出借。然此扇是假，
 //! 反助火勢；火焰山土地提示：「若還要借真蕉扇，須是尋求大力王。」
-
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 火焰山——西方必由之路，八百里火焰，四週寸草不生。
 const HUOYAN_SHAN: &str = "火焰山";
@@ -87,7 +86,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("火焰山土地言真扇須尋大力王".to_string());
 
     // 劫難簿：路阻火焰山。
-    let _karma = TribulationId::of(47);
 
     let _wukong = Character::sun_wukong();
     let _bajie = Character::zhu_bajie();

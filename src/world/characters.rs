@@ -194,6 +194,27 @@ impl Character {
         let _ = by;
     }
 
+    /// 由角色 ID 取名字（供错误消息、状态报告等只读场景使用）。
+    ///
+    /// 未知 ID 返回 "Unknown" —— 此函數只供只讀場景使用，不應對任何
+    /// 非法 ID  panic，以避免在狀態報告中引發二次錯誤。
+    pub fn name_of(id: CharacterId) -> &'static str {
+        match id {
+            CharacterId::TANG_SANZANG => "唐僧",
+            CharacterId::SUN_WUKONG => "孙悟空",
+            CharacterId::ZHU_BAJIE => "猪八戒",
+            CharacterId::SHA_WUJING => "沙悟净",
+            CharacterId::WHITE_DRAGON => "白龙马",
+            CharacterId::GUANYIN => "观音",
+            CharacterId::REZHI_BUDA => "揭谛",
+            CharacterId::LAOMEI => "老母",
+            CharacterId::TIANZUN => "天尊",
+            CharacterId::RULAI => "如来",
+            CharacterId::GOLDEN_KONG => "金刚",
+            _ => "Unknown",
+        }
+    }
+
     fn faith_after_rescue(&self) -> u32 {
         match self.status {
             CharacterStatus::Alive { faith } => faith.saturating_sub(5),

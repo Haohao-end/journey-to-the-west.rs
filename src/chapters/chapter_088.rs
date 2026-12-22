@@ -5,8 +5,7 @@
 //! 神力，使三人各舉得起師之兵器。次日，王子請造兵器，鐵匠依樣打造。
 //! 金箍棒、九齒釘鈀、降妖寶杖，一放光芒，瑞氣沖天，妖氣潛至——豹頭山
 //! 虎口洞黃獅精夜盜三寶，奔其祖翁九靈元聖處去也。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 玉華州——三王子受教之地。
 const YUHUA_STATE: &str = "玉華州";
@@ -59,8 +58,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿——黃獅精虛設釘鈀宴、金木土計鬧豹頭山（第七十三、七十四難）。
-    let _karma = TribulationId::of(73);
-    let _karma2 = TribulationId::of(74);
 
     // 唐僧、八戒、沙僧——皆在場。
     let _tang = Character::tang_sanzang();

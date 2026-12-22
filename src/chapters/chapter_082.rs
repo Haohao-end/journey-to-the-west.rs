@@ -1,14 +1,16 @@
 //! 第八二回：姹女求陽　元神護道
 //!
-//! 八戒探山，見二女怪井上打水。行者在旁提示：溫柔為先，不可魯莽相称。
+//! 八戒探山，見二女怪井上打水。行者在旁提示：溫柔為先，不可魯莽相稱。
 //! 八戒變化黑胖和尚前去套話，方知女怪乃陷空山無底洞小妖，奉老夫人之命
 //! 取陰陽交媾之水，要設素筵席與唐僧成親——姹女求陽，圖長生也。八戒回報，
 //! 師徒定計，尾隨二怪入山，直至牌樓前，見「陷空山無底洞」六字。
 //! 行者變蒼蠅潛入洞中，見唐僧端坐，親口吐露堅拒妖惑之志：真陽一喪，
 //! 身墮輪迴。行者遂施變化，先變螫蜂打翻筵席，再扮紅桃，乘妖精一口吞下
 //! 之際，翻入其腹中。
-
-use crate::world::{Character, TribulationId, WorldState};
+//!
+//! 本章對應劫難簿「姹女求陽」（第八十二難），由 `canonical_list()` 統一
+//! 登記，本回不再重複登記劫難。
+use crate::world::WorldState;
 
 /// 陷空山——無底洞所在，姹女求陽之地。
 const XIANKONG_MOUNTAIN: &str = "陷空山";
@@ -51,10 +53,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         FLOWER_SHOE_DEMON
     ));
 
-    // 劫難簿——無底洞遭困（第六十九難），此回姹女求陽尚未完。
-    let _karma = TribulationId::of(69);
-
     // 唐僧堅守元陽，元神護道。
-    let _tang = Character::tang_sanzang();
-    let _ = _tang;
 }

@@ -9,7 +9,6 @@
 //! 1. 唐僧不可 Clone / Copy —— 其唯一性由类型约束保证；
 //! 2. 万物自有来处 —— 金箍棒来自龙宫（所有权可转移），
 //!    孙悟空来自仙石（天地所钟，非人力可造）。
-
 use crate::world::{Character, Tribulation, TribulationId, WorldState};
 
 /// 仙石——受天真地秀、日精月华，孕出一石卵，见风化作石猴。

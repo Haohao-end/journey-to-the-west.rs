@@ -5,8 +5,7 @@
 //! 騙回真扇，行者含定風丹不懼其扇。八戒助力，土地陰兵攔門，三家合戰
 //! 牛魔王一夜不分勝負；魔王閉洞，行者賭變化，諸神圍困，哪吒斬其六臂，
 //! 羅剎女獻扇。師徒扇熄火焰山，越過險阻，繼續西行。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 火焰山——八百里火焰，無路可通。
 const FLAME_MOUNTAIN: &str = "火焰山";
@@ -67,8 +66,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _flame_out = FLAME_MOUNTAIN_OUT;
 
     // 劫難簿——求取芭蕉扇（第 48 難）、收縛魔王（第 49 難）。
-    let _karma48 = TribulationId::of(48);
-    let _karma49 = TribulationId::of(49);
 
     // 行者得芭蕉扇——寶貝歸於團隊，火焰山由此可過。
     let _fan = BANJIAO_FAN;

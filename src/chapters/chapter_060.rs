@@ -6,8 +6,7 @@
 //! 精設宴。行者復變三十六斤螃蟹潛入，被擒假供，幸脫，遂盜辟水金睛獸，
 //! 變作牛王模樣至芭蕉洞，賺得羅剎女吐露真扇法訣：左手大指捻第七縷紅
 //! 絲，念「噓呵吸嘻吹呼」，扇便長一丈二尺。
-
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 積雷山摩雲洞——牛魔王棄羅剎所居，玉面公主招贅之處。
 const JILEI_SHAN: &str = "積雷山";
@@ -95,7 +94,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("牛王發現金睛獸被盜，趕來搶扇".to_string());
 
     // 劫難簿：求取芭蕉扇。
-    let _karma = TribulationId::of(48);
 
     let _wukong = Character::sun_wukong();
     let _bajie = Character::zhu_bajie();

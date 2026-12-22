@@ -4,8 +4,7 @@
 //! 師徒前行至烏斯藏國高老莊，高太公之女翠蘭三年前被雲棧洞豬精所占。
 //! 行者潛入後宅，變作女子戲弄豬精，豬精吐露本名「豬剛鬣」、家住雲棧洞，
 //! 行者現出原身，豬精化狂風逃回本洞，大戰一觸即發。
-
-use crate::world::{CharacterId, ItemId, TribulationId, WorldState};
+use crate::world::{CharacterId, ItemId, WorldState};
 
 /// 觀音院——黑風山旁的寺院，袈裟失而復得之處。
 const GUANYIN_HALL: &str = "觀音院";
@@ -72,7 +71,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿登記「收降八戒」（第 12 難），其斬草除根在第 19 回。
-    let _karma = TribulationId::of(12);
 
     // 唐僧重新持袈裟西行。
     let _kasaya = KASAYA_RECOVERED;

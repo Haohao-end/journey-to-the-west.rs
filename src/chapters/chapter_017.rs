@@ -26,8 +26,7 @@
 //! 行者遂奪回錦襕袈裟。
 //!
 //! 唐僧復得袈裟，师徒再啟行程。
-
-use crate::world::{CharacterId, ItemId, TribulationId, WorldState};
+use crate::world::{CharacterId, ItemId, WorldState};
 
 /// 黑風山——黑熊精（熊羆怪）巢穴。
 const BLACK_WIND_MOUNTAIN: &str = "黑風山";
@@ -103,7 +102,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：失卻袈裟（第 11 難）已在前回記；此回收伏妖邪，
     // 仍屬同難之延續，不另行增加。
-    let _karma11 = TribulationId::of(11);
 
     // 菩薩持袈裟寶——觀音菩薩道場中，袈裟之寶不滅。
     let _kasaya = ItemId::KASAYA;

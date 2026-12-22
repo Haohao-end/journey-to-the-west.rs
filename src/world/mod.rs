@@ -20,6 +20,13 @@ pub struct WorldState {
 }
 
 impl WorldState {
+    /// 記錄一處地點——去重，已到達過則不重複登記。
+    pub fn record_location(&mut self, place: &str) {
+        if !self.locations.iter().any(|l| l.contains(place)) {
+            self.locations.push(place.to_string());
+        }
+    }
+
     /// 播放第 `chapter` 回，更新世界状态。
     /// 独立运行某一回时， caller 必须先填入此前必要依赖（
     /// 例如独立运行第 12 回前，须先使唐僧进入世界状态）。

@@ -7,8 +7,7 @@
 //! 行者變穿山甲，從地底鑽出二十餘里。黎山老姆化孝婦，指點
 //! 紫雲山千花洞毘藍婆菩薩。菩薩以昴日星官眼中煉成的繡花針，
 //! 破除金光，收服蜈蚣精，又以解毒丹救了唐僧三人。
-
-use crate::world::{TribulationId, WorldState};
+use crate::world::WorldState;
 
 const HUANG_HUA_GUAN: &str = "黃花觀";
 const ZI_YUN_SHAN: &str = "紫雲山";
@@ -21,8 +20,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 73);
 
     // 劫難簿：第六十難，多目遭傷。
-    let _karma = TribulationId::of(60);
-    let _ = _karma;
 
     // 唐僧師徒路過黃花觀，觀主相邀入內。
     next.locations.push(HUANG_HUA_GUAN.to_string());

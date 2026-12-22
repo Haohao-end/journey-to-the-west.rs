@@ -5,8 +5,7 @@
 //! 又受金銀綾錦之賜而不受；待出城之後，施定身法縛住君臣，唐僧得脫，
 //! 順大路直往西行。正欲遠遁，路傍忽閃一女魅，捲起旋風，攝唐僧而去，
 //! 不知所往。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 西梁女國——國中盡是婦女，更無男子。
 const XIOLIANG_NU_GUO: &str = "西梁女國";
@@ -56,7 +55,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(format!("{}攝唐僧而去", "風月魔"));
 
     // 劫難簿：西梁國留婚。
-    let _karma = TribulationId::of(43);
 
     let _wukong = Character::sun_wukong();
     let _bajie = Character::zhu_bajie();

@@ -4,8 +4,7 @@
 //! 行者變雲水全真入城，探知冤情；夜闖三清觀，假扮三清受用供養，
 //! 以尿尿作聖水戲弄三仙。次日金鑾殿上，三藏護持關文，與三仙周旋。
 //! 本章為三難之首「搬運車遲」，伏線於車迟國滅妖。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::WorldState;
 
 /// 車迟國——敬道滅僧之國。
 const CHECHI_STATE: &str = "車迟國";
@@ -32,9 +31,7 @@ const GRAIN_CYCLE_SECRET: &str = "五穀輪迴之所";
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 車迟國敬道滅僧——三仙惑主，拆寺毀像。
     for place in [CHECHI_STATE, THREE_PURITIES_TEMPLE, ZHIYUAN_TEMPLE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
-        }
+        next.record_location(place);
     }
     next.knowledge
         .push("車迟國敬道滅僧，拆寺毀像，追僧度牒".to_string());
@@ -54,11 +51,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 打殺兩道士——行者在城外以鐵棒懲治追打道士。
     next.knowledge
         .push("行者打死追打之二道士，惹出人命".to_string());
-
-    // 劫難簿：搬運車遲（第 33 難）——此回起三難之端。
-    let _karma33 = TribulationId::of(33);
-
-    let _monkey = CharacterId::SUN_WUKONG;
-    let _pig = CharacterId::ZHU_BAJIE;
-    let _tang = CharacterId::TANG_SANZANG;
 }

@@ -9,7 +9,6 @@
 //!
 //! 本章金箍棒入悟空手，乃取之海底、用之有方；九幽十類盡除名，
 //! 從此生死簿上無名，天曹地府皆不置可否——此為大自在之始。
-
 use crate::world::{Character, ItemId, WorldState};
 
 /// 天河定針——金箍棒之本名，原是大禹治水之時，神針鎮海。
@@ -43,7 +42,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _gold_bar = Character::sun_wukong().items[0];
     assert_eq!(_gold_bar, ItemId::JIN_GU_BANG);
     let _bar = Character::sun_wukong().items[0];
-    let _weight = BAR_HEAVY.len() as u32;
+    let _ = BAR_HEAVY;
 
     // 悟空親至東海龍宮，四海神兵皆拱伏。
     next.locations.push(EAST_SEA_DRAGON_PALACE.to_string());
@@ -53,8 +52,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(SEA_TREASURES.to_string());
     next.knowledge.push(BAR_HEAVY.to_string());
     next.knowledge.push(format!(
-        "如意金箍棒，原是大禹治水之定海神針，重{}斤，被悟空自東海龍宮攜回花果山",
-        _weight
+        "如意金箍棒，原是大禹治水之定海神針，重一萬三千五百斤，\
+        被悟空自東海龍宮攜回花果山",
     ));
 
     // 悟空打入幽冥，十代閻君、牛頭馬面，糾集九幽惡鬼，皆被掃蕩。

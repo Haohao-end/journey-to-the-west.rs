@@ -5,8 +5,7 @@
 //! 妖兵。行者變小和尚試探，又變小妖聽取口風，得知獅子吞天兵、
 //! 象捲人如捲草、鵬有陰陽二氣瓶之能。行者奪得小妖牌，冒充
 //! 總巡風，唬得滿山小妖四散。
-
-use crate::world::{TribulationId, WorldState};
+use crate::world::WorldState;
 
 const SHI_TUO_LING: &str = "獅駝嶺";
 const SHI_TUO_DONG: &str = "獅駝洞";
@@ -17,8 +16,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 74);
 
     // 劫難簿：第六十一難，路阻獅駝。
-    let _karma = TribulationId::of(61);
-    let _ = _karma;
 
     // 唐僧師徒行至獅駝嶺，山高聳入雲，太白金星化身老者攔路報信。
     next.locations.push(SHI_TUO_LING.to_string());

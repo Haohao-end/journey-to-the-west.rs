@@ -17,8 +17,7 @@
 //! 皈依。大鵬展翅欲逃，如來閃金光變作一點鮮血，大鵬一爪叼來，
 //! 被如來反手按住，收為護法。行者直入城中，救出唐僧，一眾
 //! 飽餐，收拾西行。
-
-use crate::world::{TribulationId, WorldState};
+use crate::world::WorldState;
 
 const SHI_TUO_GUO: &str = "獅駝城";
 const JIN_XIANG_TING: &str = "錦香亭";
@@ -33,8 +32,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 77);
 
     // 劫難簿：第六十四難，請佛收魔。
-    let _karma = TribulationId::of(64);
-    let _ = _karma;
 
     // 三魔齊出，與行者師徒戰經多時。八戒腿慢，被青獅砍傷擒
     // 獲，綑在金鑾殿下。沙僧被老象捲手擄去。

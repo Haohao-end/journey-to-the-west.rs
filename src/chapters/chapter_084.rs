@@ -8,8 +8,7 @@
 //! 行者夜闖皇城，使大分身法佈散瞌睡蟲，拔毫毛化作千百剃刀，一夜之間
 //! 剃盡皇宮內院、五府六部官員髮髻。次日早朝，君臣上殿，俱是光頭，
 //! 國王恍然悟前非，改國號「欽法國」，師徒得以通行。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 滅法國——國王許願殺僧，師徒避行之路。
 const MIEFO_STATE: &str = "滅法國";
@@ -62,7 +61,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿——滅法國難行（第七十難）。
-    let _karma = TribulationId::of(70);
 
     // 唐僧身在其中，國號更張乃天下事。
     let _tang = Character::tang_sanzang();

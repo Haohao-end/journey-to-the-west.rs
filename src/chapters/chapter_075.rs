@@ -9,16 +9,13 @@
 //! 三刀放唐僧過路。行者銅頭鐵腦，任其砍斫，老魔一刀劈成兩半，
 //! 行者打個滾變出兩個身子。老魔求打一拳，行者收身湊上，一棍打
 //! 去。老魔張口便吞，卻把行者吞入腹中。
-
-use crate::world::{TribulationId, WorldState};
+use crate::world::WorldState;
 
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 第七十五回：心猿鑽透陰陽體，魔王還歸大道真。
     assert_eq!(_chapter, 75);
 
     // 劫難簿：第六十二難，怪分三色。
-    let _karma = TribulationId::of(62);
-    let _ = _karma;
 
     // 獅駝洞三魔高坐，中間青毛獅子，左手黃牙老象，右手雲程萬里鵬。
     next.knowledge.push("青毛獅子".to_string());

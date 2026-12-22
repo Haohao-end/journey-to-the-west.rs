@@ -9,8 +9,7 @@
 //! 九頭獅子，須至東極妙巖宮請天尊方能收伏。行者星夜奔東天門，入妙巖
 //! 宮，天尊喚獅奴，騎獅下降，念咒收服。師徒王子俱釋，火燒九曲盤桓洞。
 //! 兵器鑄成，金箍棒千斤，釘鈀寶杖各八百斤；王子皆能操演，師徒啟程。
-
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 豹頭山——黃獅精巢穴所在。
 const BAOTOU_MOUNTAIN: &str = "豹頭山";
@@ -95,7 +94,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("金箍棒千斤，九齒釘鈀、降妖寶杖各八百斤，王子皆能操演".to_string());
 
     // 劫難簿——竹節山遭難（第七十五難）。
-    let _karma = TribulationId::of(75);
 
     // 唐僧被九口噙走——其唯一性在，救援靠師徒與天尊。
     let _tang = Character::tang_sanzang();

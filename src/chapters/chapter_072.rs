@@ -7,8 +7,7 @@
 //! 罩住，絆腳跌倒。妖精喚出七蟲——蜜、螞、蠦、班、蜢、蜡、
 //! 蜻——眾小蟲遮天蔽日，悟空拔毫毛化作七樣鷹鷂，啄盡群蟲，
 //! 師徒救回唐僧，焚洞而去。
-
-use crate::world::{TribulationId, WorldState};
+use crate::world::WorldState;
 
 const PAN_SI_MOUNTAIN: &str = "盤絲嶺";
 const SPIDER_CAVE: &str = "盤絲洞";
@@ -19,8 +18,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 72);
 
     // 劫難簿：第五十九難，七情迷沒。
-    let _karma = TribulationId::of(59);
-    let _ = _karma;
 
     // 唐僧路過盤絲嶺荒莊，見四女刺綉、三女踢毬，欣然入內化齋。
     next.locations.push(PAN_SI_MOUNTAIN.to_string());

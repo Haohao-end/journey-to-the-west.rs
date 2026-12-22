@@ -13,8 +13,7 @@
 //! 立其為祖。沙僧大怒，一杖打死偽造之猴精，被圍走脫，奔南海普陀崖求
 //! 告菩薩。菩薩曰：行者已在此四日，何曾放歸花果山？命沙僧同往水簾洞
 //! 辨真假。
-
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 落伽山普陀崖——觀音菩薩道場，行者負笈往此告求。
 const LUOGA_SHAN: &str = "落伽山";
@@ -79,7 +78,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("命沙僧同往水簾洞辨真假".to_string());
 
     // 劫難簿：難辨獼猴之前奏。
-    let _karma = TribulationId::of(46);
 
     let _wukong = Character::sun_wukong();
     let _bajie = Character::zhu_bajie();

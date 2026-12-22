@@ -8,8 +8,7 @@
 //! 出關時誤答三年可回，今已歷十四載，取經未卜，豈敢再違圣旨？
 //! 員外之母遂生妒恨，陰教二子寇梁、寇棟告狀：唐僧点燈、八戒殺人、
 //! 沙僧劫銀、行者打死員外。長老聞之惶懼，遂堅辭。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 銅臺府——天竺國之城。
 const TONGTAI_PREFECTURE: &str = "銅臺府";
@@ -56,5 +55,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「銅臺府監禁」（第 79 難）——此回起因，第 97 回明正。
-    let _karma = TribulationId::of(79);
 }

@@ -10,8 +10,7 @@
 //! 主之子指認「冤家在我家裏也」，密告師徒夜遁。賊徒天明追及，行者再逞
 //! 神通，盡殺其眾，斬其渠魁之首獻於長老。長老驚駭，念緊箍咒十數遍，
 //! 逐行者而去。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 草寇——路劫僧侶的強人，二首領青臉獠牙、暴睛圜眼。
 const CAOKOU: &str = "草寇";
@@ -87,7 +86,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push(format!("{}念緊箍咒逐{}", "唐僧", "行者"));
 
     // 劫難簿：再貶心猿。
-    let _karma = TribulationId::of(45);
 
     let _wukong = Character::sun_wukong();
     let _bajie = Character::zhu_bajie();

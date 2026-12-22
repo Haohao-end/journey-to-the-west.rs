@@ -3,8 +3,7 @@
 //! 紅孩兒號聖嬰大王，使三昧真火，敗行者，攝唐僧；又變觀音菩薩，
 //! 騙八戒入洞，裝入如意袋。行者識破，變銷金包袱入洞，見八戒受縛。
 //! 本章對應劫難：第二十九難「風攝聖僧」、第三十難「心猿遭害」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::WorldState;
 
 /// 火雲洞——紅孩兒巢穴，枯松澗號山。
 const FIRE_CAVE: &str = "火雲洞";
@@ -43,12 +42,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者入洞——變銷金包袱，見八戒受縛。
     next.knowledge
         .push("行者變銷金包袱，潛入火雲洞，見八戒吊於如意袋中".to_string());
-
-    // 劫難簿：風攝聖僧（第 29 難）、心猿遭害（第 30 難）。
-    let _karma29 = TribulationId::of(29);
-    let _karma30 = TribulationId::of(30);
-
-    let _monkey = CharacterId::SUN_WUKONG;
-    let _pig = CharacterId::ZHU_BAJIE;
-    let _tang = CharacterId::TANG_SANZANG;
 }

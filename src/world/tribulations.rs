@@ -7,8 +7,16 @@ use std::fmt;
 pub struct TribulationId(u32);
 
 impl TribulationId {
+    /// 劫难簿登记上限——81 难满则证果，多於 81 者视为非法。
+    pub const MAX: u32 = 81;
+
     pub fn of(n: u32) -> Self {
         TribulationId(n)
+    }
+
+    /// 校验劫难编号是否合法（1..=81）。
+    pub fn is_valid(n: u32) -> bool {
+        (1..=TribulationId::MAX).contains(&n)
     }
 
     pub fn as_u32(&self) -> u32 {

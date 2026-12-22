@@ -5,8 +5,7 @@
 //! 行者趕到助陣，虎先鋒使金蟬脫殼計——剝虎皮苫蓋臥虎石，真身化作狂風，
 //! 回洞將唐僧攝去。八戒、行者尋至黃風洞，行者獨自上山索戰，虎先鋒領五十
 //! 小妖下山迎敵，被行者打敗，狂奔出逃，途中反被八戒一鈀築死。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 黃風嶺——八百里黃風嶺，山中有妖怪。
 const HUANGFENG_MOUNTAIN: &str = "黃風嶺";
@@ -50,7 +49,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿「黃風怪阻」（第 13 難）——此回起因；「請求靈吉」（第 14 難）
     // 待靈吉菩薩降伏黃風怪之回。
-    let _karma = TribulationId::of(13);
 
     // 唐僧被攝——由黃風怪（靈吉菩薩前身）所攝，此難完結在第 14 回。
     let _captured = CharacterId::TANG_SANZANG;

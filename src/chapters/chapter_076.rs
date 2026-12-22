@@ -11,8 +11,7 @@
 //! 入宮。行者見師父遭難，前往靈山求如來佛祖。如來喚文殊、
 //! 普賢，收青獅白象；又親往獅駝城，金光一晃，大鵬現形，
 //! 被如來收為護法。行者救出唐僧，師徒重聚，西行而去。
-
-use crate::world::{TribulationId, WorldState};
+use crate::world::WorldState;
 
 const QING_SHI: &str = "青獅";
 const BAI_XIANG: &str = "白象";
@@ -25,8 +24,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 76);
 
     // 劫難簿：第六十三難，城裏遇災。
-    let _karma = TribulationId::of(63);
-    let _ = _karma;
 
     // 行者被青毛獅子吞入腹中，獅子哀告饒命。
     next.knowledge.push(QING_SHI.to_string());

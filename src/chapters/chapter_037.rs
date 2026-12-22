@@ -6,8 +6,7 @@
 //! 年，江山盡屬全真假扮。唐僧以紅金漆匣盛白玉珪，變作二寸小
 //! 和尚入匣，由太子捧進寺中，以「立帝貨」寶盒試其真假。
 //! 本章對應劫難：第三十一難「請聖降妖」、第三十二難「黑河沉沒」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 寶林寺——唐僧夜宿之處，鬼王拜謁之地。
 const BAOLIN_TEMPLE: &str = "寶林寺";
@@ -77,8 +76,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 劫難簿：請聖降妖（第 31 難）、黑河沉沒（第 32 難）。
-    let _karma31 = TribulationId::of(31);
-    let _karma32 = TribulationId::of(32);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _pig = CharacterId::ZHU_BAJIE;

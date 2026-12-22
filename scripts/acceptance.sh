@@ -9,7 +9,9 @@
 #
 # Output directory: $HOME/.journey-to-the-west-qa/<UTC timestamp>/
 
-set -uo pipefail
+set -u
+# 任何子命令失败即退出（拒绝假通过）。
+set -o pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -46,6 +48,8 @@ fi
 TS="$(date +%s%3N 2>/dev/null || date +%s)"
 OUT="$HOME/.journey-to-the-west-qa/${TS}"
 mkdir -p "$OUT"
+# Exit immediately on any FAIL — no false positives.
+FAIL=0
 
 # Record environment information.
 {
@@ -81,13 +85,30 @@ echo "OUT=$OUT"
   fi
   echo "SHA256:"
   shasum -a 256 "$ORIG"
+  EXPECTED="bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb"
+  ACTUAL="$(shasum -a 256 "$ORIG" | awk '{print $1}')"
+  if [[ "$ACTUAL" == "$EXPECTED" ]]; then
+    echo "SHA256 OK"
+  else
+    echo "SHA256 MISMATCH (expected=$EXPECTED actual=$ACTUAL)" >&2
+    FAIL=1
+  fi
   echo "LINES: $(wc -l < "$ORIG")"
   echo "--- Chapter 1 ---"
   grep -n "第一回" "$ORIG" | head -2
   echo "--- Chapter 100 ---"
-  grep -n "第一〇〇回" "$ORIG" | head -2
+  grep -n "第一百回" "$ORIG" | head -2
   echo "--- Chinese chapter heading count ---"
-  grep -c "^第[一二三四五六七八九十]回" "$ORIG" || true
+  # 原著每回回目为「第 X 回」形式（含「一〇〇」等汉字数字，含「〇」字符）。
+  # 统计 1..100 回。
+  CHAPTER_COUNT="$(grep -cE '^第[一二三四五六七八九十〇]+回' "$ORIG")"
+  echo "count=$CHAPTER_COUNT"
+  if [[ "$CHAPTER_COUNT" -eq 100 ]]; then
+    echo "Chapter count OK (100)"
+  else
+    echo "Chapter count MISMATCH (expected 100, got $CHAPTER_COUNT)" >&2
+    FAIL=1
+  fi
   echo "--- Chapter 1 heading content ---"
   grep -n "靈根育孕" "$ORIG" | head -2
 } > "$OUT/ORIGINAL.txt" 2>&1
@@ -159,12 +180,13 @@ echo "OUT=$OUT"
 {
   echo "== Engineering acceptance =="
 
-  # 1) cargo fmt
+  # 1) cargo fmt — 失败即 FAIL，拒绝假通过。
   echo "--- cargo fmt --all -- --check ---"
   if cargo fmt --all -- --check; then
     echo "PASS"
   else
     echo "FAIL"
+    FAIL=1
   fi
 
   # 2) cargo clippy
@@ -173,16 +195,17 @@ echo "OUT=$OUT"
     echo "PASS"
   else
     echo "FAIL"
+    FAIL=1
   fi
 
-  # 3) cargo test
+  # 3) cargo test — 以实际退出码判断（cargo test 失败时退出码非零）。
   echo "--- cargo test --all-targets --all-features ---"
-  cargo test --all-targets --all-features > "$OUT/TESTS.log" 2>&1
-  if grep -q "test result: ok" "$OUT/TESTS.log"; then
+  if cargo test --all-targets --all-features > "$OUT/TESTS.log" 2>&1; then
     echo "PASS"
     grep "test result" "$OUT/TESTS.log"
   else
     echo "FAIL"
+    FAIL=1
     grep "test result\|FAILED\|failures:" "$OUT/TESTS.log" | head -10
   fi
 
@@ -192,6 +215,7 @@ echo "OUT=$OUT"
     echo "PASS"
   else
     echo "FAIL"
+    FAIL=1
   fi
 
   # 5) cargo build --release
@@ -200,15 +224,17 @@ echo "OUT=$OUT"
     echo "PASS"
   else
     echo "FAIL"
+    FAIL=1
   fi
 
-  # 6) cargo run -- --all
-  #  Must fail when unimplemented chapters exist; must succeed after all are implemented.
+  # 6) cargo run -- --all — 百回顺序执行；缺失前置条件（如 81 难未完成）
+  # 不得通过。
   echo "--- cargo run --release -- --all ---"
   if cargo run --release -- --all; then
     echo "PASS"
   else
     echo "FAIL"
+    FAIL=1
   fi
 } > "$OUT/COMMANDS.log" 2>&1
 
@@ -221,8 +247,16 @@ echo "OUT=$OUT"
   echo "Currently unimplemented chapters: any chapter_*.rs not registered in chapters/mod.rs run branch."
   echo "--- static tribulation directory verification ---"
   grep -c "Tribulation {" src/world/tribulations.rs || true
-  echo "--- tribulation passed via test records ---"
-  grep "tribulation\|Tribulation" tests/tribulations.rs 2>/dev/null || true
+
+  # --- 测试层面的 81 难与团队完整性核验（tests/chapter_continuity.rs） ---
+  echo "--- tests/chapter_continuity.rs results ---"
+  if cargo test --all-targets --all-features chapter_continuity 2>&1 | tee "$OUT/TESTS.log"; then
+    echo "PASS: continuity tests"
+    cargo test --all-targets --all-features chapter_continuity 2>&1 | grep "test result"
+  else
+    echo "FAIL: continuity tests"
+    FAIL=1
+  fi
 } > "$OUT/CONTINUITY.txt" 2>&1
 
 # --------------------------------------------------------------

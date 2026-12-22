@@ -8,8 +8,7 @@
 //! 與娘娘、太子相認。師徒辭行，唐僧以袈裟、經卷酬恩。
 //! 本章對應劫難：第三十四難「大賭輸贏」、第三十五難「祛道興僧」、
 //! 第三十六難「路逢大水」、第三十七難「身落天河」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 寶林寺——唐僧夜宿之處。
 const BAOLIN_TEMPLE: &str = "寶林寺";
@@ -88,10 +87,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：大賭輸贏（第 34 難）、祛道興僧（第 35 難）、
     // 路逢大水（第 36 難）、身落天河（第 37 難）。
-    let _karma34 = TribulationId::of(34);
-    let _karma35 = TribulationId::of(35);
-    let _karma36 = TribulationId::of(36);
-    let _karma37 = TribulationId::of(37);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _pig = CharacterId::ZHU_BAJIE;

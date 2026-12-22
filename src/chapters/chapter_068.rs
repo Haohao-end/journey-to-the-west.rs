@@ -3,8 +3,7 @@
 //! 唐僧師徒至朱紫國，國王病重，懸絲診脈，知是「雙鳥失群」之症。
 //! 行者揭皇榜，以三折肱之能醫治國王相思病。國王欲授以江山，行者
 //! 不受，誓擒攝去金聖宮娘娘之妖邪。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 朱紫國——國王致病之邦。
 const ZHUZI_STATE: &str = "朱紫國";
@@ -23,7 +22,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge
         .push("行者揭皇榜，以三折肱之能醫治國王".to_string());
 
-    let _karma56 = TribulationId::of(56);
     let _dan = WUJIN_DAN;
 
     let _wukong = CharacterId::SUN_WUKONG;

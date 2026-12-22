@@ -8,8 +8,7 @@
 //! 天王不認，哪吒以劍架刀。真相大白：此女三百年前偷食如來香花寶燭，
 //! 被降不死，拜父王為義父，改名半截觀音、地涌夫人。天王點兵，同降陷空山。
 //! 行者尋得後花園深穴，哪吒率天兵一擁而入，僧寶俱獲，姹女還歸本性。
-
-use crate::world::{TribulationId, WorldState};
+use crate::world::WorldState;
 
 /// 陷空山——無底洞所在，姹女還歸本性之地。
 const XIANKONG_MOUNTAIN: &str = "陷空山";
@@ -64,7 +63,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("唐僧復還三眾，行囊白馬俱完".to_string());
 
     // 劫難簿——無底洞遭困（第六十九難）至此畫句。
-    let _karma = TribulationId::of(69);
 
     // 李天王、哪吒太子降妖——天上神將登場。
     let _ = crate::world::CharacterId::TIANZUN; // 天尊之位，代指天上降妖之力

@@ -22,8 +22,7 @@
 //! 洪江龍王遣鱉元帥迎光蕊還魂，賜如意珠、走盤珠、絞綃、明珠玉
 //! 帶。光蕊還魂重生，一家團聚。唐王升光蕊為學士。玄奘復歸金山
 //! 寺報法明長老之恩。
-
-use crate::world::WorldState; // note;
+use crate::world::WorldState;
 
 /// 陳光蕊——江州州主，玄奘之父，遭劉洪所害，死而復生。
 const CHEN_GUANGRUI: &str = "陳光蕊";

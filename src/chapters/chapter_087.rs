@@ -9,8 +9,7 @@
 //! 行者返下界，郡侯叩頭懺悔，召僧道啟建道場，滿城念佛。善念動天，
 //! 直符使者將文牒奏上，米面山俱倒、鎖梃亦斷。天尊遣鄧、辛、張、陶
 //! 四將率閃電娘子，隨行者下降鳳仙郡，聲雷掣電，甘雨三尺零四十二點。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 鳳仙郡——天竺外郡，三年旱灾之地。
 const FENGXIAN_COMMANDERY: &str = "鳳仙郡";
@@ -82,7 +81,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿——鳳仙郡求雨（第七十二難）。
-    let _karma = TribulationId::of(72);
 
     // 唐僧坐鎮，佛門加被。
     let _tang = Character::tang_sanzang();

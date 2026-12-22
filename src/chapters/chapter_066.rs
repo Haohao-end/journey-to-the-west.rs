@@ -5,8 +5,7 @@
 //! 將下山，亦被袋收。彌勒佛祖親至，現草庵種瓜，使行者變作熟瓜誘
 //! 黃眉吞食，從其腹中破而出，奪回后天袋與金鐃，黃眉童兒歸順。
 //! 唐僧等眾俱得釋放，諸神各返本位。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 小雷音寺——假雷音，黃眉僭建。
 const SMALL_LEIYIN_TEMPLE: &str = "小雷音寺";
@@ -39,8 +38,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("彌勒佛收黃眉童兒，金鐃、后天袋復歸".to_string());
     next.knowledge
         .push("唐僧師徒及諸神皆得釋放，各返本位".to_string());
-
-    let _karma54 = TribulationId::of(54);
 
     let _wukong = CharacterId::SUN_WUKONG;
     let _milfo = MILFO;

@@ -11,8 +11,7 @@
 //! 中，見唐僧坐左班繡墩，愁眉不展，便悄聲安慰。不多時宮官請國王
 //! 赴合巹嘉筵，唐僧被簇擁入宮，國王獨坐。八戒在驛中望眼欲穿，
 //! 未知的唐僧在內宮如何解脫，且聽下回分解。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 御花園——天竺國王款待駙馬與三徒之所，春景明媚。
 const IMPERIAL_GARDEN: &str = "御花園";
@@ -54,5 +53,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「天竺招婚」（第 78 難）——此難延續至第 95 回，太陰星君收玉兔。
-    let _karma = TribulationId::of(78);
 }

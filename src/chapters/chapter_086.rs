@@ -8,8 +8,7 @@
 //! 變作螻蟻，見唐僧綁在後園大樹之下，性命無恙。妖精計吃唐僧之謀，
 //! 行者使瞌睡蟲迷倒群妖，救出唐僧，又解救了被擄三日之樵子。
 //! 樵子之母八十有三，倚門痛哭。師徒飽以野菜，辭別上山，投西而去。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 隱霧山——豹子精巢穴所在。
 const YNW_MOUNTAIN: &str = "隱霧山";
@@ -55,7 +54,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("樵子之母八十有三，倚門痛哭；師徒飽以野菜而去".to_string());
 
     // 劫難簿——隱霧山遇魔（第七十一難）至此畫句。
-    let _karma = TribulationId::of(71);
 
     // 唐僧脫困，重歸三眾。
     let _tang = Character::tang_sanzang();

@@ -11,8 +11,7 @@
 //! 剃度受戒，拜行者、八戒為師兄，師徒四人齊集，登法船穩渡流沙。
 //!
 //! 本章對應劫難簿「流沙難渡」（第 15 難）、「收得沙僧」（第 16 難）。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 流沙河——八百里弱水三千，鵝毛飄不起，蘆花定底沉。
 const LIUSHA_RIVER: &str = "流沙河";
@@ -33,7 +32,25 @@ const RED_GOURD: &str = "紅葫蘆";
 const MAGIC_BOAT: &str = "法船";
 
 /// 播放第二二回：八戒大戰流沙河，木叉奉法收悟淨。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(
+    _chapter: u32,
+    _state: &WorldState,
+    next: &mut WorldState,
+) -> Result<(), String> {
+    // 團隊完整性：收沙僧前，唐僧、悟空、八戒已在團隊。
+    for id in [
+        CharacterId::TANG_SANZANG,
+        CharacterId::SUN_WUKONG,
+        CharacterId::ZHU_BAJIE,
+    ] {
+        if !next.pilgrims.contains(&id) {
+            return Err(format!(
+                "第 22 回需要唐僧、悟空、八戒已在团队；{} 尚未随队",
+                Character::name_of(id)
+            ));
+        }
+    }
+
     // 流沙河——八百里弱水三千，師徒至此難渡。
     if !next.locations.iter().any(|l| l.contains(LIUSHA_RIVER)) {
         next.locations.push(LIUSHA_RIVER.to_string());
@@ -75,11 +92,21 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿——「流沙難渡」（第 15 難）、「收得沙僧」（第 16 難）。
-    let _karma15 = TribulationId::of(15);
-    let _karma16 = TribulationId::of(16);
 
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
+
+    // 收沙僧入團隊——師徒四人齊集，登法船穩渡流沙。
+    if next.pilgrims.contains(&CharacterId::SHA_WUJING) {
+        return Err("沙悟净已在团队，不可重复登记".to_string());
+    }
+    next.pilgrims.push(CharacterId::SHA_WUJING);
+    next.knowledge.push(format!(
+        "{}拜入西行團隊，師徒四人齊集",
+        Character::sha_wujing().name
+    ));
+
+    Ok(())
 }

@@ -11,8 +11,7 @@
 //! 西海龍王遣太子摩昂率龜鱉黿鼉、蝦兵蟹將攔截，剖塵兒被縛，
 //! 井宿不慎咬斷辟寒兒頸項。行者鋸角剝皮，留角作證，將二怪押解
 //! 金平府明正其罪，焚燒玄英洞絕其根，百姓稱頌，史官立碑。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 青龍山——玄英洞所在，三怪巢穴。
 const QINGLONG_MOUNTAIN: &str = "青龍山";
@@ -92,7 +91,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「趕捉犀牛」（第 77 難）——犀牛怪伏誅，此難結束。
-    let _karma = TribulationId::of(77);
 
     // 唐僧師徒——四木禽星掃蕩群牛，救出唐僧師徒。
     let _saved = CharacterId::TANG_SANZANG.as_u32();

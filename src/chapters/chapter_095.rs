@@ -18,8 +18,7 @@
 //! 選雄雞千隻撒放山中，以除蜈蚣之害。公主回宮，君臣歡宴。唐僧
 //! 辭王，國王苦留，饋贈金銀寶貝，師徒一毫不受。唐僧遂與八戒
 //! 沙僧西行，未知的前路如何，且聽下回分解。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 廣寒宮——玉兔所居之月宮。
 const GUANGHAN_PALACE: &str = "廣寒宮";
@@ -102,5 +101,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「天竺招婚」（第 78 難）——此難至此結束。
-    let _karma = TribulationId::of(78);
 }

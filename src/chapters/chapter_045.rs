@@ -4,8 +4,7 @@
 //! 國王命賭祈雨：虎力大仙令牌風雲雷電，行者召四方神靈卻令其俱退，
 //! 靜坐誦經而大雨傾盆；又喚四海龍王現形，眾神俯伏。
 //! 本章對應劫難：第三十三難「搬運車遲」、第三十四難「大賭輸贏」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::WorldState;
 
 /// 祈雨高壇——賭雨之所。
 const RAIN_ALTAR: &str = "祈雨高壇";
@@ -27,6 +26,8 @@ const FOUR_SEAS_DRAGONS: &str = "四海龍王";
 
 /// 播放第四五回：三清觀大聖留名，車迟國猴王顯法。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+    next.record_location(RAIN_ALTAR);
+
     // 三仙譖訟——行者揭穿假三清。
     next.knowledge
         .push("三仙譖訟，行者揭穿假三清留名".to_string());
@@ -45,12 +46,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 關文賜還——國王准行。
     next.knowledge.push("國王准唐僧等護持關文西去".to_string());
-
-    // 劫難簿：搬運車遲（第 33 難）、大賭輸贏（第 34 難）。
-    let _karma33 = TribulationId::of(33);
-    let _karma34 = TribulationId::of(34);
-
-    let _monkey = CharacterId::SUN_WUKONG;
-    let _pig = CharacterId::ZHU_BAJIE;
-    let _tang = CharacterId::TANG_SANZANG;
 }

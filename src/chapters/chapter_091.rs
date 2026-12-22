@@ -9,8 +9,7 @@
 //! 今認得唐僧是聖僧之身，欲割其肉煎油食用。行者獨戰三怪，棒起斧來，
 //! 斗經百五十合勝負未分，日暮被群妖圍困，敗回慈雲寺。八戒沙僧急請
 //! 同往解救，三眾趁月出城，未知的的善惡，且聽下回分解。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 金平府——天竺國外郡，太守愛民，元夜高張燈火。
 const JINPING_PREFECTURE: &str = "金平府";
@@ -93,7 +92,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「玄英洞受苦」（第 76 難）——此回起因。
-    let _karma = TribulationId::of(76);
 
     // 唐僧被攝——此難持續至第 92 回，四星挾捉犀牛怪。
     let _captured = CharacterId::TANG_SANZANG.as_u32();

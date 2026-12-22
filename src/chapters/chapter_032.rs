@@ -5,8 +5,7 @@
 //! 八戒偷懶被釘醒，回到謊稱石頭山、石頭洞。行者笑其編謊，
 //! 八戒再探被金角、銀角小妖擒獲，擄入蓮花洞。
 //! 本章對應劫難：第二十四難「平頂山逢魔」、第二十五難「蓮花洞高懸」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 平頂山——金角、銀角大王所在，山徑六百里。
 const PINGDING_MOUNTAIN: &str = "平頂山";
@@ -113,8 +112,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 劫難簿：平頂山逢魔（第 24 難）、蓮花洞高懸（第 25 難）。
-    let _karma24 = TribulationId::of(24);
-    let _karma25 = TribulationId::of(25);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _pig = CharacterId::ZHU_BAJIE;

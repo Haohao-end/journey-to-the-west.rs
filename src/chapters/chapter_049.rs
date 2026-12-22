@@ -4,8 +4,7 @@
 //! 行者以搗蒜捶擊頂門，妖敗遁。行者赴南海求菩薩，菩薩現魚籃，
 //! 收走金魚精。白黿渡師徒過通天河，師徒再行。
 //! 本章對應劫難：第三十八難「魚籃現身」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::WorldState;
 
 /// 通天河——水黿之第所在。
 const TONGTIAN_RIVER: &str = "通天河";
@@ -35,9 +34,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("唐僧被囚水府石匣，未遭毒手".to_string());
 
     for place in [TONGTIAN_RIVER, WATER_MANSION, STONE_COFFIN].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
-        }
+        next.record_location(place);
     }
 
     // 行者訪南海——菩薩聞報，未及梳妝，現魚籃而出。
@@ -50,14 +47,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 白黿渡河——負師徒過八百里通天河，願問佛祖解脫本殼。
     next.knowledge
         .push("白黿背師徒渡通天河，願唐僧問佛祖解脫本殼之事".to_string());
-
-    // 劫難簿：魚籃現身（第 38 難）。
-    let _karma38 = TribulationId::of(38);
-
-    let _monkey = CharacterId::SUN_WUKONG;
-    let _pig = CharacterId::ZHU_BAJIE;
-    let _tang = CharacterId::TANG_SANZANG;
-    let _sha = CharacterId::SHA_WUJING;
-    let _dragon = CharacterId::WHITE_DRAGON;
-    let _guanyin = CharacterId::GUANYIN;
 }

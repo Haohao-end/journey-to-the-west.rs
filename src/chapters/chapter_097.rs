@@ -14,8 +14,7 @@
 //! 善緣簿案長，聽行者請求，復延員外陽壽一紀，令其還陽辨冤。員外
 //! 果於棺中甦醒，一家老小叩謝，刺史亦寬其子罪。唐僧師徒復西行，
 //! 未知的前路如何，且聽下回分解。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 const BENEFACITOR_KOU: &str = "寇洪";
 
@@ -82,5 +81,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「銅臺府監禁」（第 79 難）——此難至此結束。
-    let _karma = TribulationId::of(79);
 }

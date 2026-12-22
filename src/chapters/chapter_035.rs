@@ -7,8 +7,7 @@
 //! 大王終被行者以紫金紅葫蘆收伏。太上老君親臨，收雙童子歸天。
 //! 本章對應劫難：第二十六難「烏雞國救主」、第二十七難「被魔化身」、
 //! 第二十八難「號山逢怪」、第二十九難「風攝聖僧」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 蓮花洞——二魔巢穴。
 const LOTUS_CAVE: &str = "蓮花洞";
@@ -90,10 +89,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：烏雞國救主（第 26 難）、被魔化身（第 27 難）、
     // 號山逢怪（第 28 難）、風攝聖僧（第 29 難）。
-    let _karma26 = TribulationId::of(26);
-    let _karma27 = TribulationId::of(27);
-    let _karma28 = TribulationId::of(28);
-    let _karma29 = TribulationId::of(29);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _pig = CharacterId::ZHU_BAJIE;

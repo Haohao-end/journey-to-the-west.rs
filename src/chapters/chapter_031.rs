@@ -5,8 +5,7 @@
 //! 原來是奎木狼下界，玉帝命二十八宿收之。行者以紫金缽盂水退虎氣，
 //! 救回唐僧，送百花羞公主還朝。
 //! 本章對應劫難：第二十三難「金鑾殿變虎」至此完結。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 寶象國——百花羞公主故國，唐僧遇虎變之處。
 const BOXIANG_GUO: &str = "寶象國";
@@ -36,7 +35,11 @@ const TWENTY_EIGHT_XIU: &str = "二十八宿";
 const DOUSHUAI_MANSION: &str = "兜率宮";
 
 /// 播放第三一回：八戒義激猴王，行者智降妖怪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(
+    _chapter: u32,
+    _state: &WorldState,
+    next: &mut WorldState,
+) -> Result<(), String> {
     // 唐僧在寶象國金鑾殿被黃袍怪變作猛虎——妖術魘住，口眼難開。
     next.knowledge
         .push("唐僧在寶象國金鑾殿被黃袍怪變作猛虎".to_string());
@@ -72,10 +75,20 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push(format!("{}脫離妖怪，還朝見父王", BAOHUA_XIU));
 
     // 劫難簿：金鑾殿變虎（第 23 難）——唐僧脫虎形，師徒再行。
-    let _karma = TribulationId::of(23);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _pig = CharacterId::ZHU_BAJIE;
     let _tang = CharacterId::TANG_SANZANG;
     let _sha = CharacterId::SHA_WUJING;
+
+    // 行者歸隊——唐僧脫虎形，悟空返團，師徒重整。
+    if !next.pilgrims.contains(&CharacterId::SUN_WUKONG) {
+        next.pilgrims.push(CharacterId::SUN_WUKONG);
+    }
+    next.knowledge.push(format!(
+        "{}離隊復歸，師徒四人重整陣容",
+        Character::sun_wukong().name
+    ));
+
+    Ok(())
 }

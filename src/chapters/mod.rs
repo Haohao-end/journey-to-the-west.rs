@@ -102,6 +102,8 @@ pub mod chapter_098;
 pub mod chapter_099;
 pub mod chapter_100;
 
+use crate::world::Tribulation;
+
 /// 播放第 `chapter` 回，更新世界状态。
 ///
 /// # Errors
@@ -112,7 +114,7 @@ pub fn run(
     state: &crate::world::WorldState,
     next: &mut crate::world::WorldState,
 ) -> Result<(), String> {
-    match chapter {
+    let chapter_result: Result<(), String> = match chapter {
         1 => {
             chapter_001::run_chapter(chapter, state, next);
             Ok(())
@@ -158,7 +160,7 @@ pub fn run(
             Ok(())
         }
         12 => {
-            chapter_012::run_chapter(chapter, state, next);
+            chapter_012::run_chapter(chapter, state, next)?;
             Ok(())
         }
         13 => {
@@ -166,7 +168,7 @@ pub fn run(
             Ok(())
         }
         14 => {
-            chapter_014::run_chapter(chapter, state, next);
+            chapter_014::run_chapter(chapter, state, next)?;
             Ok(())
         }
         15 => {
@@ -186,7 +188,7 @@ pub fn run(
             Ok(())
         }
         19 => {
-            chapter_019::run_chapter(chapter, state, next);
+            chapter_019::run_chapter(chapter, state, next)?;
             Ok(())
         }
         20 => {
@@ -198,7 +200,7 @@ pub fn run(
             Ok(())
         }
         22 => {
-            chapter_022::run_chapter(chapter, state, next);
+            chapter_022::run_chapter(chapter, state, next)?;
             Ok(())
         }
         23 => {
@@ -210,7 +212,7 @@ pub fn run(
             Ok(())
         }
         25 => {
-            chapter_025::run_chapter(chapter, state, next);
+            chapter_025::run_chapter(chapter, state, next)?;
             Ok(())
         }
         26 => {
@@ -218,7 +220,7 @@ pub fn run(
             Ok(())
         }
         27 => {
-            chapter_027::run_chapter(chapter, state, next);
+            chapter_027::run_chapter(chapter, state, next)?;
             Ok(())
         }
         28 => {
@@ -234,7 +236,7 @@ pub fn run(
             Ok(())
         }
         31 => {
-            chapter_031::run_chapter(chapter, state, next);
+            chapter_031::run_chapter(chapter, state, next)?;
             Ok(())
         }
         32 => {
@@ -510,12 +512,26 @@ pub fn run(
             Ok(())
         }
         100 => {
-            chapter_100::run_chapter(chapter, state, next);
+            chapter_100::run_chapter(chapter, state, next)?;
             Ok(())
         }
         chapter => Err(format!(
             "第 {} 回尚未实现，请实现 src/chapters/chapter_{:03}.rs 后重试。",
             chapter, chapter
         )),
+    };
+
+    // 劫难簿——按原著第八十九难簿（第九十九回揭谛呈簿），每难有固定回次。
+    // 章节真实运行成功后，方登记入劫难簿；章节失败则不记。
+    // 各回各自以 `_karmaN = TribulationId::of(N)` 记录的做法（死变量）一律
+    // 废弃：劫难由 canonical_list() 按回次统一、唯一地登记。
+    if chapter_result.is_ok() {
+        for t in Tribulation::canonical_list() {
+            if t.chapter == chapter && !next.tribulations.contains(&t.id) {
+                next.tribulations.push(t.id);
+            }
+        }
     }
+
+    chapter_result
 }

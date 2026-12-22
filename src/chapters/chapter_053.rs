@@ -4,8 +4,7 @@
 //! 如意真仙乃紅孩兒之叔、牛魔王之兄，因侄之怨，護泉不與，反與行者相爭。
 //! 行者使調虎離山之計，沙僧乘機取水；如意真仙知大勢已去，自悻悻而退。
 //! 黃婆運水解邪胎，禪主胎氣消散，师徒復行。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 子母河——西梁女國城外之河，飲其水則結胎氣。
 const ZIMU_RIVER: &str = "子母河";
@@ -59,7 +58,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("落胎泉水解胎氣成功".to_string());
 
     // 劫難簿：西梁女國留婚前之插曲。
-    let _karma = TribulationId::of(42);
 
     // 唐僧、八戒已解邪胎，身體漸復。
     next.knowledge.push("唐僧八戒邪胎已解".to_string());

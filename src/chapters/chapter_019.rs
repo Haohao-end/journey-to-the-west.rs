@@ -4,8 +4,7 @@
 //! 行者以鐵棒硬接，大戰一夜到天明。豬精閉門不戰，行者回莊回報。
 //! 八戒焚洞斷緣，望空發誓，拜唐僧為師，悟能、八戒一名兩起。
 //! 師徒再行，至浮屠山烏巢禪師處，受《多心經》一卷。
-
-use crate::world::{ItemId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, ItemId, WorldState};
 
 /// 雲棧洞——豬剛鬣巢穴，門前石碣尚存。
 const YUNZHAN_DONG: &str = "雲棧洞";
@@ -42,7 +41,21 @@ const BAJIE: &str = "八戒";
 const TRAVEL_GIFT: u32 = 200;
 
 /// 播放第十九回：收降豬八戒，浮屠山受心經。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(
+    _chapter: u32,
+    _state: &WorldState,
+    next: &mut WorldState,
+) -> Result<(), String> {
+    // 團隊完整性：收八戒前，唐僧、悟空已在團隊。
+    for id in [CharacterId::TANG_SANZANG, CharacterId::SUN_WUKONG] {
+        if !next.pilgrims.contains(&id) {
+            return Err(format!(
+                "第 19 回需要唐僧、悟空已在团队；{} 尚未随队",
+                Character::name_of(id)
+            ));
+        }
+    }
+
     // 雲棧洞被八戒焚毀——燒得像個破瓦灶，從此無罣礙，斷妖緣。
     let _cave_burned = "破瓦灶";
 
@@ -66,7 +79,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「收降八戒」（第 12 難）至此完結——八戒拜師，偈言「金性剛強能剋木」。
-    let _karma = TribulationId::of(12);
 
     // 豬剛鬣以相為姓，居福陵山雲棧洞，本是天蓬元帥謫凡。
     let _pig_surname = "豬";
@@ -83,4 +95,16 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 高太公贈銀——二百兩散碎金銀作路費。
     let _travel_fee = TRAVEL_GIFT;
+
+    // 收八戒入團隊——八戒拜師，稱行者為師兄。
+    if next.pilgrims.contains(&CharacterId::ZHU_BAJIE) {
+        return Err("猪八戒已在团队，不可重复登记".to_string());
+    }
+    next.pilgrims.push(CharacterId::ZHU_BAJIE);
+    next.knowledge.push(format!(
+        "{}拜入西行團隊，稱行者為師兄",
+        Character::zhu_bajie().name
+    ));
+
+    Ok(())
 }

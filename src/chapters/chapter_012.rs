@@ -13,8 +13,7 @@
 //! 乘祥雲而去。太宗問眾：「誰肯領朕旨意，上西天拜佛求經？」
 //! 玄奘出班願往，太宗拜為御弟，賜紫金缽盂、銀騔馬，
 //! 玄奘至雷音寺求取大乘經典，從此踏上西行取經之路。
-
-use crate::world::{Character, ItemId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, ItemId, WorldState};
 
 /// 化生寺——水陸大會道場所在。
 const HUASHENG_TEMPLE: &str = "化生寺";
@@ -47,7 +46,11 @@ const SILVER_HORSE: &str = "銀騔馬";
 const JOURNEY_OUTLINE: &str = "西行取經";
 
 /// 播放第十二回：觀音顯聖化金襕，唐僧受命西行。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(
+    _chapter: u32,
+    _state: &WorldState,
+    next: &mut WorldState,
+) -> Result<(), String> {
     // 玄奘法師即唐僧——此回以 Character::tang_sanzang() 建立唐僧本體。
     let _tang = Character::tang_sanzang();
 
@@ -82,8 +85,18 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("唐僧立誓不取真經，誓不回國".to_string());
 
     // 劫難簿：金蟬子本乃金蝉遭贬之因，此回宣揚佛法，正顯因緣。
-    let _karma = TribulationId::of(1);
 
     // 唐僧隨身法寶——金襕袈裟。
     let _kasaya = ItemId::KASAYA;
+
+    // 西行團隊成立——唐僧奉旨，沙僧、八戒、悟空、白龍馬尚未隨隊，
+    // 逐回收攏，劫難簿依 canonical_list() 登記。
+    if next.pilgrims.contains(&CharacterId::TANG_SANZANG) {
+        return Err("唐僧已入团队，不可重复登记".to_string());
+    }
+    next.pilgrims.push(CharacterId::TANG_SANZANG);
+    next.knowledge
+        .push("唐僧西行，团队成立，自此西行不輟".to_string());
+
+    Ok(())
 }

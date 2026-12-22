@@ -9,8 +9,7 @@
 //! 模樣，擾亂大乘；非真行者也。喚「噤聲」，命孫悟空「還不降去」；
 //! 悟空一棒打死六耳猕猴，二心既滅，真性乃存。唐僧師徒復行，迤邤
 //! 向西。
-
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 靈山——如來道場，兩猴爭持於蓮台之前。
 const LING_SHAN: &str = "靈山";
@@ -102,7 +101,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(format!("{}", TWO_HEARTS_UNIFIED));
 
     // 劫難簿：難辨獼猴。
-    let _karma = TribulationId::of(46);
 
     let _wukong = Character::sun_wukong();
     let _bajie = Character::zhu_bajie();

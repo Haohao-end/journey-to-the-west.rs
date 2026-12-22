@@ -11,8 +11,7 @@
 //! 被宮娥簇擁，同公主登輦入朝。國王以國富招駙馬，公主誓願在先，
 //! 叩頭求招。唐僧以有徒未遣爲辭，國王遣使請行者三人，未知的真假，
 //! 且聽下回分解。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 布金禪寺——即舍衛國祗樹給孤園遺址，唐僧師徒借宿之所。
 const BUJIN_TEMPLE: &str = "布金禪寺";
@@ -64,5 +63,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「天竺招婚」（第 78 難）——此回起因，第 94 回辨別真假。
-    let _karma = TribulationId::of(78);
 }

@@ -18,8 +18,7 @@
 //!
 //! 本章對應劫難簿「寶象國捎書」（第 22 難）——唐僧脫難捎書，八戒
 //! 往花果山請行者，事在第三〇、三一回。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 波月洞——黃袍怪巢穴，碗子山寶塔下。
 const BOTE_DONG: &str = "波月洞";
@@ -107,8 +106,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿——「黑松林失散」（第 21 難）餘波；「寶象國捎書」（第
     // 22 難）至此了結。
-    let _karma21 = TribulationId::of(21);
-    let _karma22 = TribulationId::of(22);
 
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();

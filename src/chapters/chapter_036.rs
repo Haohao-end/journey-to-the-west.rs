@@ -5,8 +5,7 @@
 //! 輕慢。行者發威，打破山門，五百僧眾皆拜唐僧。唐僧月下誦詩，
 //! 行者以弦月前相明心法，唐僧頓悟。本章對應劫難：第三十難
 //! 「心猿遭害」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 寶林寺——敕建之寺，唐僧夜宿之處。
 const BAOLIN_TEMPLE: &str = "寶林寺";
@@ -46,7 +45,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("唐僧月下誦詩，行者以弦月前相明心法".to_string());
 
     // 劫難簿：心猿遭害（第 30 難）。
-    let _karma = TribulationId::of(30);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _pig = CharacterId::ZHU_BAJIE;

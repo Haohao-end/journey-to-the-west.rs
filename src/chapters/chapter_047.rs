@@ -4,8 +4,7 @@
 //! 年年祭賽童男女之事。行者化身童男，八戒變作童女，代赴祭賽，
 //! 戲弄妖怪，迫使其鑽入河腹。
 //! 本章為第三十六難「路逢大水」、第三十七難「身落天河」之起因。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::WorldState;
 
 /// 通天河——八百里洪波，靈感大王盤踞之處。
 const TONGTIAN_RIVER: &str = "通天河";
@@ -35,9 +34,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("通天河阻路，八百里洪波，亙古少行人".to_string());
 
     for place in [TONGTIAN_RIVER, PROVISIONAL_TEMPLE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
-        }
+        next.record_location(place);
     }
 
     // 靈感大王要祭童男女——每年一祭，風調雨順。
@@ -51,13 +48,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 妖怪鑽河——八戒現形，妖怪敗走，鑽入河腹。
     next.knowledge
         .push("八戒現形，妖怪敗走，鑽入通天河腹".to_string());
-
-    // 劫難簿：路逢大水（第 36 難）、身落天河（第 37 難）——此回起因。
-    let _karma36 = TribulationId::of(36);
-    let _karma37 = TribulationId::of(37);
-
-    let _monkey = CharacterId::SUN_WUKONG;
-    let _pig = CharacterId::ZHU_BAJIE;
-    let _tang = CharacterId::TANG_SANZANG;
-    let _sha = CharacterId::SHA_WUJING;
 }

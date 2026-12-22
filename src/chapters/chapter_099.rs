@@ -18,8 +18,7 @@
 //! 半空中八金剛遙呼：逃走的，跟我來。唐僧聞香風蕩蕩，起在空中，
 //! 隨金剛駕雲而西。這正是：丹成識得本來面，體健如如拜主人。
 //! 畢竟不知怎生見那唐王，且聽下回分解。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 通天河——八百里的通天河，唐僧師徒返渡之處。
 const TONGTIAN_RIVER: &str = "通天河";
@@ -88,5 +87,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「白黿淬水」（第 81 難）——此難至此結束。
-    let _karma = TribulationId::of(81);
 }

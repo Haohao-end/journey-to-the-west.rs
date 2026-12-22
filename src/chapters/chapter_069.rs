@@ -5,8 +5,7 @@
 //! 之上，國王道出金聖宮娘娘三年前端午被賽太歲攝去之事。行者自告
 //! 奮勇願往麒麟山獬豸洞擒妖，國王懇請。賽太歲部下先鋒前來索要宮
 //! 女，行者出戰，一棒折其槍，先鋒敗走。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 朱紫國——國王致病之邦。
 const ZHUZI_STATE: &str = "朱紫國";
@@ -25,10 +24,11 @@ const ZIJIN_BELL: &str = "紫金鈴";
 
 /// 播放第六九回：心主夜間修藥物，君王筵上論妖邪。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
-    if !next.locations.iter().any(|l| l.contains(ZHUZI_STATE))
-        || !next.locations.iter().any(|l| l.contains(QILIN_MOUNTAIN))
-    {
+    if !next.locations.iter().any(|l| l.contains(ZHUZI_STATE)) {
         next.locations.push(ZHUZI_STATE.to_string());
+    }
+    if !next.locations.iter().any(|l| l.contains(QILIN_MOUNTAIN)) {
+        next.locations.push(QILIN_MOUNTAIN.to_string());
     }
 
     next.knowledge
@@ -37,8 +37,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("國王道出金聖宮娘娘被賽太歲攝去之事".to_string());
     next.knowledge
         .push("賽太歲先鋒索女，被行者折槍擊敗".to_string());
-
-    let _karma58 = TribulationId::of(58);
 
     let _wukong = CharacterId::SUN_WUKONG;
     let _tang = CharacterId::TANG_SANZANG;

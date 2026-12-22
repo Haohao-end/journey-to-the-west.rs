@@ -55,8 +55,7 @@
 //! 只在八日。金剛趕上唐僧曰：取經的，跟我來。唐僧等俱身輕體
 //! 健，蕩蕩飄飄，隨著金剛駕雲而起。正是：見性明心參佛祖，功完
 //! 行滿即飛昇。畢竟不知回東土如何傳授，且聽下回分解。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 靈山玉真觀——靈山腳下金頂大仙修道之所，接引唐僧師徒。
 const LINGSHAN_YUZHEN_TEMPLE: &str = "靈山玉真觀";
@@ -134,5 +133,4 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「凌雲渡脫胎」（第 80 難）——此回正因。
-    let _karma = TribulationId::of(80);
 }

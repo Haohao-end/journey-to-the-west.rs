@@ -6,8 +6,7 @@
 //! 九頭蟲現形擄走八戒。行者變蟹潛入龍宮，偷出八戒釘鈀。二郎顯聖
 //! 率梅山六兄弟助戰，打死老龍，九頭蟲被細犬咬頭敗走北海。行者變作
 //! 九頭蟲模樣，騙取佛寶舍利與九葉靈芝。金光寺寶塔重光，賜名伏龍寺。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 祭賽國——西邦上邦，曾有四夷朝貢。
 const JISAI_STATE: &str = "祭賽國";
@@ -64,7 +63,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("九頭蟲為二郎神所敗，舍利佛寶與九葉靈芝復歸塔中".to_string());
 
     // 劫難簿——賽城掃塔（第 50 難）。
-    let _karma = TribulationId::of(50);
 
     // 角色——行者擒妖、八戒助戰、二郎顯聖援手。
     let _wukong = CharacterId::SUN_WUKONG;

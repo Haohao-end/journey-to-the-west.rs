@@ -6,8 +6,7 @@
 //! 因牧童盹睡走下山來，與國王三世冤愆相償。行者尋得草龍，
 //! 護送王后還朝，國王一見剌手，乃是棕衣所化，張紫陽真人
 //! 解魘還原。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 const QILIN_MOUNTAIN: &str = "麒麟山";
 const ZHAI_ZHI_CAVE: &str = "獬豸洞";
@@ -22,8 +21,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 71);
 
     // 劫難簿：第五十八難，降妖取后。
-    let _karma = TribulationId::of(58);
-    let _ = _karma;
 
     // 麒麟山獬豸洞，賽太歲佔據，擄國王之后。
     next.locations.push(ZHAI_ZHI_CAVE.to_string());

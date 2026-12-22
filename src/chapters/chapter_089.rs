@@ -6,8 +6,7 @@
 //! 鈀，金箍棒、降妖寶杖分靠東西山頭。三僧現形奪寶，黃獅精持四明鏟出
 //! 戰，敗走東南，奔竹節山九曲盤桓洞，向其祖翁九靈元聖告憫。九靈元聖
 //! 點猱獅、雪獅、狻猊、白澤、伏狸、摶象諸孫，擁眾來豹頭山。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 豹頭山——黃獅精巢穴所在。
 const BAOTOU_MOUNTAIN: &str = "豹頭山";
@@ -78,8 +77,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿——擬第七十三、七十四難（玉華州事件）。
-    let _karma = TribulationId::of(73);
-    let _karma2 = TribulationId::of(74);
 
     let _zhu = Character::zhu_bajie();
     let _sha = Character::sha_wujing();

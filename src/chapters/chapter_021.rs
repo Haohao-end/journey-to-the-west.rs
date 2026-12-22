@@ -11,8 +11,7 @@
 //! 內清油的黃毛貂鼠，帶回靈山見如來明正其罪。唐僧脫難。
 //!
 //! 本章對應劫難簿「請求靈吉」（第 14 難）。
-
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 黃風嶺——八百里黃風嶺，山中有怪。
 const HUANGFENG_MOUNTAIN: &str = "黃風嶺";
@@ -91,8 +90,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿「黃風怪阻」（第 13 難）——此回起因；「請求靈吉」（第 14 難）
     // 至此了結：靈吉菩薩降伏黃風怪，授飛龍杖。
-    let _karma13 = TribulationId::of(13);
-    let _karma14 = TribulationId::of(14);
 
     // 靈吉菩薩——須彌山道場，以定風丹、飛龍杖定風魔。
     let _lingji = CharacterId::GUANYIN;

@@ -18,8 +18,7 @@
 //! 行者搜檢眾僧二百三十人，並無袈裟蹤跡。院主坦言東南黑風山
 //! 黑風洞黑大王是個妖精。行者斷定袈裟必被那黑怪趁亂擄去，
 //! 遂駕雲直上黑風山尋寶，唐僧在禪堂中焦急等候。
-
-use crate::world::{CharacterId, ItemId, TribulationId, WorldState};
+use crate::world::{CharacterId, ItemId, WorldState};
 
 /// 觀音禪院——老院主好弄袈裟，最終火毀。
 const GUANYIN_TEMPLE: &str = "觀音禪院";
@@ -67,7 +66,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("行者借廣目天王辟火罩，護唐僧、白馬、行李".to_string());
 
     // 劫難簿：失卻袈裟（第 11 難）。
-    let _karma11 = TribulationId::of(11);
 
     // 唐僧隨身法寶——此時袈裟已失。
     let _kasaya_stolen = ItemId::KASAYA;

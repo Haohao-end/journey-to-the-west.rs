@@ -4,8 +4,7 @@
 //! 開道，師徒日夜趲行。至木仙庵，十八公（松、柏、檜、竹）設齋邀三藏
 //! 談詩賦禪，吟詠一夜；杏仙獻醜求偶，三藏堅拒。天明行者尋至，悟能
 //! 一鈀掃蕩群精，師徒脫棘林繼續西行。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 荊棘嶺——八百里莽蕩棘林，古來有路少人行。
 const JINGJI_MOUNTAIN: &str = "荊棘嶺";
@@ -49,8 +48,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("唐僧與木仙庵十八公賦詩談禪，杏仙獻醜求偶".to_string());
 
     // 劫難簿——取寶救僧（第 51 難）、棘林吟詠（第 52 難）。
-    let _karma51 = TribulationId::of(51);
-    let _karma52 = TribulationId::of(52);
 
     let _wukong = CharacterId::SUN_WUKONG;
     let _bajie = CharacterId::ZHU_BAJIE;

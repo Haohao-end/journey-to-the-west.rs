@@ -12,8 +12,7 @@
 //! 年之壽。昏君信之，傳旨圍館驛，請唐僧取心。行者變作唐僧
 //! 模樣，同往金殿，解衣剖腹，現出百種不善之心，獨無黑心，
 //! 識破國丈是妖精。國丈化為寒光遁去。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 const BI_CHU_GUO: &str = "比丘國";
 const XIAO_ZI_CHENG: &str = "小子城";
@@ -24,8 +23,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 78);
 
     // 劫難簿：第六十五難，比丘救子。
-    let _karma = TribulationId::of(65);
-    let _ = _karma;
 
     // 唐僧師徒至比丘國，改稱小子城。滿城門首皆設鵝籠，籠中
     // 皆小孩子，大者不滿七歲，小者只有五歲。

@@ -6,8 +6,7 @@
 //! 收眾。行者遁入樓閣，盜回唐僧衣缽，天明諸神復圍，黃眉再撒後天袋，
 //! 唐僧、八戒、沙僧及眾神皆被擄獲，懸梁吊縛。行者力不能支，南瞻部
 //! 洲請蕩魔天尊出山，龜蛇二將、五龍隨行者再討小西天。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 小雷音寺——黃眉老佛僭建之假雷音。
 const SMALL_LEIYIN_TEMPLE: &str = "小雷音寺";
@@ -45,8 +44,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("行者為金鐃所罩，亢金龍以角透鐃救之".to_string());
 
     // 劫難簿——小雷音遇難（第 53 難）、諸天神遭困（第 54 難）。
-    let _karma53 = TribulationId::of(53);
-    let _karma54 = TribulationId::of(54);
 
     // 黃眉老佛——彌勒座前司磬童子，僭號小西天。
     let _wukong = CharacterId::SUN_WUKONG;

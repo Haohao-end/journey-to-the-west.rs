@@ -11,8 +11,7 @@
 //! 揭帖，八戒羞愧受教，師徒續行。
 //!
 //! 本章對應劫難簿「四聖顯化」（第 17 難）。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 黎山老母——四聖顯化之首，化老嫗招婿試禅心。
 const LISHAN_LAOMU: &str = "黎山老母";
@@ -74,7 +73,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「四聖顯化」（第 17 難）——八戒受罰，眾禪心得以考驗。
-    let _karma17 = TribulationId::of(17);
 
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();

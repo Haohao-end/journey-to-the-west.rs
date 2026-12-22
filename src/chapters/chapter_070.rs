@@ -6,8 +6,7 @@
 //! 為信物。娘娘哄妖王交付紫金鈴，行者趁其搖鈴釋煙火沙時盜鈴脫身，
 //! 卻在洞外把鈴解開，煙火沙齊發，惹出一場廝殺，行者在剝皮亭前
 //! 現本像，奪門而出。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 麒麟山獬豸洞——賽太歲所居。
 const QILIN_MOUNTAIN: &str = "麒麟山";
@@ -38,8 +37,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge
         .push("行者以黃金寶串取得金聖宮娘娘信任".to_string());
     next.knowledge.push("行者盜得紫金鈴，脫身而出".to_string());
-
-    let _karma58 = TribulationId::of(58);
 
     let _wukong = CharacterId::SUN_WUKONG;
     let _bell = ZIJIN_BELL;

@@ -8,8 +8,7 @@
 //! 其母設素齋相待。唐僧夜誦《度亡經》，超薦伯欽亡父之魂。
 //! 次日伯欽送至兩界山，指點唐僧自去。山腳下忽聞一聲「師父來也」
 //! ——五行山石匣中神猴出世之聲，與第十四回收悟空相銜接。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 兩界山——又名五行山，神猴被壓五百年之地。
 const TWO_BOUNDARIES_MOUNTAIN: &str = "兩界山";
@@ -70,9 +69,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：出城逢虎（第 5 難）、折從落坑（第 6 難）、
     // 雙叉嶺上（第 7 難）。
-    let _karma5 = TribulationId::of(5);
-    let _karma6 = TribulationId::of(6);
-    let _karma7 = TribulationId::of(7);
 
     let _tiger = TIGER_DEMON;
     let _bear = BEAR_DEMON;

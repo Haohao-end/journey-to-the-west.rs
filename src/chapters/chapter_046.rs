@@ -4,8 +4,7 @@
 //! 行者以神通破其三術，虎力大仙變無頭黃虎，鹿力大仙變白毛角鹿，
 //! 羊力大仙煠化油鍋。車迟國滅妖興僧，三難遂畢。
 //! 本章對應劫難：第三十五難「祛道興僧」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 雲梯顯聖——國師所設坐禪之法，登雲梯高臺。
 const CLOUD_LADDER: &str = "雲梯顯聖";
@@ -27,6 +26,8 @@ const YANG_EWE: &str = "羚羊";
 
 /// 播放第四六回：外道弄強欺正法，心猿顯聖滅諸邪。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+    next.record_location(CLOUD_LADDER);
+
     // 三斗法：坐禪、猜枚、油鍋。
     for item in [CLOUD_LADDER, BOARD_GAME, OIL_POT].iter() {
         next.knowledge.push(format!("三仙與行者賭{}", item));
@@ -57,7 +58,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         .push("車迟國滅三妖，興佛僧，三教歸一".to_string());
 
     // 劫難簿：祛道興僧（第 35 難）。
-    let _karma35 = TribulationId::of(35);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _tang = CharacterId::TANG_SANZANG;

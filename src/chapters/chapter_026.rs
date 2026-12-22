@@ -14,8 +14,7 @@
 //! 晚歇宿。
 //!
 //! 本章對應劫難簿「難活人參」（第 19 難）至此完結。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 三島——蓬萊、方丈、瀛洲，海上仙山。
 const THREE_ISLANDS: &str = "三島";
@@ -73,10 +72,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 甘泉活樹——菩薩親臨五莊觀，以甘露滴手心符字，教玉器舀泉，扶
-    // 樹澆灌，霎時根皮相合，葉長芽生，枝青果出，增至二十三枚。
+    // 樹澆灌，霎時根皮相合，葉長芽生，枝青果出，增至三十三枚。
     next.knowledge.push(format!(
         "{}親至五莊觀，以{}蘸{}畫符滴行者手心，教玉器舀泉扶樹澆灌，\
-        霎時根皮相合，葉長芽生，枝青果出，增至二十三枚",
+        霎時根皮相合，葉長芽生，枝青果出，增至三十三枚",
         "觀音菩薩", SWEET_SPRING, WILLOW_BRANCH
     ));
 
@@ -89,7 +88,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「難活人參」（第 19 難）——至此完結：靈根重活，師徒再行。
-    let _karma19 = TribulationId::of(19);
 
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();

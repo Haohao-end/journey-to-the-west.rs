@@ -17,8 +17,7 @@
 //! 「拿將來」，八戒被眾猴擒獲。
 //!
 //! 本章對應劫難簿「金鑾殿變虎」（第 23 難）。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 百花羞——寶象國三公主，黃袍怪之妻。
 const BAOHUA_XIU: &str = "百花羞";
@@ -127,7 +126,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿「金鑾殿變虎」（第 23 難）——唐僧脫虎形之難伏筆，在第三
     // 一回以紫金缽盂水退虎氣而了結。
-    let _karma23 = TribulationId::of(23);
 
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();

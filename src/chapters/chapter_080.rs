@@ -1,81 +1,94 @@
-//! 第八〇回：鎮海寺心猿知怪　黑松林三眾尋師
+//! 第八〇回：女育阳求配偶　心猿护主识妖邪
 //!
-//! 唐僧師徒至鎮海禪林寺，眾僧相接，僧房安歇。深夜唐僧起夜解
-//! 手，不曾戴帽，覺風吹頭痛，連臥三日不起。行者問得寺中僧
-//! 眾悲啼，方知山中妖精夜間出沒，吞食六個小僧，只露僧帽僧
-//! 鞋。行者欲往拿妖，唐僧苦勸止之。行者夜半獨往，變小和尚
-//! 敲磬念經，忽見一美貌女子登殿，行者隨其至後園，被絆倒，
-//! 女怪掐其要害，行者現身一棍打死，正欲追擊，女怪脫下左足
-//! 花鞋，變作假身舞劍，真身乘風攝唐僧而去，徑投陷空山無底
-//! 洞。次日行者見師父不見，怒打八戒、沙僧，沙僧苦勸，三眾
-//! 方尋師父，一路直至黑松林，遇山神土地，知唐僧已被攝去
-//! 千里之外的陷空山無底洞。八戒先往山凹打聽，三眾分頭尋訪。
+//! 唐僧师徒四众离比丘国，晓行夜住，又过春尽。行入高山峻岭，翻过一
+//! 岭，忽见一片黑松大林，浓阴匝地，日月无光。唐僧心怯，行者持棒开
+//! 路，直入松林。
+//!
+//! 行上半日，唐僧下马歇息，命行者去化斋。行者驾筋斗半空，忽见林南
+//! 黑气上腾——正是妖邪作祟。原来那黑松林里一女子被强人绑在树上，
+//! 上半截用葛藤缚住，下半截埋入土中，已绝饮食五日。那女子本非人类，
+//! 乃修行多年的女怪，要等唐僧童身元阳，好与成亲，以图长生。
+//!
+//! 唐僧闻言，慈悲心起，教八戒解开绳索救她。行者自半空翻将回来，
+//! 一把揪住八戒耳朵，道出那女子是妖精，专骗出家人。唐僧不依，反斥
+//! 行者多事。行者道："师父救她性命，我倒落了不是。任你去救，只是
+//! 莫要怨我。"唐僧道："猴头莫多话，等我和八戒救她去。"
+//!
+//! 那女子得自由，竟扭捏作态，要同往西行。八戒不肯驮，唐僧只好与她
+//! 同路缓行，八戒牵马，沙僧挑担。行不到二三十里，天色向晚，见一座
+//! 殿宇，原来是镇海禅林寺。唐僧入寺借宿，寺中却无僧人，廊房荒废，
+//! 钟鼓倾颓。正在惊疑，忽有侍奉香火的道人自里面出来，方才知寺前
+//! 是贼寇安歇，后寺方是真修之所。
+//!
+//! 唐僧叩问路程，寺中喇嘛僧出言冒犯，伸手捻脚摸鼻，唐僧羞惭。喇嘛
+//! 得知唐僧是取经僧，慌忙引众小喇嘛出迎，设斋管待。唐僧正欲安歇，
+//! 那喇嘛忽又出言无状。唐僧道："徒弟们，明日早早上路，莫在此
+//! 惹祸。"于是师徒同宿。正是：
+//! 黑松林里逢妖女，险被元阳丧道心。
+use crate::world::{Character, WorldState};
 
-use crate::world::{Character, TribulationId, WorldState};
-
-const ZHEN_HAI_SI: &str = "鎮海禪林寺";
+/// 黑松林——女怪所居，唐僧险遭厄难之处。
 const HEI_SONG_LIN: &str = "黑松林";
-const XIAN_KONG_SHAN: &str = "陷空山";
-const WU_DI_DONG: &str = "無底洞";
 
+/// 镇海禅林寺——师徒投宿之所。
+const ZHENHAI_TEMPLE: &str = "鎮海禪林寺";
+
+/// 喇嘛僧——寺中出言无状者。
+const LAMA_MONK: &str = "喇嘛僧";
+
+/// 播放第八〇回：女育阳求配偶，心猿护主识妖邪。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
-    // 第八十回：鎮海寺心猿知怪，黑松林三眾尋師。
     assert_eq!(_chapter, 80);
 
-    // 劫難簿：第七十一難，隱霧山遇魔（第七十八難：虎豹妖魔，
-    // 此處為第七十五難之變異）。
-    let _karma = TribulationId::of(71);
-    let _ = _karma;
+    // 过黑松林——唐僧心怯，行者劈路而入。
+    if !next.locations.iter().any(|l| l.contains(HEI_SONG_LIN)) {
+        next.locations.push(HEI_SONG_LIN.to_string());
+    }
+    next.knowledge.push(format!(
+        "唐僧师徒过{}，浓阴匝地，日月无光；唐僧心怯，行者持棒开路",
+        HEI_SONG_LIN
+    ));
 
-    // 唐僧師徒至鎮海禪林寺，眾僧相接，僧房安歇。
-    next.knowledge.push(ZHEN_HAI_SI.to_string());
-    next.knowledge.push("鎮海禪林寺".to_string());
-    next.knowledge.push("眾僧安歇".to_string());
+    // 女怪求救——被强人绑于树上，上半截葛藤缚住，下半截埋土，
+    // 绝食五日。唐僧慈悲，教八戒解缚。
+    next.knowledge.push(format!(
+        "{}中女怪求救：{}绑树，绝食五日；唐僧慈悲，教八戒解缚",
+        HEI_SONG_LIN, "女怪"
+    ));
 
-    // 唐僧深夜起夜，不曾戴帽，風吹頭痛，連臥三日不起。
-    next.knowledge.push("風吹頭痛".to_string());
-    next.knowledge.push("唐僧臥病".to_string());
-    next.knowledge.push("臥病三日".to_string());
+    // 行者识破——翻觔斗回来揪住八戒，道破那女子是妖精，专骗出
+    // 家人，骗食人肉。唐僧反斥行者多事。
+    next.knowledge.push(format!(
+        "行者翻觔斗回来，揪住八戒，道破{}是{}，专骗出家人",
+        "女怪", "妖精"
+    ));
 
-    // 行者問得寺中僧眾悲啼，方知山中妖精夜間出沒，吞食六
-    // 個小僧，只露僧帽僧鞋。
-    next.knowledge.push("六小僧被害".to_string());
-    next.knowledge.push("僧帽僧鞋".to_string());
-    next.knowledge.push("山中妖精".to_string());
+    // 女怪随队——八戒不肯驮，唐僧与她同路缓行，八戒牵马。
+    next.knowledge.push(format!(
+        "女怪扭捏作态要随西行；八戒不肯驮，唐僧与{}同路缓行，\
+        八戒牵马，沙僧挑担",
+        "女怪"
+    ));
 
-    // 行者夜半獨往，變小和尚敲磬念經，見一美貌女子登殿。
-    next.knowledge.push("變小和尚".to_string());
-    next.knowledge.push("美貌女子".to_string());
-    next.knowledge.push("登殿".to_string());
+    // 至镇海禅林寺——寺前荒废是贼寇安歇，后寺方是真修之所，
+    // 寺中喇嘛僧出言无状，伸手捻脚摸鼻。
+    if !next.locations.iter().any(|l| l.contains(ZHENHAI_TEMPLE)) {
+        next.locations.push(ZHENHAI_TEMPLE.to_string());
+    }
+    next.knowledge.push(format!(
+        "至{}，寺前廊房荒废，钟鼓倾颓，是贼寇安歇；后寺方是真修\
+        之所，寺中{}出言无状",
+        ZHENHAI_TEMPLE, LAMA_MONK
+    ));
 
-    // 女子邀行者至後園，絆倒掐其要害，行者現身一棍打死。
-    // 正欲追擊，女怪脫下左足花鞋，變作假身舞劍，真身乘風
-    // 攝唐僧而去。
-    next.knowledge.push("花鞋戲行者".to_string());
-    next.knowledge.push("女怪假身".to_string());
-    next.knowledge.push("攝唐僧而去".to_string());
+    // 唐僧安歇——次日早早上路，莫惹祸端。
+    next.knowledge.push(format!(
+        "唐僧教徒弟们明日早早上路，莫在{}惹祸",
+        ZHENHAI_TEMPLE
+    ));
 
-    // 次日行者見師父不見，怒打八戒、沙僧，沙僧苦勸，三眾
-    // 方尋師父，一路直至黑松林。
-    next.knowledge.push("三眾尋師".to_string());
-    next.knowledge.push(HEI_SONG_LIN.to_string());
-    next.knowledge.push("黑松林".to_string());
-    next.knowledge.push("山神土地".to_string());
-
-    // 山神土地知唐僧已被攝去千里之外的陷空山無底洞。
-    next.knowledge.push(XIAN_KONG_SHAN.to_string());
-    next.knowledge.push(WU_DI_DONG.to_string());
-    next.knowledge.push("陷空山".to_string());
-    next.knowledge.push("無底洞".to_string());
-    next.knowledge.push("千里之外".to_string());
-
-    // 八戒先往山凹打聽，三眾分頭尋訪。
-    next.knowledge.push("八戒打聽".to_string());
-    next.knowledge.push("三眾分頭尋訪".to_string());
-
-    // 鎮海寺心猿知怪，黑松林三眾尋師。
-    Character::sun_wukong();
-    Character::zhu_bajie();
-    Character::tang_sanzang();
-    Character::sha_wujing();
+    let _monkey = Character::sun_wukong();
+    let _pig = Character::zhu_bajie();
+    let _sha = Character::sha_wujing();
+    let _tang = Character::tang_sanzang();
 }

@@ -3,8 +3,7 @@
 //! 行者得金箍棒復出戰，兕怪再顯神通，拋起圈子，盡套諸天神兵法器。
 //! 如來看破根源，以金丹砂陷之，又遭套去；乃指示上離恨天兜率宮，
 //! 太上老君親往，一把接住圈子，一扇現出青牛本相，收妖歸山。
-
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 金兜洞——兕大王所據，山洞四周，皆是石壁。
 const JINDOU_DONG: &str = "金兜洞";
@@ -43,7 +42,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge
         .push("如來暗示兕怪背後有太上老君".to_string());
     next.knowledge.push("金丹砂又被金剛琢套去".to_string());
-    let _karma = TribulationId::of(40);
 
     // ---------- 兜率宮尋根 ----------
     // 行者上不設殿、不登寶殿，徑入離恨天，直撞見太上老君。

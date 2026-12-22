@@ -11,8 +11,7 @@
 //! 怪雲端廝殺數十回合，不分勝負。
 //!
 //! 本章對應劫難簿「黑松林失散」（第 21 難）之起，至第 29 回完結。
-
-use crate::world::{Character, TribulationId, WorldState};
+use crate::world::{Character, WorldState};
 
 /// 花果山——行者故山，今日焦枯。
 const HUAGUO_MOUNTAIN: &str = "花果山";
@@ -87,7 +86,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「黑松林失散」（第 21 難）——師徒失散，唐僧被捉。
-    let _karma21 = TribulationId::of(21);
 
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();

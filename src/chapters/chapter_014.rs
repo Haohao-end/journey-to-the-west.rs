@@ -23,8 +23,7 @@
 //!
 //! 六賊殲滅，名為「六賊無蹤」——眼、耳、鼻、舌、身、意六根之賊，
 //! 盡數掃卻，正合「心猿歸正」之義。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, WorldState};
 
 /// 五行山——又名兩界山，悟空被如來佛祖壓服五百年之處。
 const FIVE_ELEMENTS_MOUNTAIN: &str = "五行山";
@@ -57,7 +56,16 @@ const GUANYIN_AS_MOTHER: &str = "觀音菩薩";
 const MASTER_AND_DISCIPLE: &str = "唐僧與悟空";
 
 /// 播放第十四回：收悟空為徒，六賊殲滅，心猿歸正。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(
+    _chapter: u32,
+    _state: &WorldState,
+    next: &mut WorldState,
+) -> Result<(), String> {
+    // 團隊完整性：收悟空前，唐僧已在團隊。
+    if !next.pilgrims.contains(&CharacterId::TANG_SANZANG) {
+        return Err("第 14 回需要唐僧已在团队".to_string());
+    }
+
     // 揭去如來佛祖金字壓帖——神猴脫困，拜唐僧為師。
     next.knowledge
         .push("揭去如來佛祖金字壓帖，悟空脫五行山，拜唐僧為師".to_string());
@@ -104,8 +112,19 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("心猿歸正，行者護唐僧西行".to_string());
 
     // 劫難簿：兩界山頭（第 8 難），此回以 CharacterId 記錄。
-    let _karma8 = TribulationId::of(8);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _tang = CharacterId::TANG_SANZANG;
+
+    // 收悟空入團隊——行者執鞭護唐僧，自此師徒西行。
+    if next.pilgrims.contains(&CharacterId::SUN_WUKONG) {
+        return Err("孙悟空已在团队，不可重复登记".to_string());
+    }
+    next.pilgrims.push(CharacterId::SUN_WUKONG);
+    next.knowledge.push(format!(
+        "{}加入西行团队，执鞭护唐僧西行",
+        Character::sun_wukong().name
+    ));
+
+    Ok(())
 }

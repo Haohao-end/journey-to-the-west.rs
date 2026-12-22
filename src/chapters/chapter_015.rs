@@ -26,8 +26,7 @@
 //! 只留半空言語：「聖僧，多簡慢你。」唐僧滾鞍下馬，望空禮拜。
 //!
 //! 至次日，白馬得鞍轡，师徒再出發，一路向西。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 蛇盤山——鷹愁澗所在，白龍馬化形之地。
 const SNAKE_MOUNTAIN: &str = "蛇盤山";
@@ -89,7 +88,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("唐僧望南禮拜，感菩薩恩".to_string());
 
     // 劫難簿：陡澗換馬（第 9 難）——鷹愁澗白龍吞馬。
-    let _karma9 = TribulationId::of(9);
 
     let _dragon = CharacterId::WHITE_DRAGON;
     let _tang = CharacterId::TANG_SANZANG;

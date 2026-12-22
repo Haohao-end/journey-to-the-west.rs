@@ -10,8 +10,7 @@
 //! 八戒背屍歸寺，唐僧見之，慘然傷悼。行者言陽世即能醫活，
 //! 唐僧念緊箍咒，行者苦求，許以陽世醫之。
 //! 本章對應劫難：第三十二難「黑河沉沒」、第三十三難「搬運車遲」。
-
-use crate::world::{CharacterId, TribulationId, WorldState};
+use crate::world::{CharacterId, WorldState};
 
 /// 寶林寺——唐僧夜宿之處。
 const BAOLIN_TEMPLE: &str = "寶林寺";
@@ -95,8 +94,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     }
 
     // 劫難簿：黑河沉沒（第 32 難）、搬運車遲（第 33 難）。
-    let _karma32 = TribulationId::of(32);
-    let _karma33 = TribulationId::of(33);
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _pig = CharacterId::ZHU_BAJIE;
