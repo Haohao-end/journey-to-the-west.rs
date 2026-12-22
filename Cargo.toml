@@ -7,4 +7,5 @@ description = "西游记 · Rust 重制版 / Journey to the West, rewritten in R
 license = "MIT"
 rust-version = "1.80"
 
-[dependencies]
+[dev-dependencies]
+trybuild = "1"

@@ -78,6 +78,104 @@ fn chapter_100_fails_with_empty_state() {
     assert!(err.contains("八十一难"), "错误应提及劫难前置条件：{}", err);
 }
 
+/// 劫难簿集合性：81 个劫难必须**全部有效、唯一、完整**（id ∈ 1..=81）。
+/// 仅有 81 个条目但包含非法 id（如 0）或重复 id 时，第 100 回必须失败。
+#[test]
+fn chapter_100_requires_valid_unique_tribulations() {
+    let mut state = WorldState::default();
+
+    // 81 个条目，但混入非法 id 0（80 合法 + 1 非法）。
+    for id in 1..=80 {
+        state.tribulations.push(TribulationId::of(id));
+    }
+    state.tribulations.push(TribulationId::of(0));
+
+    let mut next = state.clone();
+    let err = WorldState::run_chapter(100, &state, &mut next)
+        .expect_err("劫难簿含非法 id 时第 100 回不得通过");
+    assert!(err.contains("非法劫难"), "错误应提及非法劫难：{}", err);
+}
+
+/// 81 个劫难但含重复 id（实际唯一数 < 81）时，第 100 回必须失败。
+#[test]
+fn chapter_100_requires_unique_tribulations() {
+    let mut state = WorldState::default();
+
+    // 80 个不同 id + 1 个重复 id（共 81 项，但唯一数仅 80）。
+    for id in 1..=80 {
+        state.tribulations.push(TribulationId::of(id));
+    }
+    state.tribulations.push(TribulationId::of(1)); // 与 id 1 重复
+
+    let mut next = state.clone();
+    let err = WorldState::run_chapter(100, &state, &mut next)
+        .expect_err("劫难簿有重复 id 时第 100 回不得通过");
+    assert!(err.contains("八十一难"), "错误应提及劫难前置条件：{}", err);
+}
+
+/// 第 100 回要求第 81 難是真實的最後一難。
+/// 81 個劫難但缺第 81 難（用第 80 難頂替）時，第 100 回必須失敗。
+#[test]
+fn chapter_100_requires_last_tribulation() {
+    let mut state = WorldState::default();
+
+    // 80 个合法劫难 + 1 个与 id 1 重复的劫难（第 81 难缺失，唯一数仅 80）。
+    for id in 1..=80 {
+        state.tribulations.push(TribulationId::of(id));
+    }
+    state.tribulations.push(TribulationId::of(1)); // 与 id 1 重复，第 81 难被顶替
+
+    let mut next = state.clone();
+    let err =
+        WorldState::run_chapter(100, &state, &mut next).expect_err("缺第 81 难时第 100 回不得通过");
+    assert!(err.contains("八十一难"), "错误应提及劫难前置条件：{}", err);
+}
+
+/// 真经已在第九章八取得是五圣成真的前置条件。
+/// 劫难簿与团队完整但 knowledge 无取经纪录时，第 100 回必须失败。
+#[test]
+fn chapter_100_requires_sutra_acquired() {
+    let mut state = WorldState::default();
+    for id in 1..=81 {
+        state.tribulations.push(TribulationId::of(id));
+    }
+    for id in [
+        CharacterId::TANG_SANZANG,
+        CharacterId::SUN_WUKONG,
+        CharacterId::ZHU_BAJIE,
+        CharacterId::SHA_WUJING,
+        CharacterId::WHITE_DRAGON,
+    ] {
+        state.pilgrims.push(id);
+    }
+    // knowledge 为空 —— 真经从未取得。
+
+    let mut next = state.clone();
+    let err =
+        WorldState::run_chapter(100, &state, &mut next).expect_err("未取得真经时第 100 回不得通过");
+    assert!(err.contains("真經"), "错误应提及真经前置条件：{}", err);
+}
+
+/// 团队含重复成员（如唐僧出现两次）时，第 100 回必须失败。
+#[test]
+fn chapter_100_requires_duplicate_free_team() {
+    let mut state = WorldState::default();
+    for id in 1..=81 {
+        state.tribulations.push(TribulationId::of(id));
+    }
+    // 唐僧出现两次 —— 5 个元素但只有 4 个唯一成员。
+    state.pilgrims.push(CharacterId::TANG_SANZANG);
+    state.pilgrims.push(CharacterId::TANG_SANZANG);
+    state.pilgrims.push(CharacterId::SUN_WUKONG);
+    state.pilgrims.push(CharacterId::ZHU_BAJIE);
+    state.pilgrims.push(CharacterId::SHA_WUJING);
+
+    let mut next = state.clone();
+    let err = WorldState::run_chapter(100, &state, &mut next)
+        .expect_err("团队有重复成员时第 100 回不得通过");
+    assert!(err.contains("无重复"), "错误应提及团队重复：{}", err);
+}
+
 /// 悟空离队与归队：第 27 回从团队移除，第 31 回归队。
 #[test]
 fn wukong_leaves_and_returns() {

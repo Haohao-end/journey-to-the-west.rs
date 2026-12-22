@@ -1,5 +1,7 @@
 //! 西游世界核心模块。
 
+use std::collections::HashMap;
+
 pub mod characters;
 pub mod tribulations;
 
@@ -7,10 +9,20 @@ pub use characters::{Character, CharacterId, CharacterKind, CharacterStatus, Ite
 pub use tribulations::{Tribulation, TribulationId};
 
 /// 世界当前状态。章节播放时逐章更新。
+///
+/// 实体持有关系由两个显式注册表表达：
+/// - `holders`：被持有实体 → 持有者（如“唐僧被黄狮精持有”）；
+/// - `item_holders`：法宝 → 持有者（如“金箍棒在悟空手中”）。
+///
+/// 所有权转移 = 插入/删除映射；`pilgrims` 记录随行名单，三者独立。
 #[derive(Debug, Clone, Default)]
 pub struct WorldState {
     /// 随行团队持有的角色 ID（顺序=随行的状态）。
     pub pilgrims: Vec<CharacterId>,
+    /// 被持有实体 → 当前持有者。唐僧被妖怪抓走即插入此表。
+    pub holders: HashMap<CharacterId, CharacterId>,
+    /// 法宝 → 当前持有者。金箍棒自龙宫入悟空手即插入此表。
+    pub item_holders: HashMap<ItemId, CharacterId>,
     /// 已记录劫难（第八十九难簿）。
     pub tribulations: Vec<TribulationId>,
     /// 世界已发生的重大事实（如"悟空已得长生妙道"），供跨章节剧情核验。
@@ -20,11 +32,32 @@ pub struct WorldState {
 }
 
 impl WorldState {
-    /// 記錄一處地點——去重，已到達過則不重複登記。
+    /// 记录一处地点——去重，已到达过则不重复登记。
     pub fn record_location(&mut self, place: &str) {
         if !self.locations.iter().any(|l| l.contains(place)) {
             self.locations.push(place.to_string());
         }
+    }
+
+    /// 所有权转移：`by` 持有 `held`。
+    /// 若 `held` 原本被他人持有，旧持有者自动失去持有权。
+    pub fn capture(&mut self, held: CharacterId, by: CharacterId) {
+        self.holders.insert(held, by);
+    }
+
+    /// 脱困：`held` 被 `by` 救出，持有者回归（持有关系清零）。
+    pub fn rescue(&mut self, held: CharacterId, _by: CharacterId) {
+        self.holders.remove(&held);
+    }
+
+    /// 法宝易主：`by` 取得 `item` 的所有权。
+    pub fn take_item(&mut self, item: ItemId, by: CharacterId) {
+        self.item_holders.insert(item, by);
+    }
+
+    /// 丢弃/失去法宝：清除持有记录。
+    pub fn drop_item(&mut self, item: ItemId) {
+        self.item_holders.remove(&item);
     }
 
     /// 播放第 `chapter` 回，更新世界状态。

@@ -9,7 +9,7 @@
 //!
 //! 本章金箍棒入悟空手，乃取之海底、用之有方；九幽十類盡除名，
 //! 從此生死簿上無名，天曹地府皆不置可否——此為大自在之始。
-use crate::world::{Character, ItemId, WorldState};
+use crate::world::{Character, CharacterId, ItemId, WorldState};
 
 /// 天河定針——金箍棒之本名，原是大禹治水之時，神針鎮海。
 const HEAVENLY_RIVER_PILLAR: &str = "天河定針";
@@ -37,6 +37,9 @@ const SEA_TREASURES: &str = "東海寶藏";
 
 /// 播放第三回：龍宮借寶得金箍棒，地府除名消死籍。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+    // 金箍棒所有权显式转移：由龙宫入悟空手。
+    next.take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG);
+
     // 悟空所得金箍棒——本為大禹治水之定海神針，非龍王所私，
     // 乃天寶現形，唯心猿可御。
     let _gold_bar = Character::sun_wukong().items[0];
