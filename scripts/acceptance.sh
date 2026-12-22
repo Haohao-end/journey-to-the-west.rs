@@ -212,8 +212,9 @@ step 4m "Fault injection: with Clone, gate must fail (isolated dir)" \
     cp "$tmpdir/$src" "$src"
 
     # 用 python3 做两处替换：Character 加 Clone、sun_wukong 改返回 Character。
-    python3 - "$src" '"'"'pub struct Character {$'"'"' '"'"'#[derive(Clone)]
-pub struct Character {$'"'"' '"'"'pub fn sun_wukong() -> SunWukong {$'"'"' '"'"'pub fn sun_wukong() -> Character {$'"'"' <<'"'"'PYEOF'"'"'
+    # 注意：sed 模式中的 $ 在 Python 中是字面字符，必须去掉。
+    python3 - "$src" 'pub struct Character {' '#[derive(Clone)]
+pub struct Character {' 'pub fn sun_wukong() -> SunWukong {' 'pub fn sun_wukong() -> Character {' <<'PYEOF'
 import sys
 
 src = sys.argv[1]
