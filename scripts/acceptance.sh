@@ -155,7 +155,9 @@ step 4b "cargo clippy --all-targets --all-features -- -D warnings" \
   cargo clippy --all-targets --all-features -- -D warnings
 step 4c "cargo test --all-targets --all-features" \
   cargo test --all-targets --all-features
-step 4d "cargo test --doc" cargo test --doc
+# 4d/4l 合并：同一条 doctest 验收只做一次。
+step 4d "Compile-fail: Character must NOT implement Clone (via doctest)" \
+  cargo test --doc
 step 4e "cargo test --test ownership" cargo test --test ownership
 step 4f "cargo test --test tribulations" cargo test --test tribulations
 step 4g "cargo test --test chapter_continuity" cargo test --test chapter_continuity
@@ -172,12 +174,57 @@ step 4k "cargo run --release -- --tribulations" cargo run --release -- --tribula
 step 4l "Compile-fail: Character must NOT implement Clone (via doctest)" \
   cargo test --doc
 
-# 反向故障注入：临时恢复 Clone，验收（step 4l）必然失败。
-step 4m "Fault injection: with Clone, step 4l must fail" \
+# --------------------------------------------------------------
+# 4m. 反向故障注入（隔离目录，不触碰正式工作区）。
+#
+# 1. git archive 解压 HEAD 版 characters.rs 到 mktemp -d 隔离目录。
+# 2. 用 python3 在隔离副本中注入故障：
+#    a) Character 加 #[derive(Clone)]；
+#    b) sun_wukong 返回类型改回 Character（类型级可调用 clone()）。
+# 3. 把隔离副本 cp 回正式源码（仅临时）。
+# 4. cargo test --doc；编译成功（clone 可行）→ gate 有效。
+# 5. 用之前备份的正式 characters.rs 恢复（而非 git checkout，避免把
+#    HEAD 原始损坏版本带回来，也避免受未提交改动影响）。
+# --------------------------------------------------------------
+step 4m "Fault injection: with Clone, gate must fail (isolated dir)" \
   bash -c '
-    tmp=$(mktemp)
-    sed "s/^pub struct Character {$/#[derive(Clone)]\npub struct Character {/" \
-      src/world/characters.rs > "$tmp" && mv "$tmp" src/world/characters.rs
+    set -u
+    tmpdir=$(mktemp -d)
+    trap "rm -rf \"$tmpdir\"" EXIT
+    src="src/world/characters.rs"
+
+    # 备份当前正式 characters.rs（用于故障注入后恢复，避免 git checkout
+    # 把 HEAD 原始损坏版本带回来；也避免受未提交改动影响）。
+    cp "$src" "$tmpdir/original_characters.rs"
+    if [ ! -f "$tmpdir/original_characters.rs" ]; then
+      echo "ERROR: backup of original characters.rs failed!" >&2
+      exit 1
+    fi
+
+    # 解压 HEAD 版 characters.rs 到隔离目录。
+    git archive 1f4dabedaaf665d35ae133bc96cef36c1f86e1bf -- "$src" | tar -x -C "$tmpdir"
+    if [ ! -f "$tmpdir/$src" ]; then
+      echo "ERROR: git archive failed to extract characters.rs!" >&2
+      exit 1
+    fi
+
+    # 把隔离副本 cp 回正式源码（仅临时）。
+    cp "$tmpdir/$src" "$src"
+
+    # 用 python3 做两处替换：Character 加 Clone、sun_wukong 改返回 Character。
+    python3 - "$src" '"'"'pub struct Character {$'"'"' '"'"'#[derive(Clone)]
+pub struct Character {$'"'"' '"'"'pub fn sun_wukong() -> SunWukong {$'"'"' '"'"'pub fn sun_wukong() -> Character {$'"'"' <<'"'"'PYEOF'"'"'
+import sys
+
+src = sys.argv[1]
+with open(src) as f:
+    content = f.read()
+content = content.replace(sys.argv[2], sys.argv[3])
+content = content.replace(sys.argv[4], sys.argv[5])
+with open(src, "w") as f:
+    f.write(content)
+PYEOF
+
     # 克隆存在时，compile_fail doctest 必须失败（cargo test --doc exit 1）。
     cargo test --doc >/dev/null 2>&1
     if [ $? -eq 0 ]; then
@@ -185,14 +232,19 @@ step 4m "Fault injection: with Clone, step 4l must fail" \
       exit 1
     fi
     echo "FAULT DETECTED: with Clone, compile_fail doctest fails as expected"
-    # 恢复原始源码。
-    git show HEAD:src/world/characters.rs > src/world/characters.rs
-    if ! git diff --quiet src/world/characters.rs; then
-      echo "ERROR: source not restored to HEAD!" >&2
+
+    # 用备份恢复正式源码（不 git checkout，避免覆盖未提交改动）。
+    cp "$tmpdir/original_characters.rs" "$src"
+    if [ $? -ne 0 ]; then
+      echo "ERROR: restore of original characters.rs failed!" >&2
       exit 1
     fi
-    # 验证恢复后 doc test 依然通过。
-    cargo test --doc >/dev/null 2>&1
+
+    # 验证恢复后 doc test 仍通过。CARGO_INCREMENTAL=0 强制全量重编译，
+    # 避免增量缓存把故障注入状态的 rlib 复用到恢复后的源码上。
+    # 强制重建 lib（清除增量缓存），避免 doc test 链接到旧 rlib。
+    cargo clean --lib -q 2>/dev/null
+    CARGO_INCREMENTAL=0 cargo test --doc >/dev/null 2>&1
     if [ $? -ne 0 ]; then
       echo "ERROR: after restore, doc test fails!" >&2
       exit 1

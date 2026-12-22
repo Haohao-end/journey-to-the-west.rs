@@ -17,6 +17,7 @@
 //! 「拿將來」，八戒被眾猴擒獲。
 //!
 //! 本章對應劫難簿「金鑾殿變虎」（第 23 難）。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 use crate::TribulationId;
 
@@ -110,7 +111,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         WHITE_DRAGON,
         TIGER,
         HUAGUO_MOUNTAIN,
-        Character::sun_wukong().name
+        sun_wukong().name
     ));
 
     // 八戒請行者——赴花果山，見{}聚群妖稱萬歲；謊稱師父想念，行者
@@ -120,15 +121,15 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         趕退了，再莫想我」；八戒罵猴歸去，被眾猴擒獲",
         Character::zhu_bajie().name,
         HUAGUO_MOUNTAIN,
-        Character::sun_wukong().name,
+        sun_wukong().name,
         GIANT_HEAVEN_SAGE,
-        Character::sun_wukong().name
+        sun_wukong().name
     ));
 
     // 劫難簿「金鑾殿變虎」（第 23 難）——唐僧脫虎形之難伏筆，在第三
     // 一回以紫金缽盂水退虎氣而了結。
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

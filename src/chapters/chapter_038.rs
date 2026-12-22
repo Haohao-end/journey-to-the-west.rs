@@ -11,6 +11,7 @@
 //! 唐僧念緊箍咒，行者苦求，許以陽世醫之。
 //! 本章對應劫難：第三十二難「黑河沉沒」、第三十三難「搬運車遲」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 寶林寺——唐僧夜宿之處。

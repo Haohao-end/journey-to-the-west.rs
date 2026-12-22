@@ -6,6 +6,7 @@
 //! 行者以弦月前相明心法，唐僧頓悟。本章對應劫難：第三十難
 //! 「心猿遭害」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 寶林寺——敕建之寺，唐僧夜宿之處。

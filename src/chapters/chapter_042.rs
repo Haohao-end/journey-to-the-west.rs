@@ -5,6 +5,7 @@
 //! 千葉蓮臺，收伏紅孩兒，賜其戒行，收為善財童子。
 //! 本章對應劫難：第三十一難「請聖降妖」。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 /// 南海——觀音菩薩道場，普陀山落伽崖。

@@ -12,7 +12,7 @@
 //! 賺哄赤腳大仙赴通明殿演禮，自變其貌奔赴瑤池，痛飲仙酒，錯入兜
 //! 率宮，盜食太上老君五壺金丹。事敗，玉帝震怒，差四大天王糾集十
 //! 萬天兵，佈十八架天羅地網，圍困花果山。
-use crate::world::{Character, WorldState};
+use crate::world::{sun_wukong, WorldState};
 
 /// 齊天府——玉帝所賜，設安靜司、寧神司。
 const GREAT_SAGE_MANSION: &str = "齊天府";
@@ -128,7 +128,7 @@ const ONE_HORNED_KING: &str = "獨角鬼王";
 /// 播放第五回：亂蟠桃大聖偷丹，反天宮諸神捉怪。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 猴王——此時已封齊天大聖。
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
 
     // ---------- 封管蟠桃園 ----------
     // 玉帝早朝，班部中閃出許旌陽真人，俯伏啟奏：「今有齊天大聖無事

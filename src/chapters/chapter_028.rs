@@ -11,6 +11,7 @@
 //! 怪雲端廝殺數十回合，不分勝負。
 //!
 //! 本章對應劫難簿「黑松林失散」（第 21 難）之起，至第 29 回完結。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 
 /// 花果山——行者故山，今日焦枯。
@@ -51,7 +52,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(format!(
         "{}作法呼風捲碎石，擊潰{}千餘人馬，收其衣甲兵器，豎「修重花果山，\
         復整水簾洞，{}」花旗",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         HUNTERS,
         GIANT_HEAVEN_SAGE
     ));
@@ -59,7 +60,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 群妖聚義——行者逍遙花果山，招魔聚獸，積草屯糧，眾猴稱萬歲。
     next.knowledge.push(format!(
         "{}逍遙花果山，招魔聚獸，積草屯糧，眾猴稱「{}」",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         GIANT_HEAVEN_SAGE
     ));
 
@@ -87,7 +88,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿「黑松林失散」（第 21 難）——師徒失散，唐僧被捉。
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

@@ -9,6 +9,7 @@
 //! 行者使瞌睡蟲迷倒群妖，救出唐僧，又解救了被擄三日之樵子。
 //! 樵子之母八十有三，倚門痛哭。師徒飽以野菜，辭別上山，投西而去。
 use crate::world::{Character, WorldState};
+
 use crate::TribulationId;
 
 /// 隱霧山——豹子精巢穴所在。

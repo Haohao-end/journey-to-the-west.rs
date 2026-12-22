@@ -5,7 +5,7 @@
 //! 火德星君縱火，眾火具又被套去；水德星君遣黃河水伯傾水灌洞，一盂
 //! 河水浩浩滔滔，竟不能灌入石門，反漫四野。行者變化偷棒、撒豆成兵，
 //! 皆被圈子收去；最後盜回金箍棒，打退群妖，卻終無奈那圈子何也。
-use crate::world::{Character, WorldState};
+use crate::world::{sun_wukong, WorldState};
 
 /// 金山金洞——兕怪所據之洞天，洞門緊閉，崖下無精。
 const JINSHAN_JINDONG: &str = "金山金洞";
@@ -61,5 +61,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧被圍困——洞中八戒、沙僧仍綑縛未解，白龍馬在槽上。
     next.knowledge.push(TANG_CAUGHT_JINDOU.to_string());
 
-    let _titan = Character::sun_wukong();
+    let _titan = sun_wukong();
 }

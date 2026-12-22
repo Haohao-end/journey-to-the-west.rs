@@ -3,7 +3,10 @@
 pub mod characters;
 pub mod tribulations;
 
-pub use characters::{Character, CharacterId, CharacterKind, CharacterStatus, ItemId, WukongClone};
+pub use characters::{
+    sun_wukong, Character, CharacterId, CharacterKind, CharacterStatus, ItemId, SunWukong,
+    WukongClone,
+};
 pub use tribulations::{Tribulation, TribulationId};
 
 /// 取经状态——第 98 回取得真经后由 `SutraState::ACQUIRED` 真实标记。
@@ -18,32 +21,40 @@ pub enum SutraState {
 }
 
 /// 世界内唯一实体类型。每个实体在同一时刻最多只有一个持有者。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+///
+/// 注意：`EntityKind` 不 `Copy` —— `HashMap::insert` 以值取键，每次
+/// 插⼊都是实体键的实移动用（实体身份被“拿走”），持有关系随之迁移。
+/// 需要克隆时显式调用 `clone()`（如 `HashMap::clone`）。
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum EntityKind {
     Character(CharacterId),
     Item(ItemId),
 }
 
-/// 持有关系表：实体 → 持有者。
+/// 持有关系表：实体 → 持有者（`None` = 未被持有，即“实体回归自由身”）。
 ///
-/// 这是实体所有权转移的直接表达：
-/// - 唐僧被抓走：`held.insert(EntityKind::Character(TANG_SANZANG), by)`；
-/// - 唐僧被解救：`held.remove(&EntityKind::Character(TANG_SANZANG))`；
-/// - 金箍棒被悟空取得：`held.insert(EntityKind::Item(JIN_GU_BANG), SUN_WUKONG)`。
+/// 这是实体所有权转移的直接表达，每次变更用 `Option::take`：
+/// - 唐僧被抓走：`held.insert(...)` 后 `take` 出 `None`（原无持有者），
+///   现持有者为妖怪；
+/// - 唐僧被解救：`take()` 出 `Some(by)`（旧持有者失去实体），现值
+///   `None`（唐僧回归自由身）；
+/// - 金箍棒易主：`take()` 出原持有者，转入新持有者。
 #[derive(Debug, Clone, Default)]
 pub struct HeldEntities {
-    pub held: std::collections::HashMap<EntityKind, CharacterId>,
+    pub held: std::collections::HashMap<EntityKind, Option<CharacterId>>,
 }
 
 impl HeldEntities {
-    /// 实体被持有——移出原持有者，转入 `by`。
-    pub fn take(&mut self, kind: EntityKind, by: CharacterId) {
-        self.held.insert(kind, by);
+    /// 实体被持有——移出原持有者（`Option::take` 取走），转入 `by`。
+    /// 返回被替换的旧持有者（有的话）。
+    pub fn take(&mut self, kind: EntityKind, by: CharacterId) -> Option<CharacterId> {
+        self.held.insert(kind, Some(by)).flatten()
     }
 
-    /// 实体被释放——持有关系清零。
-    pub fn release(&mut self, kind: &EntityKind) {
-        self.held.remove(kind);
+    /// 实体被释放——持有关系清零（`Option::take` 取走持有者，实体回归自由身）。
+    /// 返回旧持有者（有的话）。
+    pub fn release(&mut self, kind: &EntityKind) -> Option<CharacterId> {
+        self.held.remove(kind).flatten()
     }
 }
 

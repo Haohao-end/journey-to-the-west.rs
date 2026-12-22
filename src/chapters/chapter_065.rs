@@ -7,6 +7,7 @@
 //! 唐僧、八戒、沙僧及眾神皆被擄獲，懸梁吊縛。行者力不能支，南瞻部
 //! 洲請蕩魔天尊出山，龜蛇二將、五龍隨行者再討小西天。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 小雷音寺——黃眉老佛僭建之假雷音。

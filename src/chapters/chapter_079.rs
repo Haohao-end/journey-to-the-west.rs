@@ -7,6 +7,7 @@
 //! 國王大開東閣，設宴酬謝壽星，唐僧師徒列坐。八戒饞嘴，
 //! 見壽星袖中靈棗，貪食未得。國王吞棗病退，壽星留方而去。
 //! 國王命設宴三個月，四眾辭行，國王送行。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 use crate::TribulationId;
 
@@ -61,7 +62,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     Character::tang_sanzang();
 
     // 行者追妖之勇。
-    Character::sun_wukong();
+    sun_wukong();
 
     // 國王禮賢下士。
     next.knowledge.push("國王拜師".to_string());

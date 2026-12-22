@@ -17,7 +17,8 @@
 //! 撲，五指化金、木、水、火、土五座聯山，喚名「五行山」，輕輕
 //! 把他壓住。阿儺、迦葉貼「唵嘛呢叭吽」六字真言帖于山頂，命土地
 //! 山神監押，飢食鐵丸，渴飲溶銅。
-use crate::world::{Character, WorldState};
+use crate::world::sun_wukong;
+use crate::world::WorldState;
 
 /// 五行山——如來五指所化，壓猴王之處。
 const FIVE_ELEMENTS_MOUNTAIN: &str = "五行山";
@@ -94,7 +95,7 @@ const BEHEAD_PLATFORM: &str = "斬妖臺";
 /// 播放第七回：八卦爐中逃大聖，五行山下定心猿。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 猴王——此時為齊天大聖，被眾天兵押赴斬妖臺。
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _great_sage = "齊天大聖";
 
     // ---------- 斬妖臺受刑莫傷 ----------

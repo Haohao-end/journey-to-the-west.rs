@@ -24,7 +24,7 @@
 //! 4. 唐僧怒逐行者——緊箍咒二十遍，貶書逐出師門（現實離隊）；
 //! 5. 行者回花果山——現實離隊；
 //! 6. 劫難簿「貶退心猿」（第 20 難）——由分發器真實登記。
-use crate::world::{Character, CharacterId, WorldState};
+use crate::world::{sun_wukong, Character, CharacterId, WorldState};
 use crate::TribulationId;
 
 /// 白虎嶺——山高有怪，屍魔所居。
@@ -124,8 +124,8 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
     next.pilgrims.retain(|&id| id != CharacterId::SUN_WUKONG);
     next.knowledge.push(format!(
         "{}含淚叩別，縱筋斗雲徑回花果山水簾洞；{}遣散眾猴，自此獨守洞府",
-        Character::sun_wukong().name,
-        Character::sun_wukong().name
+        sun_wukong().name,
+        sun_wukong().name
     ));
 
     // 劫難簿——「貶退心猿」（第 20 難）——唐僧誤逐悟空。

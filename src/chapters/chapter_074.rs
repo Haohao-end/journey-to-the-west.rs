@@ -6,6 +6,7 @@
 //! 象捲人如捲草、鵬有陰陽二氣瓶之能。行者奪得小妖牌，冒充
 //! 總巡風，唬得滿山小妖四散。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 const SHI_TUO_LING: &str = "獅駝嶺";

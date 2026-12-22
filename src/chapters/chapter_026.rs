@@ -14,7 +14,7 @@
 //! 晚歇宿。
 //!
 //! 本章對應劫難簿「難活人參」（第 19 難）至此完結。
-use crate::world::{Character, WorldState};
+use crate::world::{sun_wukong, Character, WorldState};
 
 /// 三島——蓬萊、方丈、瀛洲，海上仙山。
 const THREE_ISLANDS: &str = "三島";
@@ -50,7 +50,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(format!(
         "{}縱筋斗雲遍遊{}蓬萊、方丈、瀛洲三島，訪三星、{}、{}，皆云\
         仙木靈根無方可活",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         THREE_ISLANDS,
         DONG_FANG_SHUO,
         NINE_ELDERS
@@ -59,7 +59,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者苦求——三日之限已迫，唐僧怒念緊箍兒咒，行者志心朝禮普陀。
     next.knowledge.push(format!(
         "{}苦求三日之限，唐僧怒念{}，行者志心朝禮普陀拜菩薩",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         "緊箍兒咒"
     ));
 
@@ -84,12 +84,12 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(format!(
         "{}大喜，與{}結為兄弟，設人參果會謝勞；師徒四人喜歡，天晚歇宿",
         "鎮元大仙",
-        Character::sun_wukong().name
+        sun_wukong().name
     ));
 
     // 劫難簿「難活人參」（第 19 難）——至此完結：靈根重活，師徒再行。
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
 }

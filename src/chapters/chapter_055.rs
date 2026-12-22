@@ -4,6 +4,7 @@
 //! 伴。三藏堅守清修，寧死不從，反遭綑綁；行者搗門救師，被蝎精尾上倒馬毒
 //! 扎傷頭目，痛徹骨髓。路遇老母，原來觀音菩薩顯化，指示告請昴日星官。
 //! 星官現大雄雞本相，一叫蝎精酥軟伏法，琵琶洞解，唐僧獲救。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 
 /// 毒敵山琵琶洞——蝎子精所據，洞前石屏六字為記。
@@ -67,7 +68,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：琵琶洞受苦。
 
-    let _wukong = Character::sun_wukong();
+    let _wukong = sun_wukong();
     let _bajie = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

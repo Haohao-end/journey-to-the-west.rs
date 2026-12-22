@@ -11,6 +11,7 @@
 //! 本章對應劫難簿「姹女求陽」（第八十二難），由 `canonical_list()` 統一
 //! 登記，本回不再重複登記劫難。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 /// 陷空山——無底洞所在，姹女求陽之地。

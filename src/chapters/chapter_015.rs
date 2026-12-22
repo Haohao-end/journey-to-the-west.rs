@@ -27,6 +27,7 @@
 //!
 //! 至次日，白馬得鞍轡，师徒再出發，一路向西。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 蛇盤山——鷹愁澗所在，白龍馬化形之地。

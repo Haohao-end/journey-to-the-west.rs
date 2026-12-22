@@ -9,7 +9,7 @@
 //! 1. 唐僧不可 Clone / Copy —— 其唯一性由类型约束保证；
 //! 2. 万物自有来处 —— 金箍棒来自龙宫（所有权可转移），
 //!    孙悟空来自仙石（天地所钟，非人力可造）。
-use crate::world::{Character, Tribulation, TribulationId, WorldState};
+use crate::world::{sun_wukong, Character, Tribulation, TribulationId, WorldState};
 
 /// 仙石——受天真地秀、日精月华，孕出一石卵，见风化作石猴。
 const PILLAR_STONE: &str = "仙石";
@@ -29,7 +29,7 @@ pub fn run_chapter(chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 见风化作石猴。石猴目运两道金光，射冲斗府，惊动玉帝。
     let _stone = PILLAR_STONE;
     // 石猴得天地钟灵，其本体唯一，后文由 CharacterId::SUN_WUKONG 引用。
-    let _stone_monkey = Character::sun_wukong();
+    let _stone_monkey = sun_wukong();
 
     // ---------- 水帘洞 ----------
     let _water_cave = WATER_CAVE;

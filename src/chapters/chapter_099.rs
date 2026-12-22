@@ -19,6 +19,7 @@
 //! 隨金剛駕雲而西。這正是：丹成識得本來面，體健如如拜主人。
 //! 畢竟不知怎生見那唐王，且聽下回分解。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 通天河——八百里的通天河，唐僧師徒返渡之處。

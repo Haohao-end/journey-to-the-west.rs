@@ -7,6 +7,7 @@
 //! 和尚入匣，由太子捧進寺中，以「立帝貨」寶盒試其真假。
 //! 本章對應劫難：第三十一難「請聖降妖」、第三十二難「黑河沉沒」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 寶林寺——唐僧夜宿之處，鬼王拜謁之地。

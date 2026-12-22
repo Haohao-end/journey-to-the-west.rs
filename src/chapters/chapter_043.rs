@@ -5,6 +5,7 @@
 //! 龍王遣太子摩昂率水兵擒獲鼉怪，唐僧八戒獲釋，黑水河神開路濟渡。
 //! 本章對應劫難：第三十二難「黑河沉沒」。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 /// 黑水河——鼋龙盤踞之處。

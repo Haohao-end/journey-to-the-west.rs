@@ -5,6 +5,7 @@
 //! 羊力大仙煠化油鍋。車迟國滅妖興僧，三難遂畢。
 //! 本章對應劫難：第三十五難「祛道興僧」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 雲梯顯聖——國師所設坐禪之法，登雲梯高臺。

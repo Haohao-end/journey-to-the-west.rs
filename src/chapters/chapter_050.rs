@@ -5,6 +5,7 @@
 //! 遂被擒入金兜洞。行者獨戰群妖，金箍棒被金刚镯套去。
 //! 本章對應劫難：第三十九難「山遇怪」。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 /// 金山——金兜洞所在。

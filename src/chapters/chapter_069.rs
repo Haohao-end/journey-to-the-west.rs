@@ -6,6 +6,7 @@
 //! 奮勇願往麒麟山獬豸洞擒妖，國王懇請。賽太歲部下先鋒前來索要宮
 //! 女，行者出戰，一棒折其槍，先鋒敗走。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 朱紫國——國王致病之邦。

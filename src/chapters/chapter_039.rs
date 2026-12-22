@@ -9,6 +9,7 @@
 //! 本章對應劫難：第三十四難「大賭輸贏」、第三十五難「祛道興僧」、
 //! 第三十六難「路逢大水」、第三十七難「身落天河」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 寶林寺——唐僧夜宿之處。

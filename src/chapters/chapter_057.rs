@@ -13,6 +13,7 @@
 //! 立其為祖。沙僧大怒，一杖打死偽造之猴精，被圍走脫，奔南海普陀崖求
 //! 告菩薩。菩薩曰：行者已在此四日，何曾放歸花果山？命沙僧同往水簾洞
 //! 辨真假。
+use crate::world::sun_wukong;
 use crate::world::{Character, CharacterId, WorldState};
 
 /// 落伽山普陀崖——觀音菩薩道場，行者負笈往此告求。
@@ -79,7 +80,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：難辨獼猴之前奏。
 
-    let _wukong = Character::sun_wukong();
+    let _wukong = sun_wukong();
     let _bajie = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

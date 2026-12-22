@@ -3,7 +3,7 @@
 //! 行者得金箍棒復出戰，兕怪再顯神通，拋起圈子，盡套諸天神兵法器。
 //! 如來看破根源，以金丹砂陷之，又遭套去；乃指示上離恨天兜率宮，
 //! 太上老君親往，一把接住圈子，一扇現出青牛本相，收妖歸山。
-use crate::world::{Character, CharacterId, WorldState};
+use crate::world::{sun_wukong, Character, CharacterId, WorldState};
 
 /// 金兜洞——兕大王所據，山洞四周，皆是石壁。
 const JINDOU_DONG: &str = "金兜洞";
@@ -66,7 +66,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _golden_ornament = DIAMOND_SNARE;
     // 太上老君——以 ID 指認，其親臨金山界收妖。
     let _laozi = CharacterId::LAOMEI;
-    let _wukong = Character::sun_wukong();
+    let _wukong = sun_wukong();
     let _bajie = Character::zhu_bajie();
     let _tang = Character::tang_sanzang();
 }

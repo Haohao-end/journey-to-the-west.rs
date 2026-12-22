@@ -5,7 +5,7 @@
 //! 騙回真扇，行者含定風丹不懼其扇。八戒助力，土地陰兵攔門，三家合戰
 //! 牛魔王一夜不分勝負；魔王閉洞，行者賭變化，諸神圍困，哪吒斬其六臂，
 //! 羅剎女獻扇。師徒扇熄火焰山，越過險阻，繼續西行。
-use crate::world::{Character, WorldState};
+use crate::world::{sun_wukong, Character, WorldState};
 
 /// 火焰山——八百里火焰，無路可通。
 const FLAME_MOUNTAIN: &str = "火焰山";
@@ -72,6 +72,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _ding = DINGFENG_DAN;
     let _ox = OX_KING;
     let _nezha = NEZHA;
-    let _hero = Character::sun_wukong();
+    let _hero = sun_wukong();
     let _bajie = Character::zhu_bajie();
 }

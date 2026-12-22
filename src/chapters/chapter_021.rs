@@ -11,7 +11,8 @@
 //! 內清油的黃毛貂鼠，帶回靈山見如來明正其罪。唐僧脫難。
 //!
 //! 本章對應劫難簿「請求靈吉」（第 14 難）。
-use crate::world::{Character, CharacterId, WorldState};
+use crate::world::sun_wukong;
+use crate::world::{CharacterId, WorldState};
 use crate::TribulationId;
 
 /// 黃風嶺——八百里黃風嶺，山中有怪。
@@ -72,7 +73,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者受三昧神風所傷——火眼金睛被吹得酸痛閉合，此乃黃風洞之劫。
     next.knowledge.push(format!(
         "{}在黃風洞被{}一口黃風吹傷，火眼金睛無法睜開，賴護法伽藍點{}眼藥",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         HUANGFENG_DONG,
         "三花九子膏"
     ));
@@ -97,7 +98,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _ = _lingji;
 
     // 行者本相——齊天大聖孫悟空。
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _ = _monkey;
     next.tribulations.push(TribulationId::of(14));
 }

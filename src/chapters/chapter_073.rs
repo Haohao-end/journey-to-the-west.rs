@@ -8,6 +8,7 @@
 //! 紫雲山千花洞毘藍婆菩薩。菩薩以昴日星官眼中煉成的繡花針，
 //! 破除金光，收服蜈蚣精，又以解毒丹救了唐僧三人。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 const HUANG_HUA_GUAN: &str = "黃花觀";

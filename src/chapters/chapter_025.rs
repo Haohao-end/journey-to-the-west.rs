@@ -12,6 +12,7 @@
 //!
 //! 本章對應劫難簿「五莊觀中」（第 18 難）之餘波，及「難活人參」（第
 //! 19 難）之開端——行者三日求方，活樹為約。
+use crate::world::sun_wukong;
 use crate::world::{Character, CharacterId, WorldState};
 
 /// 鎮元大仙——地仙之祖，道號與世同君。
@@ -57,7 +58,7 @@ pub fn run_chapter(
     // 行者認罪——兄弟三人各食一枚人參果，實言不隱。
     next.knowledge.push(format!(
         "{}向唐僧實言：兄弟三人各食一枚{}，不求掩飾",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         "人參果"
     ));
 
@@ -70,14 +71,14 @@ pub fn run_chapter(
     // 行者受鞭——先打三十，再打三十；行者變熟鐵腿免刑，鞭打反光亮。
     next.knowledge.push(format!(
         "{}受{}三十鞭而不疼，變熟鐵腿免刑",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         SEVEN_STAR_WHIP
     ));
 
     // 行者推倒靈根園大樹——金箍棒劈下，枒開葉落，根出枝傷。
     next.knowledge.push(format!(
         "{}使{}將{}推倒，地上果無半枚，悉皆遇土而入",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         RUYI_BATON,
         SPIRIT_GINSENG_TREE
     ));
@@ -86,7 +87,7 @@ pub fn run_chapter(
     // 緊箍兒咒。
     next.knowledge.push(format!(
         "{}向大仙立下「活樹之約」：三日內求得醫樹之法，否則甘受{}念{}咒",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         "唐僧",
         "緊箍兒"
     ));
@@ -94,14 +95,14 @@ pub fn run_chapter(
     // 油鍋脫身——行者變石獅子入鍋，大仙擊鍋，鍋漏破底，知其難治。
     next.knowledge.push(format!(
         "{}變石獅子臥油鍋中，{}擊鍋，鍋漏破底，大仙知其難治，暫饒行者",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         "鎮元大仙"
     ));
 
     // 劫難簿——「五莊觀中」（第 18 難）餘波；「難活人參」（第 19 難）
     // 由此而起。
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
 

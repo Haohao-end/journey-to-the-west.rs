@@ -12,6 +12,7 @@
 //!
 //! 本章對應劫難簿「五莊觀中」（第 18 難）；「難活人參」（第 19 難）
 //! 伏筆於此——靈根園中金擊子，是日後醫樹之器。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 use crate::TribulationId;
 
@@ -70,7 +71,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         "{}隔牆窺見{}，涎涎欲滴，慫恿{}潛入道房取{},入{}偷敲三枚",
         Character::zhu_bajie().name,
         RENSHEN_FRUIT,
-        Character::sun_wukong().name,
+        sun_wukong().name,
         GOLDEN_BULLET,
         SPIRIT_GARDEN
     ));
@@ -78,7 +79,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者偷果——金擊子敲落，兄弟三人各食一枚；果核落地即鑽土不見。
     next.knowledge.push(format!(
         "{}以{}偷敲{}三枚，兄弟三人各食一枚，果核落地鑽土不見",
-        Character::sun_wukong().name,
+        sun_wukong().name,
         GOLDEN_BULLET,
         RENSHEN_FRUIT
     ));
@@ -100,7 +101,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 「難活人參」（第 19 難）之因，伏筆於此。
 
     let _tang = Character::tang_sanzang();
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     next.tribulations.push(TribulationId::of(18));
     next.tribulations.push(TribulationId::of(19));

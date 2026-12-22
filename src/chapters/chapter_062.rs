@@ -7,6 +7,7 @@
 //! 率梅山六兄弟助戰，打死老龍，九頭蟲被細犬咬頭敗走北海。行者變作
 //! 九頭蟲模樣，騙取佛寶舍利與九葉靈芝。金光寺寶塔重光，賜名伏龍寺。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 祭賽國——西邦上邦，曾有四夷朝貢。

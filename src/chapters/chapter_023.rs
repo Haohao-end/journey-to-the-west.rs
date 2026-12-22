@@ -11,6 +11,7 @@
 //! 揭帖，八戒羞愧受教，師徒續行。
 //!
 //! 本章對應劫難簿「四聖顯化」（第 17 難）。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 use crate::TribulationId;
 
@@ -49,7 +50,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者佯狂——識破機關，以狂言戲之，不落窠臼。
     next.knowledge.push(format!(
         "{}識破機關，佯狂不應，反以言語戲弄八戒",
-        Character::sun_wukong().name
+        sun_wukong().name
     ));
 
     // 沙僧守戒——寧死不肯招贅，誓往西天。
@@ -75,7 +76,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿「四聖顯化」（第 17 難）——八戒受罰，眾禪心得以考驗。
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

@@ -23,7 +23,8 @@
 //!
 //! 六賊殲滅，名為「六賊無蹤」——眼、耳、鼻、舌、身、意六根之賊，
 //! 盡數掃卻，正合「心猿歸正」之義。
-use crate::world::{Character, CharacterId, WorldState};
+use crate::world::sun_wukong;
+use crate::world::{CharacterId, WorldState};
 use crate::TribulationId;
 
 /// 五行山——又名兩界山，悟空被如來佛祖壓服五百年之處。
@@ -122,10 +123,8 @@ pub fn run_chapter(
         return Err("孙悟空已在团队，不可重复登记".to_string());
     }
     next.pilgrims.push(CharacterId::SUN_WUKONG);
-    next.knowledge.push(format!(
-        "{}加入西行团队，执鞭护唐僧西行",
-        Character::sun_wukong().name
-    ));
+    next.knowledge
+        .push(format!("{}加入西行团队，执鞭护唐僧西行", sun_wukong().name));
 
     next.tribulations.push(TribulationId::of(8));
     next.tribulations.push(TribulationId::of(9));

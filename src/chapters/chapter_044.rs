@@ -5,6 +5,7 @@
 //! 以尿尿作聖水戲弄三仙。次日金鑾殿上，三藏護持關文，與三仙周旋。
 //! 本章為三難之首「搬運車遲」，伏線於車迟國滅妖。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 /// 車迟國——敬道滅僧之國。

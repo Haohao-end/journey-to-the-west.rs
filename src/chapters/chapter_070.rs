@@ -7,6 +7,7 @@
 //! 卻在洞外把鈴解開，煙火沙齊發，惹出一場廝殺，行者在剝皮亭前
 //! 現本像，奪門而出。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 麒麟山獬豸洞——賽太歲所居。

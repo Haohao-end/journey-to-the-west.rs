@@ -12,6 +12,7 @@
 //! 普賢，收青獅白象；又親往獅駝城，金光一晃，大鵬現形，
 //! 被如來收為護法。行者救出唐僧，師徒重聚，西行而去。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 const QING_SHI: &str = "青獅";

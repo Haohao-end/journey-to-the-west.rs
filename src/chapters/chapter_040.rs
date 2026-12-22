@@ -11,6 +11,7 @@
 //! 本章對應劫難：第三十八難「魚籃現身」、第三十九難「山遇怪」、
 //! 第四十難「普天神難伏」、第四十一難「問佛根源」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 火雲洞——紅孩兒巢穴，枯松澗號山。

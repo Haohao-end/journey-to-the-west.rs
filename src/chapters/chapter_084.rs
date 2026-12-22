@@ -9,6 +9,7 @@
 //! 剃盡皇宮內院、五府六部官員髮髻。次日早朝，君臣上殿，俱是光頭，
 //! 國王恍然悟前非，改國號「欽法國」，師徒得以通行。
 use crate::world::{Character, WorldState};
+
 use crate::TribulationId;
 
 /// 滅法國——國王許願殺僧，師徒避行之路。

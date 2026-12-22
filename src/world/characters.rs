@@ -102,12 +102,43 @@ pub enum CharacterStatus {
 
 /// 孙悟空毫毛分身——唯一可 Clone 的实体。
 ///
-/// 由 [`Character::clone_wukong`] 产生，只允许 Wukong 实体调用。
+/// 由 [`SunWukong::clone_wukong`] 产生，只允许 Wukong 实体调用。
 /// 它不复制唐僧本体，也不具备复制唐僧的能力。
 #[derive(Debug, Clone, PartialEq)]
 pub struct WukongClone {
     pub id: CharacterId,
     pub name: &'static str,
+}
+
+/// 孙悟空本体的类型——唯一具有毫毛分身能力的实体。
+///
+/// 唐僧/猪八戒/沙僧/白龙马都没有 `clone_wukong` 方法：类型层面即
+/// 禁止非悟空实体生成毫毛分身。
+#[derive(Debug)]
+pub struct SunWukong {
+    pub id: CharacterId,
+    pub name: &'static str,
+    pub items: Option<ItemId>,
+}
+
+/// 孙悟空：本体唯一。毫毛分身是游戏内能力（由 [`SunWukong::clone_wukong`]
+/// 表达），不是类型层面的 Clone —— Character 本身不实现 Clone。
+pub fn sun_wukong() -> SunWukong {
+    SunWukong {
+        id: CharacterId::SUN_WUKONG,
+        name: "孙悟空",
+        items: Some(ItemId::JIN_GU_BANG),
+    }
+}
+
+/// 孙悟空凭毫毛分身——唯一具有 Clone 能力的实体。
+impl SunWukong {
+    pub fn clone_wukong(&self) -> WukongClone {
+        WukongClone {
+            id: self.id,
+            name: self.name,
+        }
+    }
 }
 
 /// 一个角色。
@@ -120,9 +151,9 @@ pub struct WukongClone {
 /// 正向：合法导入与构造。
 ///
 /// ```
-/// use journey_to_the_west::world::Character;
+/// use journey_to_the_west::world::{Character, sun_wukong};
 /// let _tang = Character::tang_sanzang();
-/// let _wukong = Character::sun_wukong();
+/// let _wukong = sun_wukong();
 /// ```
 ///
 /// 反向：Character 不得实现 Clone（compile_fail doctest —— cargo test --doc
@@ -153,18 +184,6 @@ impl Character {
             kind: CharacterKind::Human,
             status: CharacterStatus::Alive { faith: 100 },
             items: Some(ItemId::KASAYA),
-        }
-    }
-
-    /// 孙悟空：本体唯一。毫毛分身是游戏内能力（由 [`Character::clone_wukong`] 表达），
-    /// 不是类型层面的 Clone —— Character 本身不实现 Clone。
-    pub fn sun_wukong() -> Self {
-        Character {
-            id: CharacterId::SUN_WUKONG,
-            name: "孙悟空",
-            kind: CharacterKind::Monkey,
-            status: CharacterStatus::Alive { faith: 100 },
-            items: Some(ItemId::JIN_GU_BANG),
         }
     }
 

@@ -6,6 +6,7 @@
 //! 聖率梅山六兄弟來援，細犬咬傷九頭蟲之首，九頭蟲敗走北海。行者變
 //! 作九頭蟲模樣，騙取舍利佛寶與九葉靈芝二匣而歸。金光寺寶塔重光。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 碧波潭——亂石山下水府，萬聖龍王所居。

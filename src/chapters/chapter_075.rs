@@ -10,6 +10,7 @@
 //! 行者打個滾變出兩個身子。老魔求打一拳，行者收身湊上，一棍打
 //! 去。老魔張口便吞，卻把行者吞入腹中。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {

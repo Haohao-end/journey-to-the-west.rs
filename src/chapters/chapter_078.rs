@@ -13,6 +13,7 @@
 //! 模樣，同往金殿，解衣剖腹，現出百種不善之心，獨無黑心，
 //! 識破國丈是妖精。國丈化為寒光遁去。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 const BI_CHU_GUO: &str = "比丘國";

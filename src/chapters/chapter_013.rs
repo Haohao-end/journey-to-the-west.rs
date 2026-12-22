@@ -9,6 +9,7 @@
 //! 次日伯欽送至兩界山，指點唐僧自去。山腳下忽聞一聲「師父來也」
 //! ——五行山石匣中神猴出世之聲，與第十四回收悟空相銜接。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 兩界山——又名五行山，神猴被壓五百年之地。

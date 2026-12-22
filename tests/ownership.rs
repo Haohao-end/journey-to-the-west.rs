@@ -1,8 +1,8 @@
 //! 集成测试：唐僧不可 Clone / Copy、所有权转移、实体唯一性。
 
 use journey_to_the_west::world::{
-    Character, CharacterId, CharacterKind, CharacterStatus, EntityKind, ItemId, SutraState,
-    WorldState, WukongClone,
+    sun_wukong, Character, CharacterId, CharacterKind, CharacterStatus, EntityKind, ItemId,
+    SutraState, WorldState, WukongClone,
 };
 
 #[test]
@@ -31,7 +31,7 @@ fn tang_captured_transfers_ownership() {
             .held
             .held
             .get(&EntityKind::Character(CharacterId::TANG_SANZANG)),
-        Some(&CharacterId::REZHI_BUDA)
+        Some(&Some(CharacterId::REZHI_BUDA))
     );
 }
 
@@ -47,7 +47,7 @@ fn tang_rescued_returns_to_team() {
 fn wukong_can_clone() {
     // 孙悟空的"clone"是游戏内能力（毫毛分身），由剧情逻辑表达，
     // 不是类型层面的 Clone —— Character 本身不实现 Clone。
-    let wukong = Character::sun_wukong();
+    let wukong = sun_wukong();
     let _clone: WukongClone = wukong.clone_wukong();
     assert_eq!(wukong.name, "孙悟空");
 }
@@ -88,7 +88,7 @@ fn capture_records_entity_holder() {
             .held
             .held
             .get(&EntityKind::Character(CharacterId::TANG_SANZANG)),
-        Some(&CharacterId::TIANZUN)
+        Some(&Some(CharacterId::TIANZUN))
     );
 }
 
@@ -103,13 +103,13 @@ fn capture_overwrites_previous_holder() {
             .held
             .held
             .get(&EntityKind::Character(CharacterId::TANG_SANZANG)),
-        Some(&CharacterId::TIANZUN)
+        Some(&Some(CharacterId::TIANZUN))
     );
     assert!(!state
         .held
         .held
         .values()
-        .any(|&id| id == CharacterId::REZHI_BUDA));
+        .any(|&id| id == Some(CharacterId::REZHI_BUDA)));
 }
 
 #[test]
@@ -130,7 +130,7 @@ fn golden_staff_transfer_recorded() {
     state.take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG);
     assert_eq!(
         state.held.held.get(&EntityKind::Item(ItemId::JIN_GU_BANG)),
-        Some(&CharacterId::SUN_WUKONG)
+        Some(&Some(CharacterId::SUN_WUKONG))
     );
     // 丢棒——持有记录清除。
     state.drop_item(ItemId::JIN_GU_BANG);
@@ -152,14 +152,14 @@ fn world_state_carries_entity_holders_chapter_90() {
         next.held
             .held
             .get(&EntityKind::Character(CharacterId::TANG_SANZANG)),
-        Some(&CharacterId::TIANZUN)
+        Some(&Some(CharacterId::TIANZUN))
     );
 }
 
 #[test]
 fn clone_wukong_cannot_copy_tang() {
     // 毫毛分身只能由悟空产生，且无法复制唐僧本体。
-    let wukong = Character::sun_wukong();
+    let wukong = sun_wukong();
     let _clone: WukongClone = wukong.clone_wukong();
     let _tang = Character::tang_sanzang();
 }
@@ -176,7 +176,7 @@ fn tang_holder_recorded_by_plot_code() {
         next.held
             .held
             .get(&EntityKind::Character(CharacterId::TANG_SANZANG)),
-        Some(&CharacterId::TIANZUN)
+        Some(&Some(CharacterId::TIANZUN))
     );
 }
 

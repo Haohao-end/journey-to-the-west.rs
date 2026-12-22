@@ -8,7 +8,7 @@
 //! 李天王、哪吒三太子統兵討伐，巨靈神劈頭一斧被棒斷，哪吒太子三頭六
 //! 臂亦被猴王毫毛分身打敗。金星復奉詔招安，封猴王為齊天大聖——有官
 //! 無祿，起齊天府，設安靜、寧神二司。
-use crate::world::{Character, WorldState};
+use crate::world::{sun_wukong, WorldState};
 
 /// 南天門——天庭出入之要道，天丁天將把守。
 const SOUTH_HEAVEN_GATE: &str = "南天門";
@@ -89,7 +89,7 @@ const HEAVENLY_TROOPS: &str = "天庭諸神";
 /// 播放第四回：官封弼馬心何足，名注齊天意未寧。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 猴王——美猴王，此回封弼馬溫，後封齊天大聖。
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _king = BEAUTIFUL_MONKEY_KING;
 
     // ---------- 金星請旨，猴王上天 ----------

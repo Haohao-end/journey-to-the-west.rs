@@ -8,6 +8,7 @@
 //! 沙僧分頭攔截，妖精早已張開拿雲手，於半空中把唐僧一把撾去。
 //! 禪心遭劫，唐僧被擄回洞，命將受蒸。
 use crate::world::{Character, WorldState};
+
 use crate::TribulationId;
 
 /// 隱霧山——豹子精巢穴所在。

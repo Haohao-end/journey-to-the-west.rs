@@ -6,6 +6,7 @@
 //! 回洞將唐僧攝去。八戒、行者尋至黃風洞，行者獨自上山索戰，虎先鋒領五十
 //! 小妖下山迎敵，被行者打敗，狂奔出逃，途中反被八戒一鈀築死。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 黃風嶺——八百里黃風嶺，山中有妖怪。

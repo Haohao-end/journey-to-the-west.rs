@@ -25,6 +25,7 @@
 //! 那喇嘛忽又出言无状。唐僧道："徒弟们，明日早早上路，莫在此
 //! 惹祸。"于是师徒同宿。正是：
 //! 黑松林里逢妖女，险被元阳丧道心。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 use crate::TribulationId;
 
@@ -88,7 +89,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
         ZHENHAI_TEMPLE
     ));
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

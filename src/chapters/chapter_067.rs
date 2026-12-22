@@ -5,6 +5,7 @@
 //! 與八戒夜鬥蟒妖，行者讓蟒吞入腹中，以鐵棒撐破其腹，蟒遂死。八戒
 //! 又變大豬，拱開稀柿衕，師徒得度，莊民感激送行。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 駝羅莊——五百人家，蟒精為害。

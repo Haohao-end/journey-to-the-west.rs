@@ -10,6 +10,7 @@
 //! 主之子指認「冤家在我家裏也」，密告師徒夜遁。賊徒天明追及，行者再逞
 //! 神通，盡殺其眾，斬其渠魁之首獻於長老。長老驚駭，念緊箍咒十數遍，
 //! 逐行者而去。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 
 /// 草寇——路劫僧侶的強人，二首領青臉獠牙、暴睛圜眼。
@@ -87,7 +88,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：再貶心猿。
 
-    let _wukong = Character::sun_wukong();
+    let _wukong = sun_wukong();
     let _bajie = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

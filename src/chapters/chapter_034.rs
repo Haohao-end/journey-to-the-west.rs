@@ -7,6 +7,7 @@
 //! 二妖，奪得寶貝，潛至蓮花洞。
 //! 本章對應劫難：第二十五難「蓮花洞高懸」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 蓮花洞——二魔巢穴。

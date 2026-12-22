@@ -6,6 +6,7 @@
 //! 黃眉吞食，從其腹中破而出，奪回后天袋與金鐃，黃眉童兒歸順。
 //! 唐僧等眾俱得釋放，諸神各返本位。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 小雷音寺——假雷音，黃眉僭建。

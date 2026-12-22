@@ -5,6 +5,7 @@
 //! 談詩賦禪，吟詠一夜；杏仙獻醜求偶，三藏堅拒。天明行者尋至，悟能
 //! 一鈀掃蕩群精，師徒脫棘林繼續西行。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 荊棘嶺——八百里莽蕩棘林，古來有路少人行。

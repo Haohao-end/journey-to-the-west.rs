@@ -5,7 +5,8 @@
 //! 原來是奎木狼下界，玉帝命二十八宿收之。行者以紫金缽盂水退虎氣，
 //! 救回唐僧，送百花羞公主還朝。
 //! 本章對應劫難：第二十三難「金鑾殿變虎」至此完結。
-use crate::world::{Character, CharacterId, WorldState};
+use crate::world::sun_wukong;
+use crate::world::{CharacterId, WorldState};
 use crate::TribulationId;
 
 /// 寶象國——百花羞公主故國，唐僧遇虎變之處。
@@ -86,10 +87,8 @@ pub fn run_chapter(
     if !next.pilgrims.contains(&CharacterId::SUN_WUKONG) {
         next.pilgrims.push(CharacterId::SUN_WUKONG);
     }
-    next.knowledge.push(format!(
-        "{}離隊復歸，師徒四人重整陣容",
-        Character::sun_wukong().name
-    ));
+    next.knowledge
+        .push(format!("{}離隊復歸，師徒四人重整陣容", sun_wukong().name));
 
     next.tribulations.push(TribulationId::of(24));
     Ok(())

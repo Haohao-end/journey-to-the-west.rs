@@ -18,6 +18,7 @@
 //!
 //! 本章對應劫難簿「寶象國捎書」（第 22 難）——唐僧脫難捎書，八戒
 //! 往花果山請行者，事在第三〇、三一回。
+use crate::world::sun_wukong;
 use crate::world::{Character, WorldState};
 use crate::TribulationId;
 
@@ -108,7 +109,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 劫難簿——「黑松林失散」（第 21 難）餘波；「寶象國捎書」（第
     // 22 難）至此了結。
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     next.tribulations.push(TribulationId::of(21));

@@ -11,7 +11,7 @@
 //! 剃度受戒，拜行者、八戒為師兄，師徒四人齊集，登法船穩渡流沙。
 //!
 //! 本章對應劫難簿「流沙難渡」（第 15 難）、「收得沙僧」（第 16 難）。
-use crate::world::{Character, CharacterId, WorldState};
+use crate::world::{sun_wukong, Character, CharacterId, WorldState};
 use crate::TribulationId;
 
 /// 流沙河——八百里弱水三千，鵝毛飄不起，蘆花定底沉。
@@ -94,7 +94,7 @@ pub fn run_chapter(
 
     // 劫難簿——「流沙難渡」（第 15 難）、「收得沙僧」（第 16 難）。
 
-    let _monkey = Character::sun_wukong();
+    let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

@@ -7,6 +7,7 @@
 //! 護送王后還朝，國王一見剌手，乃是棕衣所化，張紫陽真人
 //! 解魘還原。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 const QILIN_MOUNTAIN: &str = "麒麟山";

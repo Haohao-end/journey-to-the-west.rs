@@ -6,6 +6,7 @@
 //! 精設宴。行者復變三十六斤螃蟹潛入，被擒假供，幸脫，遂盜辟水金睛獸，
 //! 變作牛王模樣至芭蕉洞，賺得羅剎女吐露真扇法訣：左手大指捻第七縷紅
 //! 絲，念「噓呵吸嘻吹呼」，扇便長一丈二尺。
+use crate::world::sun_wukong;
 use crate::world::{Character, CharacterId, WorldState};
 use crate::TribulationId;
 
@@ -96,7 +97,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿：求取芭蕉扇。
 
-    let _wukong = Character::sun_wukong();
+    let _wukong = sun_wukong();
     let _bajie = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();

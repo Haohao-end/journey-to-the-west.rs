@@ -5,6 +5,7 @@
 //! 靜坐誦經而大雨傾盆；又喚四海龍王現形，眾神俯伏。
 //! 本章對應劫難：第三十三難「搬運車遲」、第三十四難「大賭輸贏」。
 use crate::world::WorldState;
+
 use crate::TribulationId;
 
 /// 祈雨高壇——賭雨之所。

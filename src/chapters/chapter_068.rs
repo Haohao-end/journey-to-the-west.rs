@@ -4,6 +4,7 @@
 //! 行者揭皇榜，以三折肱之能醫治國王相思病。國王欲授以江山，行者
 //! 不受，誓擒攝去金聖宮娘娘之妖邪。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 朱紫國——國王致病之邦。

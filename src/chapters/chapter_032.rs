@@ -6,6 +6,7 @@
 //! 八戒再探被金角、銀角小妖擒獲，擄入蓮花洞。
 //! 本章對應劫難：第二十四難「平頂山逢魔」、第二十五難「蓮花洞高懸」。
 use crate::world::{CharacterId, WorldState};
+
 use crate::TribulationId;
 
 /// 平頂山——金角、銀角大王所在，山徑六百里。
