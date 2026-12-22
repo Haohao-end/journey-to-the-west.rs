@@ -213,18 +213,19 @@ step 4m "Fault injection: with Clone, gate must fail (isolated dir)" \
 
     # 用 python3 做两处替换：Character 加 Clone、sun_wukong 改返回 Character。
     # 注意：sed 模式中的 $ 在 Python 中是字面字符，必须去掉。
-    python3 - "$src" 'pub struct Character {' '#[derive(Clone)]
-pub struct Character {' 'pub fn sun_wukong() -> SunWukong {' 'pub fn sun_wukong() -> Character {' <<'PYEOF'
+    # 使用双引号（非单引号）构造 python 字面量，避免与外层 bash -c 的单引号冲突。
+    cat > "$tmpdir/inject_fault.py" <<'PYEOF'
 import sys
 
 src = sys.argv[1]
 with open(src) as f:
     content = f.read()
-content = content.replace(sys.argv[2], sys.argv[3])
-content = content.replace(sys.argv[4], sys.argv[5])
+content = content.replace("pub struct Character {", "#[derive(Clone)]\npub struct Character {")
+content = content.replace("pub fn sun_wukong() -> SunWukong {", "pub fn sun_wukong() -> Character {")
 with open(src, "w") as f:
     f.write(content)
 PYEOF
+    python3 "$tmpdir/inject_fault.py" "$src"
 
     # 克隆存在时，compile_fail doctest 必须失败（cargo test --doc exit 1）。
     cargo test --doc >/dev/null 2>&1

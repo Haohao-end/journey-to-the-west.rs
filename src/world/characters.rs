@@ -4,8 +4,8 @@
 //! 妖怪抓走唐僧 = 实体所有权转移：WorldState 的 held 记录"谁持有唐僧"，
 //! 原持有者失去实体，再引用即违反借用规则。
 //!
-//! 孙悟空毫毛分身是独立可 Clone 的类型 `WukongClone`，
-//! 只允许由 Wukong 实体产生（`Character::clone_wukong`）。
+//! 孙悟空毫毛分身是独立可 Clone 的类型 `WukongClone`。
+//! 只允许由 SunWukong 实体产生（SunWukong::clone_wukong）。
 
 use std::fmt;
 
@@ -234,14 +234,6 @@ impl Character {
             faith: self.faith_after_rescue(),
         };
         self.items = None; // 物品可能已丢失
-    }
-
-    /// 孙悟空凭毫毛分身——唯一具有 Clone 能力的实体。
-    pub fn clone_wukong(&self) -> WukongClone {
-        WukongClone {
-            id: self.id,
-            name: self.name,
-        }
     }
 
     /// 由角色 ID 取名字（供错误消息、状态报告等只读场景使用）。
