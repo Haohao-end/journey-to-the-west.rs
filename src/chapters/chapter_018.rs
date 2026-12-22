@@ -5,6 +5,7 @@
 //! 行者潛入後宅，變作女子戲弄豬精，豬精吐露本名「豬剛鬣」、家住雲棧洞，
 //! 行者現出原身，豬精化狂風逃回本洞，大戰一觸即發。
 use crate::world::{CharacterId, ItemId, WorldState};
+use crate::TribulationId;
 
 /// 觀音院——黑風山旁的寺院，袈裟失而復得之處。
 const GUANYIN_HALL: &str = "觀音院";
@@ -79,4 +80,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig_home = format!("{}{}", FULING_MOUNTAIN, YUNZHAN_DONG);
     let _daughter = DAUGHTER_CUI_LAN;
     let _ = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(12));
 }

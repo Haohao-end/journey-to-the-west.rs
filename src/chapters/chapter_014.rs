@@ -24,6 +24,7 @@
 //! 六賊殲滅，名為「六賊無蹤」——眼、耳、鼻、舌、身、意六根之賊，
 //! 盡數掃卻，正合「心猿歸正」之義。
 use crate::world::{Character, CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 五行山——又名兩界山，悟空被如來佛祖壓服五百年之處。
 const FIVE_ELEMENTS_MOUNTAIN: &str = "五行山";
@@ -126,5 +127,7 @@ pub fn run_chapter(
         Character::sun_wukong().name
     ));
 
+    next.tribulations.push(TribulationId::of(8));
+    next.tribulations.push(TribulationId::of(9));
     Ok(())
 }

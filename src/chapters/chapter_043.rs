@@ -5,6 +5,7 @@
 //! 龍王遣太子摩昂率水兵擒獲鼉怪，唐僧八戒獲釋，黑水河神開路濟渡。
 //! 本章對應劫難：第三十二難「黑河沉沒」。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 黑水河——鼋龙盤踞之處。
 const BLACK_WATER_RIVER: &str = "黑水河";
@@ -50,4 +51,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧獲釋——沙僧解繩，出離水府。
     next.knowledge
         .push("唐僧、八戒被救出黑水河神府".to_string());
+    next.tribulations.push(TribulationId::of(40));
 }

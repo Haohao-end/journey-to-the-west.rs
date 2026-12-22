@@ -6,6 +6,7 @@
 //! 黃眉吞食，從其腹中破而出，奪回后天袋與金鐃，黃眉童兒歸順。
 //! 唐僧等眾俱得釋放，諸神各返本位。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 小雷音寺——假雷音，黃眉僭建。
 const SMALL_LEIYIN_TEMPLE: &str = "小雷音寺";
@@ -43,4 +44,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _milfo = MILFO;
     let _dai = HOUTIAN_DAI;
     let _jiao = JINNAO;
+    next.tribulations.push(TribulationId::of(55));
 }

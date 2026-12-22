@@ -7,6 +7,7 @@
 //! 變作牛王模樣至芭蕉洞，賺得羅剎女吐露真扇法訣：左手大指捻第七縷紅
 //! 絲，念「噓呵吸嘻吹呼」，扇便長一丈二尺。
 use crate::world::{Character, CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 積雷山摩雲洞——牛魔王棄羅剎所居，玉面公主招贅之處。
 const JILEI_SHAN: &str = "積雷山";
@@ -100,4 +101,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
     let _guanyin = CharacterId::GUANYIN;
+    next.tribulations.push(TribulationId::of(48));
 }

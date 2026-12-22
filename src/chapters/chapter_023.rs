@@ -12,6 +12,7 @@
 //!
 //! 本章對應劫難簿「四聖顯化」（第 17 難）。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 黎山老母——四聖顯化之首，化老嫗招婿試禅心。
 const LISHAN_LAOMU: &str = "黎山老母";
@@ -78,4 +79,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
+    next.tribulations.push(TribulationId::of(17));
 }

@@ -4,6 +4,7 @@
 //! 行者揭皇榜，以三折肱之能醫治國王相思病。國王欲授以江山，行者
 //! 不受，誓擒攝去金聖宮娘娘之妖邪。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 朱紫國——國王致病之邦。
 const ZHUZI_STATE: &str = "朱紫國";
@@ -27,4 +28,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _wukong = CharacterId::SUN_WUKONG;
     let _tang = CharacterId::TANG_SANZANG;
     let _bajie = CharacterId::ZHU_BAJIE;
+    next.tribulations.push(TribulationId::of(57));
 }

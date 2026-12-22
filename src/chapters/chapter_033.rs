@@ -7,6 +7,7 @@
 //! 唐僧危在旦夕。
 //! 本章對應劫難：第二十五難「蓮花洞高懸」。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 蓮花洞——二魔巢穴。
 const LOTUS_CAVE: &str = "蓮花洞";
@@ -86,4 +87,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(26));
 }

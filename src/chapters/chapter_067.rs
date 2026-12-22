@@ -5,6 +5,7 @@
 //! 與八戒夜鬥蟒妖，行者讓蟒吞入腹中，以鐵棒撐破其腹，蟒遂死。八戒
 //! 又變大豬，拱開稀柿衕，師徒得度，莊民感激送行。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 駝羅莊——五百人家，蟒精為害。
 const TUOLUO_ZHUANG: &str = "駝羅莊";
@@ -32,4 +33,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _wukong = CharacterId::SUN_WUKONG;
     let _bajie = CharacterId::ZHU_BAJIE;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(56));
 }

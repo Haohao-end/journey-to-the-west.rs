@@ -104,12 +104,10 @@ pub enum CharacterStatus {
 
 /// 一个角色。
 ///
-/// 关键约束：唐僧本体不实现 [`Clone`] 与 [`Copy`]。
-/// 此处的 [`Character`] 的 `Clone` 实现（手动编写）在领域语义上表示
-/// “同一名号的其他角色可复制”，但不应用于唐僧——唐僧的唯一性由
-/// [`CharacterKind::Human`] 与 [`CharacterStatus`] 共同保证，并通过
-/// [`super::WorldState`] 中的所有权语义（谁持有唐僧，谁就拥有唐僧）。
-#[derive(Debug, Clone, PartialEq)]
+/// 关键约束：唐僧本体不实现 [`Clone`] 与 [`Copy`]——类型系统禁止任何
+/// 代码执行 `let _ = tang.clone()`。`CharacterId` 可 Copy（仅作为身份标签），
+/// 但本体不可复制。`WorldState` 中的 `pilgrims: Vec<CharacterId>` 通过
+/// 所有权转移（push / retain / 删除）表示“谁持有唐僧”，而非引用计数。
 pub struct Character {
     pub id: CharacterId,
     pub name: &'static str,

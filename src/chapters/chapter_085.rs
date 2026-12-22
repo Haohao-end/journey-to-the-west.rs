@@ -8,6 +8,7 @@
 //! 沙僧分頭攔截，妖精早已張開拿雲手，於半空中把唐僧一把撾去。
 //! 禪心遭劫，唐僧被擄回洞，命將受蒸。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 隱霧山——豹子精巢穴所在。
 const YNW_MOUNTAIN: &str = "隱霧山";
@@ -56,4 +57,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧被困，三眾失散——救援將在第八六回展開。
     let _tang = Character::tang_sanzang();
     let _ = _tang;
+    next.tribulations.push(TribulationId::of(78));
 }

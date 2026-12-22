@@ -5,6 +5,7 @@
 //! 遂被擒入金兜洞。行者獨戰群妖，金箍棒被金刚镯套去。
 //! 本章對應劫難：第三十九難「山遇怪」。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 金山——金兜洞所在。
 const GOLDEN_MOUNTAIN: &str = "金山";
@@ -43,4 +44,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 金箍棒被收——金刚镯套去金箍棒。
     next.knowledge
         .push("行者獨戰群妖，金箍棒被金刚镯套去".to_string());
+    next.tribulations.push(TribulationId::of(46));
 }

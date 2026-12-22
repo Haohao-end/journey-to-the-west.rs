@@ -9,6 +9,7 @@
 //! 本章對應劫難：第三十四難「大賭輸贏」、第三十五難「祛道興僧」、
 //! 第三十六難「路逢大水」、第三十七難「身落天河」。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 寶林寺——唐僧夜宿之處。
 const BAOLIN_TEMPLE: &str = "寶林寺";
@@ -92,4 +93,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(33));
 }

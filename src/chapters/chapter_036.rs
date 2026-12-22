@@ -6,6 +6,7 @@
 //! 行者以弦月前相明心法，唐僧頓悟。本章對應劫難：第三十難
 //! 「心猿遭害」。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 寶林寺——敕建之寺，唐僧夜宿之處。
 const BAOLIN_TEMPLE: &str = "寶林寺";
@@ -50,4 +51,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(30));
 }

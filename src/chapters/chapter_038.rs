@@ -11,6 +11,7 @@
 //! 唐僧念緊箍咒，行者苦求，許以陽世醫之。
 //! 本章對應劫難：第三十二難「黑河沉沒」、第三十三難「搬運車遲」。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 寶林寺——唐僧夜宿之處。
 const BAOLIN_TEMPLE: &str = "寶林寺";
@@ -99,4 +100,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(32));
 }

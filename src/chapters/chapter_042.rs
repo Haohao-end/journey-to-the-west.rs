@@ -5,6 +5,7 @@
 //! 千葉蓮臺，收伏紅孩兒，賜其戒行，收為善財童子。
 //! 本章對應劫難：第三十一難「請聖降妖」。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 南海——觀音菩薩道場，普陀山落伽崖。
 const SOUTH_SEA: &str = "南海";
@@ -42,4 +43,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 五十三參——童子皈依觀音，參拜普陀。
     next.knowledge
         .push("善財童子五十三參，參參見佛".to_string());
+    next.tribulations.push(TribulationId::of(39));
 }

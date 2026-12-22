@@ -19,6 +19,7 @@
 //! 本章對應劫難簿「寶象國捎書」（第 22 難）——唐僧脫難捎書，八戒
 //! 往花果山請行者，事在第三〇、三一回。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 波月洞——黃袍怪巢穴，碗子山寶塔下。
 const BOTE_DONG: &str = "波月洞";
@@ -110,4 +111,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
+    next.tribulations.push(TribulationId::of(21));
+    next.tribulations.push(TribulationId::of(22));
 }

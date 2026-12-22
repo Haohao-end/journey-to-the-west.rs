@@ -4,6 +4,7 @@
 //! 騙八戒入洞，裝入如意袋。行者識破，變銷金包袱入洞，見八戒受縛。
 //! 本章對應劫難：第二十九難「風攝聖僧」、第三十難「心猿遭害」。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 火雲洞——紅孩兒巢穴，枯松澗號山。
 const FIRE_CAVE: &str = "火雲洞";
@@ -42,4 +43,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者入洞——變銷金包袱，見八戒受縛。
     next.knowledge
         .push("行者變銷金包袱，潛入火雲洞，見八戒吊於如意袋中".to_string());
+    next.tribulations.push(TribulationId::of(36));
+    next.tribulations.push(TribulationId::of(37));
+    next.tribulations.push(TribulationId::of(38));
 }

@@ -13,6 +13,7 @@
 //! 本章對應劫難簿「五莊觀中」（第 18 難）；「難活人參」（第 19 難）
 //! 伏筆於此——靈根園中金擊子，是日後醫樹之器。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 萬壽山——仙山福地，五莊觀所在。
 const WANSHOU_MOUNTAIN: &str = "萬壽山";
@@ -101,4 +102,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _tang = Character::tang_sanzang();
     let _monkey = Character::sun_wukong();
     let _pig = Character::zhu_bajie();
+    next.tribulations.push(TribulationId::of(18));
+    next.tribulations.push(TribulationId::of(19));
 }

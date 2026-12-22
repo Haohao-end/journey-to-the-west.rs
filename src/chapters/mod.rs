@@ -102,8 +102,6 @@ pub mod chapter_098;
 pub mod chapter_099;
 pub mod chapter_100;
 
-use crate::world::Tribulation;
-
 /// 播放第 `chapter` 回，更新世界状态。
 ///
 /// # Errors
@@ -520,18 +518,6 @@ pub fn run(
             chapter, chapter
         )),
     };
-
-    // 劫难簿——按原著第八十九难簿（第九十九回揭谛呈簿），每难有固定回次。
-    // 章节真实运行成功后，方登记入劫难簿；章节失败则不记。
-    // 各回各自以 `_karmaN = TribulationId::of(N)` 记录的做法（死变量）一律
-    // 废弃：劫难由 canonical_list() 按回次统一、唯一地登记。
-    if chapter_result.is_ok() {
-        for t in Tribulation::canonical_list() {
-            if t.chapter == chapter && !next.tribulations.contains(&t.id) {
-                next.tribulations.push(t.id);
-            }
-        }
-    }
 
     chapter_result
 }

@@ -9,6 +9,7 @@
 //! 剃盡皇宮內院、五府六部官員髮髻。次日早朝，君臣上殿，俱是光頭，
 //! 國王恍然悟前非，改國號「欽法國」，師徒得以通行。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 滅法國——國王許願殺僧，師徒避行之路。
 const MIEFO_STATE: &str = "滅法國";
@@ -65,4 +66,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧身在其中，國號更張乃天下事。
     let _tang = Character::tang_sanzang();
     let _ = _tang;
+    next.tribulations.push(TribulationId::of(76));
+    next.tribulations.push(TribulationId::of(77));
 }

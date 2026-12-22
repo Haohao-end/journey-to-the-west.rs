@@ -9,6 +9,7 @@
 //! 被降不死，拜父王為義父，改名半截觀音、地涌夫人。天王點兵，同降陷空山。
 //! 行者尋得後花園深穴，哪吒率天兵一擁而入，僧寶俱獲，姹女還歸本性。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 陷空山——無底洞所在，姹女還歸本性之地。
 const XIANKONG_MOUNTAIN: &str = "陷空山";
@@ -66,4 +67,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 李天王、哪吒太子降妖——天上神將登場。
     let _ = crate::world::CharacterId::TIANZUN; // 天尊之位，代指天上降妖之力
+    next.tribulations.push(TribulationId::of(75));
 }

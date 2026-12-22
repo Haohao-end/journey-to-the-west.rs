@@ -6,6 +6,7 @@
 //! 象捲人如捲草、鵬有陰陽二氣瓶之能。行者奪得小妖牌，冒充
 //! 總巡風，唬得滿山小妖四散。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 const SHI_TUO_LING: &str = "獅駝嶺";
 const SHI_TUO_DONG: &str = "獅駝洞";
@@ -51,4 +52,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧師徒沿山邊潛行，不意被三個魔頭發現，一場大戰一觸即發。
     next.knowledge.push("魔頭出洞".to_string());
     next.locations.push(SHI_TUO_GUO.to_string());
+    next.tribulations.push(TribulationId::of(65));
 }

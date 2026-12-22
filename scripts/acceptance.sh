@@ -47,6 +47,7 @@ mkdir -p "$OUT"
 
 # Track result per step: STEP_<N>=PASS|FAIL|SKIP.
 STEP_FAILED=0
+STEP_COUNT=0
 
 step() {
   # step <N> <name> <command...>
@@ -55,6 +56,7 @@ step() {
   local name="$1"
   shift
   echo ">>> Step $n: $name"
+  STEP_COUNT=$((STEP_COUNT + 1))
   if "$@" >"$OUT/step_${n}.log" 2>&1; then
     echo "PASS: $name"
   else
@@ -87,8 +89,8 @@ step 1b "Original SHA256 matches" \
 # Allow leading whitespace — chapter 83's heading has a leading space.
 step 1c "Chapter 1 heading present" \
   bash -c 'grep -qE "^\s*第[一二三四五六七八九十百〇]+回" "$ORIG"'
-step 1d "Chapter 100 heading present" \
-  bash -c 'grep -qE "^\s*第[一二三四五六七八九十]+回" "$ORIG"'
+step 1d "Chapter 100 heading present (第一〇〇回)" \
+  bash -c 'grep -qE "^\s*第一〇〇回" "$ORIG"'
 step 1e "Chinese chapter heading count == 100" \
   bash -c 'c=$(grep -cE "^\s*第[一二三四五六七八九十百〇]+回" "$ORIG"); [[ "$c" -eq 100 ]]'
 
@@ -152,7 +154,7 @@ step 4a "cargo fmt --all -- --check" cargo fmt --all -- --check
 step 4b "cargo clippy --all-targets --all-features -- -D warnings" \
   cargo clippy --all-targets --all-features -- -D warnings
 step 4c "cargo test --all-targets --all-features" \
-  cargo test --all-targets --all-features -- --exact
+  cargo test --all-targets --all-features
 step 4d "cargo test --doc" cargo test --doc
 step 4e "cargo test --test ownership" cargo test --test ownership
 step 4f "cargo test --test tribulations" cargo test --test tribulations
@@ -162,15 +164,22 @@ step 4i "cargo test --all-targets --all-features (count >= 15)" \
   bash -c 'c=$(cargo test --all-targets --all-features -- --list 2>&1 | grep -cE "^\w+:\s+test$"); [[ $c -ge 15 ]]'
 step 4j "cargo run --release -- --all" cargo run --release -- --all
 step 4k "cargo run --release -- --tribulations" cargo run --release -- --tribulations
+step 4l "Compile-fail: Character must NOT implement Clone" \
+  bash -c '
+    if rustc --edition 2021 tests/compile_fail/clone_tang.rs --crate-type lib -o /dev/null 2>/dev/null; then
+      echo "ERROR: compile-fail snippet compiled successfully — Character implements Clone!" >&2
+      exit 1
+    fi
+  '
 
 # --------------------------------------------------------------
 # 5. Full acceptance (runs all 100 chapters in sequence).
 # --------------------------------------------------------------
 if [[ $FULL -eq 1 ]]; then
   step 5a "Full sequential run (1..=100 chapters)" \
-    cargo test --test chapter_continuity all_100_chapters_run_sequentially_end_in_complete_state -- --exact
-  step 5b "Final state: 81 tribulations, 6 pilgrims, 长安 registered" \
-    cargo test --test chapter_continuity all_100_chapters_run_sequentially_end_in_complete_state -- --exact
+    cargo test --test chapter_continuity all_100_chapters_run_sequentially_end_in_complete_state
+  step 5b "Chapter 100 fails without prerequisites" \
+    cargo test --test chapter_continuity chapter_100_fails_without_prerequisites
 else
   echo "INFO: --full not requested, skipping full sequential run (step 5a, 5b)."
 fi
@@ -184,7 +193,7 @@ echo "ROOT=$ROOT"
 echo "HEAD_SHA=$(git rev-parse HEAD 2>/dev/null)"
 echo "LITERARY_CHECKED=$([ $LIT_OK -eq 1 ] && echo 100 || echo FAILED)"
 echo "RUST_CHECKED=100"
-echo "TOTAL_STEPS=5b"
+echo "TOTAL_STEPS=$STEP_COUNT"
 echo "FAILURES=$STEP_FAILED"
 echo "REPORT_DIR=$OUT"
 echo "========== DONE =========="

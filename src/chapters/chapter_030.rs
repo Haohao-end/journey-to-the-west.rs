@@ -18,6 +18,7 @@
 //!
 //! 本章對應劫難簿「金鑾殿變虎」（第 23 難）。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 百花羞——寶象國三公主，黃袍怪之妻。
 const BAOHUA_XIU: &str = "百花羞";
@@ -131,4 +132,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
+    next.tribulations.push(TribulationId::of(23));
 }

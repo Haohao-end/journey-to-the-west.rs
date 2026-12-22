@@ -7,6 +7,7 @@
 //! 卻在洞外把鈴解開，煙火沙齊發，惹出一場廝殺，行者在剝皮亭前
 //! 現本像，奪門而出。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 麒麟山獬豸洞——賽太歲所居。
 const QILIN_MOUNTAIN: &str = "麒麟山";
@@ -43,4 +44,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _bracelet = GOLDEN_BRACELET;
     let _consort = GOLDEN_CONSORT;
     let _sai = SAITAI_SUI;
+    next.tribulations.push(TribulationId::of(59));
 }

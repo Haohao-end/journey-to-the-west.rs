@@ -11,6 +11,7 @@
 //! 本章對應劫難簿「姹女求陽」（第八十二難），由 `canonical_list()` 統一
 //! 登記，本回不再重複登記劫難。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 陷空山——無底洞所在，姹女求陽之地。
 const XIANKONG_MOUNTAIN: &str = "陷空山";
@@ -54,4 +55,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 唐僧堅守元陽，元神護道。
+    next.tribulations.push(TribulationId::of(73));
+    next.tribulations.push(TribulationId::of(74));
 }

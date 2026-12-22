@@ -8,6 +8,7 @@
 //! 蜻——眾小蟲遮天蔽日，悟空拔毫毛化作七樣鷹鷂，啄盡群蟲，
 //! 師徒救回唐僧，焚洞而去。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 const PAN_SI_MOUNTAIN: &str = "盤絲嶺";
 const SPIDER_CAVE: &str = "盤絲洞";
@@ -54,4 +55,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push("斷根".to_string());
     next.locations.push(SPIDER_CAVE.to_string());
     next.knowledge.push(SPIDER_CAVE.to_string());
+    next.tribulations.push(TribulationId::of(61));
+    next.tribulations.push(TribulationId::of(62));
+    next.tribulations.push(TribulationId::of(64));
 }

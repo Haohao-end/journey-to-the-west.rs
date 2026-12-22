@@ -19,6 +19,7 @@
 //! 黑風洞黑大王是個妖精。行者斷定袈裟必被那黑怪趁亂擄去，
 //! 遂駕雲直上黑風山尋寶，唐僧在禪堂中焦急等候。
 use crate::world::{CharacterId, ItemId, WorldState};
+use crate::TribulationId;
 
 /// 觀音禪院——老院主好弄袈裟，最終火毀。
 const GUANYIN_TEMPLE: &str = "觀音禪院";
@@ -72,4 +73,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     let _tang = CharacterId::TANG_SANZANG;
     let _monkey = CharacterId::SUN_WUKONG;
+    next.tribulations.push(TribulationId::of(11));
 }

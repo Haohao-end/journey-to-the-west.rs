@@ -12,6 +12,7 @@
 //! 普賢，收青獅白象；又親往獅駝城，金光一晃，大鵬現形，
 //! 被如來收為護法。行者救出唐僧，師徒重聚，西行而去。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 const QING_SHI: &str = "青獅";
 const BAI_XIANG: &str = "白象";
@@ -70,4 +71,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者救出唐僧，師徒重聚，飽餐一頓，收拾行裝西行而去。
     next.knowledge.push("師徒重聚".to_string());
     next.knowledge.push("收拾西行".to_string());
+    next.tribulations.push(TribulationId::of(67));
 }

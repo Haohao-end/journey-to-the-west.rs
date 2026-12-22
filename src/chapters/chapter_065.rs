@@ -7,6 +7,7 @@
 //! 唐僧、八戒、沙僧及眾神皆被擄獲，懸梁吊縛。行者力不能支，南瞻部
 //! 洲請蕩魔天尊出山，龜蛇二將、五龍隨行者再討小西天。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 小雷音寺——黃眉老佛僭建之假雷音。
 const SMALL_LEIYIN_TEMPLE: &str = "小雷音寺";
@@ -58,4 +59,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 金鐃、后天袋——黃眉之兩大寶貝。
     let _jiao = JINNAO;
     let _dai = HOUTIAN_DAI;
+    next.tribulations.push(TribulationId::of(53));
+    next.tribulations.push(TribulationId::of(54));
 }

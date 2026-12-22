@@ -8,6 +8,7 @@
 //! 見壽星袖中靈棗，貪食未得。國王吞棗病退，壽星留方而去。
 //! 國王命設宴三個月，四眾辭行，國王送行。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 const HUANG_HUA_GUAN: &str = "黃花觀";
 const QING_HUA_DONG: &str = "清華洞";
@@ -64,4 +65,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 國王禮賢下士。
     next.knowledge.push("國王拜師".to_string());
+    next.tribulations.push(TribulationId::of(70));
 }

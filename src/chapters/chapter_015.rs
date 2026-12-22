@@ -27,6 +27,7 @@
 //!
 //! 至次日，白馬得鞍轡，师徒再出發，一路向西。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 蛇盤山——鷹愁澗所在，白龍馬化形之地。
 const SNAKE_MOUNTAIN: &str = "蛇盤山";
@@ -92,4 +93,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _dragon = CharacterId::WHITE_DRAGON;
     let _tang = CharacterId::TANG_SANZANG;
     let _monkey = CharacterId::SUN_WUKONG;
+    next.tribulations.push(TribulationId::of(10));
 }

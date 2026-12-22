@@ -6,6 +6,7 @@
 //! 救回唐僧，送百花羞公主還朝。
 //! 本章對應劫難：第二十三難「金鑾殿變虎」至此完結。
 use crate::world::{Character, CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 寶象國——百花羞公主故國，唐僧遇虎變之處。
 const BOXIANG_GUO: &str = "寶象國";
@@ -90,5 +91,6 @@ pub fn run_chapter(
         Character::sun_wukong().name
     ));
 
+    next.tribulations.push(TribulationId::of(24));
     Ok(())
 }

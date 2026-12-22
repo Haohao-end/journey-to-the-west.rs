@@ -6,6 +6,7 @@
 //! 行者尋至黑松林，遇山神土地，始知千里之外有無底洞。三眾跨馬揚鞭，
 //! 直望陷空山尋師。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 鎮海禪林寺——師徒投宿之所。
 const ZHENHAI_TEMPLE: &str = "鎮海禪林寺";
@@ -56,4 +57,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 唐僧被女怪所攝，暫時離群——其救援將在第八三回由悟空完成。
     let _tang = Character::tang_sanzang();
+    next.tribulations.push(TribulationId::of(72));
 }

@@ -11,6 +11,7 @@
 //! 本章對應劫難：第三十八難「魚籃現身」、第三十九難「山遇怪」、
 //! 第四十難「普天神難伏」、第四十一難「問佛根源」。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 火雲洞——紅孩兒巢穴，枯松澗號山。
 const FIRE_CAVE: &str = "火雲洞";
@@ -93,4 +94,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(34));
+    next.tribulations.push(TribulationId::of(35));
 }

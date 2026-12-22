@@ -26,6 +26,7 @@
 //! 惹祸。"于是师徒同宿。正是：
 //! 黑松林里逢妖女，险被元阳丧道心。
 use crate::world::{Character, WorldState};
+use crate::TribulationId;
 
 /// 黑松林——女怪所居，唐僧险遭厄难之处。
 const HEI_SONG_LIN: &str = "黑松林";
@@ -91,4 +92,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
+    next.tribulations.push(TribulationId::of(71));
 }

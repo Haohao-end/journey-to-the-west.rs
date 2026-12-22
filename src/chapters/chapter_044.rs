@@ -5,6 +5,7 @@
 //! 以尿尿作聖水戲弄三仙。次日金鑾殿上，三藏護持關文，與三仙周旋。
 //! 本章為三難之首「搬運車遲」，伏線於車迟國滅妖。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 車迟國——敬道滅僧之國。
 const CHECHI_STATE: &str = "車迟國";
@@ -51,4 +52,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 打殺兩道士——行者在城外以鐵棒懲治追打道士。
     next.knowledge
         .push("行者打死追打之二道士，惹出人命".to_string());
+    next.tribulations.push(TribulationId::of(41));
 }

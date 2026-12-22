@@ -7,6 +7,7 @@
 //! 護送王后還朝，國王一見剌手，乃是棕衣所化，張紫陽真人
 //! 解魘還原。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 const QILIN_MOUNTAIN: &str = "麒麟山";
 const ZHAI_ZHI_CAVE: &str = "獬豸洞";
@@ -72,4 +73,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     next.knowledge.push(HUI_HUANG_LAND.to_string());
     next.locations.push("金鑾殿".to_string());
     next.knowledge.push("送王后回朝".to_string());
+    next.tribulations.push(TribulationId::of(60));
 }

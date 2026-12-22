@@ -9,6 +9,7 @@
 //! 次日伯欽送至兩界山，指點唐僧自去。山腳下忽聞一聲「師父來也」
 //! ——五行山石匣中神猴出世之聲，與第十四回收悟空相銜接。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 兩界山——又名五行山，神猴被壓五百年之地。
 const TWO_BOUNDARIES_MOUNTAIN: &str = "兩界山";
@@ -75,4 +76,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _bull = BULL_DEMON;
     let _tang = CharacterId::TANG_SANZANG;
     let _monkey = CharacterId::SUN_WUKONG;
+    next.tribulations.push(TribulationId::of(5));
+    next.tribulations.push(TribulationId::of(6));
+    next.tribulations.push(TribulationId::of(7));
 }

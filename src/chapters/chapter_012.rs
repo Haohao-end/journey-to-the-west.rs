@@ -14,6 +14,7 @@
 //! 玄奘出班願往，太宗拜為御弟，賜紫金缽盂、銀騔馬，
 //! 玄奘至雷音寺求取大乘經典，從此踏上西行取經之路。
 use crate::world::{Character, CharacterId, ItemId, WorldState};
+use crate::TribulationId;
 
 /// 化生寺——水陸大會道場所在。
 const HUASHENG_TEMPLE: &str = "化生寺";
@@ -98,5 +99,9 @@ pub fn run_chapter(
     next.knowledge
         .push("唐僧西行，团队成立，自此西行不輟".to_string());
 
+    next.tribulations.push(TribulationId::of(1));
+    next.tribulations.push(TribulationId::of(2));
+    next.tribulations.push(TribulationId::of(3));
+    next.tribulations.push(TribulationId::of(4));
     Ok(())
 }

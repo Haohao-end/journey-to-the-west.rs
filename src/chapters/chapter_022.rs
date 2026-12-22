@@ -12,6 +12,7 @@
 //!
 //! 本章對應劫難簿「流沙難渡」（第 15 難）、「收得沙僧」（第 16 難）。
 use crate::world::{Character, CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 流沙河——八百里弱水三千，鵝毛飄不起，蘆花定底沉。
 const LIUSHA_RIVER: &str = "流沙河";
@@ -108,5 +109,7 @@ pub fn run_chapter(
         Character::sha_wujing().name
     ));
 
+    next.tribulations.push(TribulationId::of(15));
+    next.tribulations.push(TribulationId::of(16));
     Ok(())
 }

@@ -10,6 +10,7 @@
 //! 行者打個滾變出兩個身子。老魔求打一拳，行者收身湊上，一棍打
 //! 去。老魔張口便吞，卻把行者吞入腹中。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 第七十五回：心猿鑽透陰陽體，魔王還歸大道真。
@@ -68,4 +69,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 便吞，八戒嚇得鑽入草中。老魔得意回洞，眾妖問起，老魔道：
     // 拿了一個，被我一口吞在腹中。
     next.knowledge.push("被吞入腹".to_string());
+    next.tribulations.push(TribulationId::of(66));
 }

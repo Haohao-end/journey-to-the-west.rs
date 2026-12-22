@@ -18,6 +18,7 @@
 //! 被如來反手按住，收為護法。行者直入城中，救出唐僧，一眾
 //! 飽餐，收拾西行。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 const SHI_TUO_GUO: &str = "獅駝城";
 const JIN_XIANG_TING: &str = "錦香亭";
@@ -74,4 +75,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者直入城中，開櫃救出唐僧，一眾飽餐，收拾西行。
     next.knowledge.push("唐僧脫困".to_string());
     next.knowledge.push("收拾西行".to_string());
+    next.tribulations.push(TribulationId::of(68));
 }

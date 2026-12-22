@@ -25,6 +25,7 @@
 //! 5. 行者回花果山——現實離隊；
 //! 6. 劫難簿「貶退心猿」（第 20 難）——由分發器真實登記。
 use crate::world::{Character, CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 白虎嶺——山高有怪，屍魔所居。
 const BAIHU_MOUNTAIN: &str = "白虎嶺";
@@ -129,5 +130,6 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
 
     // 劫難簿——「貶退心猿」（第 20 難）——唐僧誤逐悟空。
     // 劫難簿登記由分發器統一執行（見 `super::run`）。
+    next.tribulations.push(TribulationId::of(20));
     Ok(())
 }

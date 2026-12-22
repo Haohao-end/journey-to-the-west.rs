@@ -12,6 +12,7 @@
 //!
 //! 本章對應劫難簿「請求靈吉」（第 14 難）。
 use crate::world::{Character, CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 黃風嶺——八百里黃風嶺，山中有怪。
 const HUANGFENG_MOUNTAIN: &str = "黃風嶺";
@@ -98,4 +99,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者本相——齊天大聖孫悟空。
     let _monkey = Character::sun_wukong();
     let _ = _monkey;
+    next.tribulations.push(TribulationId::of(14));
 }

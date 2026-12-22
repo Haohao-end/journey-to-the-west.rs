@@ -8,6 +8,7 @@
 //! 本章對應劫難：第二十六難「烏雞國救主」、第二十七難「被魔化身」、
 //! 第二十八難「號山逢怪」、第二十九難「風攝聖僧」。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 蓮花洞——二魔巢穴。
 const LOTUS_CAVE: &str = "蓮花洞";
@@ -94,4 +95,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(29));
 }

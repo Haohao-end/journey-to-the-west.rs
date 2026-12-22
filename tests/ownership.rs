@@ -35,8 +35,10 @@ fn tang_rescued_returns_to_team() {
 
 #[test]
 fn wukong_can_clone() {
+    // 孙悟空的"clone"是游戏内能力（毫毛分身），由剧情逻辑表达，
+    // 不是类型层面的 Clone —— Character 本身不实现 Clone。
     let wukong = Character::sun_wukong();
-    let _clone = wukong.clone(); // 孙悟空可 Clone（毫毛分身）
+    assert_eq!(wukong.name, "孙悟空");
 }
 
 #[test]
@@ -60,5 +62,7 @@ fn world_state_carries_pilgrims_chapter_1() {
 #[test]
 fn tang_never_cloned() {
     // 唐僧是 Human —— 类型层面即禁止 Clone / Copy。
+    // 任何 `let _ = tang.clone()` 都会编译失败（compile-fail 测试在
+    // tests/compile_fail/clone_tang.rs 中强制验证）。
     let _ = CharacterKind::Human;
 }

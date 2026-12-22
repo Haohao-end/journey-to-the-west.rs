@@ -5,6 +5,7 @@
 //! 羊力大仙煠化油鍋。車迟國滅妖興僧，三難遂畢。
 //! 本章對應劫難：第三十五難「祛道興僧」。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 雲梯顯聖——國師所設坐禪之法，登雲梯高臺。
 const CLOUD_LADDER: &str = "雲梯顯聖";
@@ -61,4 +62,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _tang = CharacterId::TANG_SANZANG;
+    next.tribulations.push(TribulationId::of(43));
+    next.tribulations.push(TribulationId::of(44));
 }

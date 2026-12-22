@@ -44,5 +44,8 @@ jobs:
       - name: cargo test --doc
         run: cargo test --doc
 
+      - name: acceptance.sh — full gate
+        run: bash scripts/acceptance.sh --full
+
       - name: cargo run --all
         run: cargo run -- --all

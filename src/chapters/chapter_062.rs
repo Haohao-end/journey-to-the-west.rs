@@ -7,6 +7,7 @@
 //! 率梅山六兄弟助戰，打死老龍，九頭蟲被細犬咬頭敗走北海。行者變作
 //! 九頭蟲模樣，騙取佛寶舍利與九葉靈芝。金光寺寶塔重光，賜名伏龍寺。
 use crate::world::{CharacterId, WorldState};
+use crate::TribulationId;
 
 /// 祭賽國——西邦上邦，曾有四夷朝貢。
 const JISAI_STATE: &str = "祭賽國";
@@ -68,4 +69,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _wukong = CharacterId::SUN_WUKONG;
     let _bajie = CharacterId::ZHU_BAJIE;
     let _nine = NINE_HEADED_DEMON;
+    next.tribulations.push(TribulationId::of(49));
 }

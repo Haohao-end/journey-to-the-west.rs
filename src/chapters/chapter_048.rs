@@ -5,6 +5,7 @@
 //! 八戒、沙僧負水上岸，返覓唐僧，決意尋妖救師。
 //! 本章對應劫難：第三十七難「身落天河」。
 use crate::world::WorldState;
+use crate::TribulationId;
 
 /// 通天河——冰封八百里。
 const TONGTIAN_RIVER: &str = "通天河";
@@ -46,4 +47,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 八戒、沙僧負水上岸——尋馬、取行李，決心尋妖。
     next.knowledge
         .push("八戒、沙僧負水上岸，尋唐僧不著，決心尋妖救師".to_string());
+    next.tribulations.push(TribulationId::of(45));
 }
