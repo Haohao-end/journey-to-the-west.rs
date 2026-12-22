@@ -229,7 +229,9 @@ impl Character {
             id: self.id,
             name: self.name,
             kind: self.kind,
-            status: CharacterStatus::Alive { faith: self.faith_after_rescue() },
+            status: CharacterStatus::Alive {
+                faith: self.faith_after_rescue(),
+            },
             items: None,
             holder: None,
         }

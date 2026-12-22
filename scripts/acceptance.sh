@@ -178,8 +178,9 @@ step 4m "Fault injection: with Clone, step 4l must fail" \
     tmp=$(mktemp)
     sed "s/^pub struct Character {$/#[derive(Clone)]\npub struct Character {/" \
       src/world/characters.rs > "$tmp" && mv "$tmp" src/world/characters.rs
-    # 克隆存在时，compile_fail doctest 必须失败（exit 1）。
-    if cargo test --doc 2>&1 | grep -q "test result: ok"; then
+    # 克隆存在时，compile_fail doctest 必须失败（cargo test --doc exit 1）。
+    cargo test --doc >/dev/null 2>&1
+    if [ $? -eq 0 ]; then
       echo "ERROR: with Clone, doctest still passes — gate not sensitive!" >&2
       exit 1
     fi
@@ -191,7 +192,8 @@ step 4m "Fault injection: with Clone, step 4l must fail" \
       exit 1
     fi
     # 验证恢复后 doc test 依然通过。
-    if ! cargo test --doc >/dev/null 2>&1; then
+    cargo test --doc >/dev/null 2>&1
+    if [ $? -ne 0 ]; then
       echo "ERROR: after restore, doc test fails!" >&2
       exit 1
     fi
