@@ -1,15 +1,13 @@
 //! 西游世界核心模块。
 
-use std::collections::HashMap;
-
 pub mod characters;
 pub mod tribulations;
 
-pub use characters::{Character, CharacterId, CharacterKind, CharacterStatus, ItemId};
+pub use characters::{Character, CharacterId, CharacterKind, CharacterStatus, ItemId, WukongClone};
 pub use tribulations::{Tribulation, TribulationId};
 
 /// 取经状态——第 98 回取得真经后由 `SutraState::ACQUIRED` 真实标记。
-/// 第 100 回核验的正是这个状态，而非字符串Contains。
+/// 第 100 回核验的正是这个状态，而非字符串 contains。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum SutraState {
     /// 真经尚未取得。
@@ -19,21 +17,47 @@ pub enum SutraState {
     ACQUIRED,
 }
 
+/// 世界内唯一实体类型。每个实体在同一时刻最多只有一个持有者。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum EntityKind {
+    Character(CharacterId),
+    Item(ItemId),
+}
+
+/// 持有关系表：实体 → 持有者。
+///
+/// 这是实体所有权转移的直接表达：
+/// - 唐僧被抓走：`held.insert(EntityKind::Character(TANG_SANZANG), by)`；
+/// - 唐僧被解救：`held.remove(&EntityKind::Character(TANG_SANZANG))`；
+/// - 金箍棒被悟空取得：`held.insert(EntityKind::Item(JIN_GU_BANG), SUN_WUKONG)`。
+#[derive(Debug, Clone, Default)]
+pub struct HeldEntities {
+    pub held: std::collections::HashMap<EntityKind, CharacterId>,
+}
+
+impl HeldEntities {
+    /// 实体被持有——移出原持有者，转入 `by`。
+    pub fn take(&mut self, kind: EntityKind, by: CharacterId) {
+        self.held.insert(kind, by);
+    }
+
+    /// 实体被释放——持有关系清零。
+    pub fn release(&mut self, kind: &EntityKind) {
+        self.held.remove(kind);
+    }
+}
+
 /// 世界当前状态。章节播放时逐章更新。
 ///
-/// 实体持有关系由两个显式注册表表达：
-/// - `holders`：被持有实体 → 持有者（如“唐僧被黄狮精持有”）；
-/// - `item_holders`：法宝 → 持有者（如“金箍棒在悟空手中”）。
-///
-/// 所有权转移 = 插入/删除映射；`pilgrims` 记录随行名单，三者独立。
+/// 实体持有关系由 `held` 直接表达：
+/// - `pilgrims` 记录随行名单；
+/// - `held` 记录每个实体（唐僧/金箍棒）当前被谁持有。
 #[derive(Debug, Clone, Default)]
 pub struct WorldState {
     /// 随行团队持有的角色 ID（顺序=随行的状态）。
     pub pilgrims: Vec<CharacterId>,
-    /// 被持有实体 → 当前持有者。唐僧被妖怪抓走即插入此表。
-    pub holders: HashMap<CharacterId, CharacterId>,
-    /// 法宝 → 当前持有者。金箍棒自龙宫入悟空手即插入此表。
-    pub item_holders: HashMap<ItemId, CharacterId>,
+    /// 实体 → 当前持有者。唐僧被妖怪抓走即插入此表。
+    pub held: HeldEntities,
     /// 已记录劫难（第八十九难簿）。
     pub tribulations: Vec<TribulationId>,
     /// 真经取得状态——由第 98 回真实更新，第 100 回核验。
@@ -54,25 +78,24 @@ impl WorldState {
         }
     }
 
-    /// 所有权转移：`by` 持有 `held`。
-    /// 若 `held` 原本被他人持有，旧持有者自动失去持有权。
+    /// 实体被持有：移出原持有者，转入 `by`。
     pub fn capture(&mut self, held: CharacterId, by: CharacterId) {
-        self.holders.insert(held, by);
+        self.held.take(EntityKind::Character(held), by);
     }
 
-    /// 脱困：`held` 被 `by` 救出，持有者回归（持有关系清零）。
+    /// 实体被释放：持有关系清零。
     pub fn rescue(&mut self, held: CharacterId, _by: CharacterId) {
-        self.holders.remove(&held);
+        self.held.release(&EntityKind::Character(held));
     }
 
-    /// 法宝易主：`by` 取得 `item` 的所有权。
+    /// 法宝被持有：移出原持有者，转入 `by`。
     pub fn take_item(&mut self, item: ItemId, by: CharacterId) {
-        self.item_holders.insert(item, by);
+        self.held.take(EntityKind::Item(item), by);
     }
 
-    /// 丢弃/失去法宝：清除持有记录。
+    /// 法宝被释放：持有关系清零。
     pub fn drop_item(&mut self, item: ItemId) {
-        self.item_holders.remove(&item);
+        self.held.release(&EntityKind::Item(item));
     }
 
     /// 播放第 `chapter` 回，更新世界状态。

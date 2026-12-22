@@ -10,7 +10,7 @@
 //! 6. 前置校驗全部通過之後，才允許變更世界狀態（還朝 / 獻經 / 五聖成真）。
 //!    任何一條前置校驗失敗，本章不得修改 `next`（不接受部分寫入）。
 
-use crate::world::{Character, CharacterId, TribulationId, WorldState};
+use crate::world::{Character, CharacterId, SutraState, TribulationId, WorldState};
 
 /// 劫難簿所需的最小劫難數（原著第八十九難簿全錄）。
 const REQUIRED_TRIBULATIONS: usize = 81;
@@ -33,7 +33,16 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
 
     // ---------- 前置校驗（在改寫 world 之前完成，失敗即返回，零修改） ----------
 
-    // 1. 劫難簿：必須正好有 81 個 id，且全部有效、無重複。
+    // 1a. 劫难簿原始条数必须正好 81（区分"81 个唯一但实际 82 项"）。
+    if state.tribulations.len() != REQUIRED_TRIBULATIONS {
+        return Err(format!(
+            "五圣成真需要八十一难圆满方可证果；当前劫难簿有 {}/{} 个劫难（存在重复或缺失）",
+            state.tribulations.len(),
+            REQUIRED_TRIBULATIONS
+        ));
+    }
+
+    // 1b. 劫难簿去重后仍为 81（不存在重复 id）。
     let unique: std::collections::HashSet<&TribulationId> = state.tribulations.iter().collect();
     if unique.len() != REQUIRED_TRIBULATIONS {
         return Err(format!(
@@ -90,13 +99,14 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
         }
     }
 
-    // 4. 真經必須已在第九十八回取得。
-    let has_sutra = state
-        .knowledge
-        .iter()
-        .any(|k| k.contains("真经") || k.contains("一藏") || k.contains("五千零四十八"));
-    if !has_sutra {
-        return Err("五圣成真需要真經已在第九十八回取得（知识簿中须有取经记录）".to_string());
+    // 4. 真经必须在第九十八回取得（SutraState::ACQUIRED 由第 98 回真实标记）。
+    if !matches!(state.sutra, SutraState::ACQUIRED) {
+        return Err("五圣成真需要真经已在第九十八回取得（世界状态中须有取经记录）".to_string());
+    }
+
+    // 5. 团队返程状态——第 99 回最后一难（老黿淬水）完成后真实置位。
+    if !state.return_home {
+        return Err("五圣成真需要返程状态已在第九十九回置位（最后一难完成后触发）".to_string());
     }
 
     // ---------- 校驗全部通過：此處起允許變更世界狀態 ----------

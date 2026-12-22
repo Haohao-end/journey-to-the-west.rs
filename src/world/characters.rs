@@ -1,15 +1,17 @@
 //! 角色定义与所有权建模。
 //!
-//! 核心语义：唐僧不实现 Clone / Copy（由 [`Character`] 的字段类型与
-//! [`CharacterStatus`] 共同约束），任何人无法凭空复制唐僧本体。
-//! 妖怪抓走唐僧 = 所有权转移；原持有者失去唐僧后，
-//! 再引用唐僧即违反借用规则（由 [`WorldState`] 中的 ownership 语义保证）。
+//! 核心语义：唐僧唯一且不可复制（Character 不实现 Clone / Copy）。
+//! 妖怪抓走唐僧 = 实体所有权转移：WorldState 的 held 记录"谁持有唐僧"，
+//! 原持有者失去实体，再引用即违反借用规则。
+//!
+//! 孙悟空毫毛分身是独立可 Clone 的类型 `WukongClone`，
+//! 只允许由 Wukong 实体产生（`Character::clone_wukong`）。
 
 use std::fmt;
 
 /// 法宝 ID。
-#[allow(non_camel_case_types)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[allow(non_camel_case_types)]
 pub enum ItemId {
     JIN_GU_BANG,
     TIANYI_GARABAO,
@@ -23,11 +25,7 @@ pub enum ItemId {
     BANZHANG_SHU,
 }
 
-/// 角色 ID。
-///
-/// 注意：此类型不能用于“凭空创造唐僧”——唐僧本体通过
-/// [`super::Character::tang_sanzang()`] 创建，而该函数创建的是唯一实例。
-/// 唐僧不 Clone、不 Copy，任何人无法复制唐僧本体。
+/// 角色 ID（身份标签，可 Copy；不代表实体本身）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct CharacterId(u32);
 
@@ -102,6 +100,16 @@ pub enum CharacterStatus {
     ReturnToSource,
 }
 
+/// 孙悟空毫毛分身——唯一可 Clone 的实体。
+///
+/// 由 [`Character::clone_wukong`] 产生，只允许 Wukong 实体调用。
+/// 它不复制唐僧本体，也不具备复制唐僧的能力。
+#[derive(Debug, Clone, PartialEq)]
+pub struct WukongClone {
+    pub id: CharacterId,
+    pub name: &'static str,
+}
+
 /// 一个角色。
 ///
 /// 关键约束：唐僧本体不实现 [`Clone`] 与 [`Copy`]——类型系统禁止任何
@@ -132,8 +140,6 @@ pub struct Character {
     pub status: CharacterStatus,
     /// 当前持有法宝（如悟空的金箍棒）。唯一实体，非 Clone。
     pub items: Option<ItemId>,
-    /// 当前持有者（如抓走唐僧的妖怪）。None 表示自由。
-    pub holder: Option<CharacterId>,
 }
 
 impl Character {
@@ -147,7 +153,6 @@ impl Character {
             kind: CharacterKind::Human,
             status: CharacterStatus::Alive { faith: 100 },
             items: Some(ItemId::KASAYA),
-            holder: None,
         }
     }
 
@@ -160,7 +165,6 @@ impl Character {
             kind: CharacterKind::Monkey,
             status: CharacterStatus::Alive { faith: 100 },
             items: Some(ItemId::JIN_GU_BANG),
-            holder: None,
         }
     }
 
@@ -172,7 +176,6 @@ impl Character {
             kind: CharacterKind::PigDemon,
             status: CharacterStatus::Alive { faith: 80 },
             items: Some(ItemId::TIANYI_GARABAO),
-            holder: None,
         }
     }
 
@@ -184,7 +187,6 @@ impl Character {
             kind: CharacterKind::SandDemon,
             status: CharacterStatus::Alive { faith: 85 },
             items: None,
-            holder: None,
         }
     }
 
@@ -196,7 +198,6 @@ impl Character {
             kind: CharacterKind::Dragon,
             status: CharacterStatus::Alive { faith: 90 },
             items: None,
-            holder: None,
         }
     }
 
@@ -204,7 +205,6 @@ impl Character {
     /// 原持有者失去唐僧，不能继续“使用”唐僧（借用失效）。
     pub fn captured_by(&mut self, by: CharacterId) {
         self.status = CharacterStatus::Captured { by };
-        self.holder = Some(by);
         // 唐僧被带走，袈裟等物品也可能被夺。
         self.items = None;
     }
@@ -215,25 +215,13 @@ impl Character {
             faith: self.faith_after_rescue(),
         };
         self.items = None; // 物品可能已丢失
-        self.holder = None;
-    }
-
-    /// 释放唐僧——妖怪放下持有者身份。
-    pub fn release(&mut self) {
-        self.holder = None;
     }
 
     /// 孙悟空凭毫毛分身——唯一具有 Clone 能力的实体。
-    pub fn clone_wukong(&self) -> Self {
-        Character {
+    pub fn clone_wukong(&self) -> WukongClone {
+        WukongClone {
             id: self.id,
             name: self.name,
-            kind: self.kind,
-            status: CharacterStatus::Alive {
-                faith: self.faith_after_rescue(),
-            },
-            items: None,
-            holder: None,
         }
     }
 
