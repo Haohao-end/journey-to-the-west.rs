@@ -110,6 +110,15 @@ pub struct WukongClone {
     pub name: &'static str,
 }
 
+/// 金箍棒实体——原为大禹治水定海神针，后归孙悟空。
+/// 世界内唯一实体：以实体值本身存储，由 `Option::take` 真实转移，
+/// 不通过 [`ItemId`] 间接引用。
+#[derive(Debug, Clone, PartialEq)]
+pub struct GoldenStaff {
+    pub id: ItemId,
+    pub name: &'static str,
+}
+
 /// 孙悟空本体的类型——唯一具有毫毛分身能力的实体。
 ///
 /// 唐僧/猪八戒/沙僧/白龙马都没有 `clone_wukong` 方法：类型层面即
@@ -164,6 +173,7 @@ impl SunWukong {
 /// let tang = Character::tang_sanzang();
 /// let _clone = tang.clone();
 /// ```
+#[derive(Debug)]
 pub struct Character {
     pub id: CharacterId,
     pub name: &'static str,
@@ -233,7 +243,17 @@ impl Character {
         self.status = CharacterStatus::Alive {
             faith: self.faith_after_rescue(),
         };
-        self.items = None; // 物品可能已丢失
+        // 袈裟回归——唐僧本体不可丢失，实体整体归还。
+        self.items = Some(ItemId::KASAYA);
+    }
+
+    /// 唐僧脱困回归自由身：恢复 Alive 状态并取回袈裟。
+    pub fn rescue(&mut self) {
+        self.status = CharacterStatus::Alive {
+            faith: self.faith_after_rescue(),
+        };
+        // 袈裟回归——唐僧本体不可丢失，实体整体归还。
+        self.items = Some(ItemId::KASAYA);
     }
 
     /// 由角色 ID 取名字（供错误消息、状态报告等只读场景使用）。

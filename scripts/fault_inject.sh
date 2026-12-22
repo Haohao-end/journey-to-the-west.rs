@@ -3,96 +3,79 @@
 # Fault injection for acceptance step 4m — runs in an isolated temp directory.
 #
 # Usage:
-#   bash scripts/fault_inject.sh [commit-sha]
+#   bash scripts/fault_inject.sh
 #
-# Behavior:
-#   1. Backup the current characters.rs.
-#   2. Restore HEAD's characters.rs (pristine pre-fix copy).
-#   3. Inject two faults:
-#      a) Character gets #[derive(Clone)]
-#      b) sun_wukong returns Character instead of SunWukong
-#   4. Run cargo test --doc — it must FAIL (gate is sensitive to Clone).
-#   5. Restore the original characters.rs from the backup.
-#   6. Run cargo clean --lib + CARGO_INCREMENTAL=0 cargo test --doc —
-#      must pass, proving the workspace is restored to the clean state.
-#
-# This script is intentionally self-contained (no nested bash -c) so the
-# shell quoting is straightforward.
+# Behavior (isolated, no repo modification):
+#   1. Copy current source to mktemp -d isolated dir (exclude .git, target, etc.).
+#   2. cd into temp dir, set independent CARGO_TARGET_DIR.
+#   3. Normal doctests must pass first.
+#   4. Inject exactly one fault: Character gets #[derive(Clone)].
+#   5. cargo test --doc must FAIL (gate detects Clone).
+#   6. Delete temp dir (trap).
 
-set -u
+set -euo pipefail
+
+# Ensure cargo is available (same PATH as CI/acceptance.sh).
+export PATH="$HOME/.cargo/bin:$PATH"
 
 TMPDIR_BASE="$(mktemp -d)"
-# The isolated copy lives at $TMPDIR_BASE/characters.rs; the backup of the
-# real workspace file is at $TMPDIR_BASE/original_characters.rs.
-BACKUP="$TMPDIR_BASE/original_characters.rs"
-INJECT="$TMPDIR_BASE/inject_fault.py"
-
 trap 'rm -rf "$TMPDIR_BASE"' EXIT
 
-SHA="${1:-HEAD}"
-SRC="src/world/characters.rs"
-
-if [ ! -f "$SRC" ]; then
-  echo "ERROR: $SRC does not exist in the workspace!" >&2
+# Copy current source to isolated temp dir (exclude .git, target, etc.).
+if ! tar -cf - --exclude=.git --exclude=target --exclude=.github --exclude=novel --exclude=original . 2>/dev/null | tar -xf - -C "$TMPDIR_BASE"; then
+  echo "ERROR: failed to copy source to isolated dir" >&2
   exit 1
 fi
+cd "$TMPDIR_BASE"
 
-# Backup the current real workspace file BEFORE any modification.
-cp "$SRC" "$BACKUP"
-if [ ! -f "$BACKUP" ]; then
-  echo "ERROR: backup of $SRC failed!" >&2
-  exit 1
-fi
+# Independent cargo target dir.
+export CARGO_TARGET_DIR="$TMPDIR_BASE/target"
 
-# Restore the pristine HEAD version into the workspace (isolated copy).
-if ! git archive "$SHA" -- "$SRC" | tar -x -C "$TMPDIR_BASE" 2>/dev/null; then
-  echo "ERROR: git archive of $SHA -- $SRC failed!" >&2
-  exit 1
-fi
-if [ ! -f "$TMPDIR_BASE/$SRC" ]; then
-  echo "ERROR: extracted file missing!" >&2
-  exit 1
-fi
-cp "$TMPDIR_BASE/$SRC" "$SRC"
+# 8. Normal doctests must pass first.
+cargo test --doc
+echo "NORMAL_DOCTESTS_PASS: cargo test --doc passes in clean state"
 
-# Write the injection script to the isolated dir (double quotes inside, so
-# the heredoc and outer shell quoting stay clean).
-cat > "$INJECT" <<'PYEOF'
+# 9. Inject exactly one fault: Character gets #[derive(Clone)].
+python3 - <<'PYEOF'
 import sys
 
-src = sys.argv[1]
-with open(src) as f:
+path = "src/world/characters.rs"
+with open(path) as f:
     content = f.read()
-content = content.replace("pub struct Character {", "#[derive(Clone)]\npub struct Character {")
-content = content.replace("pub fn sun_wukong() -> SunWukong {", "pub fn sun_wukong() -> Character {")
-with open(src, "w") as f:
+
+old = "pub struct Character {"
+new = "#[derive(Clone)]\npub struct Character {"
+
+if old not in content:
+    print("ERROR: expected `pub struct Character {` not found in source", file=sys.stderr)
+    sys.exit(1)
+
+content = content.replace(old, new)
+
+with open(path, "w") as f:
     f.write(content)
+
+print("FAULT_INJECTED: Character derives Clone (one fault only)")
 PYEOF
 
-# Apply the fault.
-python3 "$INJECT" "$SRC"
+# 10. Run cargo test --doc, capture REAL exit code.
+set +e
+cargo test --doc > "$TMPDIR_BASE/doctest.out" 2>&1
+CODE=$?
+set -e
 
-# Verify the fault actually landed (sanity, before running cargo).
-grep -q "#\[derive(Clone)\]" "$SRC" || {
-  echo "ERROR: fault injection did not apply #[derive(Clone)]!" >&2
-  exit 1
-}
-
-# The gate: with Clone, cargo test --doc must FAIL.
-if cargo test --doc 2>&1 | grep -qE "test result: ok"; then
-  echo "ERROR: with Clone, doctest still passes — gate not sensitive!" >&2
+if [ "$CODE" -eq 0 ]; then
+  echo "ERROR: with Clone, cargo test --doc passes — gate not sensitive!" >&2
   exit 1
 fi
-echo "FAULT DETECTED: with Clone, compile_fail doctest fails as expected"
 
-# Restore the real workspace file (never git checkout — avoid overwriting
-# uncommitted changes or reverting to a potentially stale HEAD version).
-cp "$BACKUP" "$SRC"
-
-# Recompile cleanly to prove the restored source builds and the gate passes.
-cargo clean --lib -q 2>/dev/null
-CARGO_INCREMENTAL=0 cargo test --doc 2>&1 | grep -qE "test result: ok" || {
-  echo "ERROR: after restore, doc test fails!" >&2
+# 11. Verify failure reason: compile_fail snippet compiled successfully.
+if grep -q "FAILED" "$TMPDIR_BASE/doctest.out"; then
+  echo "FAULT_DETECTED: cargo test --doc fails (exit code=$CODE), compile_fail snippet compiled"
+else
+  echo "ERROR: unexpected cargo test --doc output" >&2
+  cat "$TMPDIR_BASE/doctest.out" >&2
   exit 1
-}
-echo "RESTORED: clean source verified"
+fi
+
+echo "TEMP_DIR_CLEANED: $(rm -rf "$TMPDIR_BASE" 2>/dev/null; echo ok)"

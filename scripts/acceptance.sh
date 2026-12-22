@@ -166,14 +166,6 @@ step 4i "cargo test --all-targets --all-features (count >= 15)" \
   bash -c 'c=$(cargo test --all-targets --all-features -- --list 2>&1 | grep -cE "^\w+:\s+test$"); [[ $c -ge 15 ]]'
 step 4j "cargo run --release -- --all" cargo run --release -- --all
 step 4k "cargo run --release -- --tribulations" cargo run --release -- --tribulations
-# 4l 改用 Cargo doctest（真实链接 journey_to_the_west crate——doc 测试
-# 会自动 --extern 当前 crate 的 rlib，而非裸 rustc 丢弃 stderr）。
-# 正向：导入并构造 Character 的 doctest 必须通过；
-# 反向：Character 不得实现 Clone 的 compile_fail doctest 必须失败（即 doctest 通过）。
-# 若 Clone 被恢复，compile_fail doctest 会编译成功 → doctest 失败 → exit 1。
-step 4l "Compile-fail: Character must NOT implement Clone (via doctest)" \
-  cargo test --doc
-
 # 4m. 反向故障注入（隔离目录，不触碰正式工作区）。
 #
 # 将注入逻辑放在独立脚本 scripts/fault_inject.sh：
@@ -186,7 +178,7 @@ step 4l "Compile-fail: Character must NOT implement Clone (via doctest)" \
 #      HEAD 原始损坏版本带回来，也避免受未提交改动影响）。
 # --------------------------------------------------------------
 step 4m "Fault injection: with Clone, gate must fail (isolated dir)" \
-  bash scripts/fault_inject.sh 1f4dabedaaf665d35ae133bc96cef36c1f86e1bf
+  bash scripts/fault_inject.sh
 
 # --------------------------------------------------------------
 # 5. Full acceptance (runs all 100 chapters in sequence).

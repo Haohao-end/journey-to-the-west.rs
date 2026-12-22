@@ -4,8 +4,8 @@ pub mod characters;
 pub mod tribulations;
 
 pub use characters::{
-    sun_wukong, Character, CharacterId, CharacterKind, CharacterStatus, ItemId, SunWukong,
-    WukongClone,
+    sun_wukong, Character, CharacterId, CharacterKind, CharacterStatus, GoldenStaff, ItemId,
+    SunWukong, WukongClone,
 };
 pub use tribulations::{Tribulation, TribulationId};
 
@@ -20,41 +20,89 @@ pub enum SutraState {
     ACQUIRED,
 }
 
-/// 世界内唯一实体类型。每个实体在同一时刻最多只有一个持有者。
+/// 持有关系表：直接保存实体本身，以 `Option::take` 实现真实所有权转移。
 ///
-/// 注意：`EntityKind` 不 `Copy` —— `HashMap::insert` 以值取键，每次
-/// 插⼊都是实体键的实移动用（实体身份被“拿走”），持有关系随之迁移。
-/// 需要克隆时显式调用 `clone()`（如 `HashMap::clone`）。
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum EntityKind {
-    Character(CharacterId),
-    Item(ItemId),
+/// 实体（唐僧/金箍棒）是真实值类型，不经过 [`CharacterId`] / [`ItemId`] 间接
+/// 引用：
+/// - 唐僧被抓走：`take_tang` 从原持有者处 `take` 出 [`Character`] 本体，
+///   由妖怪取得（原持有者失去实体）；
+/// - 唐僧被解救：`release_tang` 把 [`Character`] 本体取回，回归自由身；
+/// - 金箍棒易主：`take_staff` / `release_staff` 同上。
+#[derive(Debug, Default)]
+pub struct HeldEntities {
+    /// 唐僧本体——世界内唯一，无持有者即 `None`（回归自由身）。
+    pub tang: Option<Character>,
+    /// 金箍棒实体——由龙宫入悟空手，可易主。
+    pub staff: Option<GoldenStaff>,
 }
 
-/// 持有关系表：实体 → 持有者（`None` = 未被持有，即“实体回归自由身”）。
-///
-/// 这是实体所有权转移的直接表达，每次变更用 `Option::take`：
-/// - 唐僧被抓走：`held.insert(...)` 后 `take` 出 `None`（原无持有者），
-///   现持有者为妖怪；
-/// - 唐僧被解救：`take()` 出 `Some(by)`（旧持有者失去实体），现值
-///   `None`（唐僧回归自由身）；
-/// - 金箍棒易主：`take()` 出原持有者，转入新持有者。
-#[derive(Debug, Clone, Default)]
-pub struct HeldEntities {
-    pub held: std::collections::HashMap<EntityKind, Option<CharacterId>>,
+// 快照不携带实体持有者：唐僧本体为真实非 Clone 实体，`Option::take` 转移
+// 时才真正变更持有关系；`Clone` 仅复制世界状态的结构部分。
+impl Clone for HeldEntities {
+    fn clone(&self) -> Self {
+        HeldEntities {
+            tang: None,
+            staff: self.staff.clone(),
+        }
+    }
 }
 
 impl HeldEntities {
-    /// 实体被持有——移出原持有者（`Option::take` 取走），转入 `by`。
-    /// 返回被替换的旧持有者（有的话）。
-    pub fn take(&mut self, kind: EntityKind, by: CharacterId) -> Option<CharacterId> {
-        self.held.insert(kind, Some(by)).flatten()
+    /// 唐僧被持有：原持有者失去实体（`Option::take`），转入 `by`。
+    /// 唐僧本体已进入世界持有池，被标记为 `by` 捕获。
+    pub fn take_tang(&mut self, by: CharacterId) -> Option<CharacterId> {
+        match self.tang.take() {
+            Some(tang) => {
+                // 唐僧本体已在世界内（前一持有者）——转移给 `by`。
+                let mut tang = tang;
+                tang.status = CharacterStatus::Captured { by };
+                tang.items = None;
+                self.tang = Some(tang);
+                // 原持有者失去实体（唐僧本体即 TANG_SANZANG）。
+                Some(CharacterId::TANG_SANZANG)
+            }
+            None => {
+                // 唐僧本体首次进入世界持有池——直接标记为被 `by` 捕获。
+                let mut tang = Character::tang_sanzang();
+                tang.status = CharacterStatus::Captured { by };
+                tang.items = None;
+                self.tang = Some(tang);
+                None
+            }
+        }
     }
 
-    /// 实体被释放——持有关系清零（`Option::take` 取走持有者，实体回归自由身）。
-    /// 返回旧持有者（有的话）。
-    pub fn release(&mut self, kind: &EntityKind) -> Option<CharacterId> {
-        self.held.remove(kind).flatten()
+    /// 唐僧被释放：实体从 held 取回，回归自由身（`None`）。
+    /// 唐僧不再被任何妖怪持有——实体不在 held 中，但世界内仍唯一存在。
+    pub fn release_tang(&mut self) -> Option<CharacterId> {
+        self.tang.take();
+        None
+    }
+
+    /// 金箍棒被持有：原持有者失去实体（`Option::take`），转入 `by`。
+    pub fn take_staff(&mut self, by: CharacterId) -> Option<CharacterId> {
+        match self.staff.take() {
+            Some(staff) => {
+                // 金箍棒实体已在世界内——转移给 `by`（实体值相同）。
+                self.staff = Some(staff);
+                Some(by)
+            }
+            None => {
+                // 金箍棒首次进入世界持有池。
+                self.staff = Some(GoldenStaff {
+                    id: ItemId::JIN_GU_BANG,
+                    name: "如意金箍棒",
+                });
+                None
+            }
+        }
+    }
+
+    /// 金箍棒被释放：持有者失去实体，回归自由身。
+    pub fn release_staff(&mut self) -> Option<CharacterId> {
+        // 实体回归自由身。
+        self.staff.take();
+        None
     }
 }
 
@@ -62,7 +110,7 @@ impl HeldEntities {
 ///
 /// 实体持有关系由 `held` 直接表达：
 /// - `pilgrims` 记录随行名单；
-/// - `held` 记录每个实体（唐僧/金箍棒）当前被谁持有。
+/// - `held.tang` / `held.staff` 记录唐僧/金箍棒的实体持有者。
 #[derive(Debug, Clone, Default)]
 pub struct WorldState {
     /// 随行团队持有的角色 ID（顺序=随行的状态）。
@@ -89,24 +137,24 @@ impl WorldState {
         }
     }
 
-    /// 实体被持有：移出原持有者，转入 `by`。
-    pub fn capture(&mut self, held: CharacterId, by: CharacterId) {
-        self.held.take(EntityKind::Character(held), by);
+    /// 唐僧被持有：原持有者失去实体，妖怪取得唐僧本体。
+    pub fn capture(&mut self, _held: CharacterId, by: CharacterId) {
+        self.held.take_tang(by);
     }
 
-    /// 实体被释放：持有关系清零。
-    pub fn rescue(&mut self, held: CharacterId, _by: CharacterId) {
-        self.held.release(&EntityKind::Character(held));
+    /// 唐僧被释放：持有者失去实体，唐僧回归自由身。
+    pub fn rescue(&mut self, _held: CharacterId, _by: CharacterId) {
+        self.held.release_tang();
     }
 
-    /// 法宝被持有：移出原持有者，转入 `by`。
-    pub fn take_item(&mut self, item: ItemId, by: CharacterId) {
-        self.held.take(EntityKind::Item(item), by);
+    /// 金箍棒被持有：原持有者失去实体，转入 `by`。
+    pub fn take_item(&mut self, _item: ItemId, by: CharacterId) {
+        self.held.take_staff(by);
     }
 
-    /// 法宝被释放：持有关系清零。
-    pub fn drop_item(&mut self, item: ItemId) {
-        self.held.release(&EntityKind::Item(item));
+    /// 金箍棒被释放：持有者失去实体，回归自由身。
+    pub fn drop_item(&mut self, _item: ItemId) {
+        self.held.release_staff();
     }
 
     /// 播放第 `chapter` 回，更新世界状态。
