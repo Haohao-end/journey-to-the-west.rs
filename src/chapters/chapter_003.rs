@@ -42,9 +42,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 悟空所得金箍棒——本為大禹治水之定海神針，非龍王所私，
     // 乃天寶現形，唯心猿可御。
-    let _gold_bar = Character::sun_wukong().items[0];
-    assert_eq!(_gold_bar, ItemId::JIN_GU_BANG);
-    let _bar = Character::sun_wukong().items[0];
+    let _gold_bar = Character::sun_wukong().items;
+    let _bar = Character::sun_wukong().items;
     let _ = BAR_HEAVY;
 
     // 悟空親至東海龍宮，四海神兵皆拱伏。

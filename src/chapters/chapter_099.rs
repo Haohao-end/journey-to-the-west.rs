@@ -89,4 +89,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 劫難簿「白黿淬水」（第 81 難）——此難至此結束。
     next.tribulations.push(TribulationId::of(81));
+    // 最后一难完成——返程状态由本章真实置位，供第 100 回核验。
+    next.return_home = true;
 }

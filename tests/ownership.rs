@@ -15,13 +15,22 @@ fn tang_sanzang_unique() {
 #[test]
 fn tang_captured_transfers_ownership() {
     let mut tang = Character::tang_sanzang();
-    // 妖怪抓走唐僧 —— 所有权转移。
+    // 妖怪抓走唐僧 —— 所有权转移：holders 中唐僧原无持有者，
+    // 抓走后 holder 指向妖怪。
+    assert!(tang.holder.is_none());
     tang.captured_by(CharacterId::REZHI_BUDA);
     assert!(
         matches!(tang.status, CharacterStatus::Captured { by } if by == CharacterId::REZHI_BUDA)
     );
-    // 唐僧被夺走袈裟等物品。
-    assert!(tang.items.is_empty());
+    // 袈裟被夺。
+    assert!(tang.items.is_none());
+    // WorldState 持有关系同步记录。
+    let mut state = WorldState::default();
+    state.capture(CharacterId::TANG_SANZANG, CharacterId::REZHI_BUDA);
+    assert_eq!(
+        state.holders.get(&CharacterId::TANG_SANZANG),
+        Some(&CharacterId::REZHI_BUDA)
+    );
 }
 
 #[test]
@@ -29,7 +38,8 @@ fn tang_rescued_returns_to_team() {
     let mut tang = Character::tang_sanzang();
     tang.captured_by(CharacterId::REZHI_BUDA);
     tang.rescued_by(CharacterId::SUN_WUKONG);
-    // 脱困后状态回归团队，faith 因劫难减少。
+    // 脱困后持有关系清零。
+    assert!(tang.holder.is_none());
     assert!(matches!(tang.status, CharacterStatus::Alive { .. }));
 }
 

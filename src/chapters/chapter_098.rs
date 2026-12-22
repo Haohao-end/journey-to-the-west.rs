@@ -55,7 +55,7 @@
 //! 只在八日。金剛趕上唐僧曰：取經的，跟我來。唐僧等俱身輕體
 //! 健，蕩蕩飄飄，隨著金剛駕雲而起。正是：見性明心參佛祖，功完
 //! 行滿即飛昇。畢竟不知回東土如何傳授，且聽下回分解。
-use crate::world::{CharacterId, WorldState};
+use crate::world::{CharacterId, SutraState, WorldState};
 
 /// 靈山玉真觀——靈山腳下金頂大仙修道之所，接引唐僧師徒。
 const LINGSHAN_YUZHEN_TEMPLE: &str = "靈山玉真觀";
@@ -87,6 +87,8 @@ const TANG_CROSSES_LINGYUN_FERRY: &str = "唐僧師徒登凌雲渡，脫去凡�
 /// 播放第九八回：猿熟馬馴方脫殼，功成行滿見真如。
 pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     assert_eq!(_chapter, 98);
+    // 真经取得——由本章真实标记（SutraState::ACQUIRED），供第 100 回核验。
+    next.sutra = SutraState::ACQUIRED;
 
     // 靈山玉真觀——金頂大仙迎唐僧師徒入觀，設齋沐浴。
     if !next

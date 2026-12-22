@@ -164,12 +164,38 @@ step 4i "cargo test --all-targets --all-features (count >= 15)" \
   bash -c 'c=$(cargo test --all-targets --all-features -- --list 2>&1 | grep -cE "^\w+:\s+test$"); [[ $c -ge 15 ]]'
 step 4j "cargo run --release -- --all" cargo run --release -- --all
 step 4k "cargo run --release -- --tribulations" cargo run --release -- --tribulations
-step 4l "Compile-fail: Character must NOT implement Clone" \
+# 4l 改用 Cargo doctest（真实链接 journey_to_the_west crate——doc 测试
+# 会自动 --extern 当前 crate 的 rlib，而非裸 rustc 丢弃 stderr）。
+# 正向：导入并构造 Character 的 doctest 必须通过；
+# 反向：Character 不得实现 Clone 的 compile_fail doctest 必须失败（即 doctest 通过）。
+# 若 Clone 被恢复，compile_fail doctest 会编译成功 → doctest 失败 → exit 1。
+step 4l "Compile-fail: Character must NOT implement Clone (via doctest)" \
+  cargo test --doc
+
+# 反向故障注入：临时恢复 Clone，验收（step 4l）必然失败。
+step 4m "Fault injection: with Clone, step 4l must fail" \
   bash -c '
-    if rustc --edition 2021 tests/compile_fail/clone_tang.rs --crate-type lib -o /dev/null 2>/dev/null; then
-      echo "ERROR: compile-fail snippet compiled successfully — Character implements Clone!" >&2
+    tmp=$(mktemp)
+    sed "s/^pub struct Character {$/#[derive(Clone)]\npub struct Character {/" \
+      src/world/characters.rs > "$tmp" && mv "$tmp" src/world/characters.rs
+    # 克隆存在时，compile_fail doctest 必须失败（exit 1）。
+    if cargo test --doc 2>&1 | grep -q "test result: ok"; then
+      echo "ERROR: with Clone, doctest still passes — gate not sensitive!" >&2
       exit 1
     fi
+    echo "FAULT DETECTED: with Clone, compile_fail doctest fails as expected"
+    # 恢复原始源码。
+    git show HEAD:src/world/characters.rs > src/world/characters.rs
+    if ! git diff --quiet src/world/characters.rs; then
+      echo "ERROR: source not restored to HEAD!" >&2
+      exit 1
+    fi
+    # 验证恢复后 doc test 依然通过。
+    if ! cargo test --doc >/dev/null 2>&1; then
+      echo "ERROR: after restore, doc test fails!" >&2
+      exit 1
+    fi
+    echo "RESTORED: clean source verified"
   '
 
 # --------------------------------------------------------------

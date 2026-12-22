@@ -8,6 +8,17 @@ pub mod tribulations;
 pub use characters::{Character, CharacterId, CharacterKind, CharacterStatus, ItemId};
 pub use tribulations::{Tribulation, TribulationId};
 
+/// 取经状态——第 98 回取得真经后由 `SutraState::ACQUIRED` 真实标记。
+/// 第 100 回核验的正是这个状态，而非字符串Contains。
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum SutraState {
+    /// 真经尚未取得。
+    #[default]
+    PENDING,
+    /// 第 98 回已在灵山大雷音寺取得真经。
+    ACQUIRED,
+}
+
 /// 世界当前状态。章节播放时逐章更新。
 ///
 /// 实体持有关系由两个显式注册表表达：
@@ -25,6 +36,10 @@ pub struct WorldState {
     pub item_holders: HashMap<ItemId, CharacterId>,
     /// 已记录劫难（第八十九难簿）。
     pub tribulations: Vec<TribulationId>,
+    /// 真经取得状态——由第 98 回真实更新，第 100 回核验。
+    pub sutra: SutraState,
+    /// 团队返程状态——第 99 回最后一难（老黿淬水）完成后真实置位。
+    pub return_home: bool,
     /// 世界已发生的重大事实（如"悟空已得长生妙道"），供跨章节剧情核验。
     pub knowledge: Vec<String>,
     /// 已到达过的地点。
