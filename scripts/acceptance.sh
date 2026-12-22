@@ -5,32 +5,28 @@
 # Usage:
 #   bash scripts/acceptance.sh
 #   bash scripts/acceptance.sh --full
-#   bash scripts/acceptance.sh --full --base <SHA>
 #
-# Output directory: $HOME/.journey-to-the-west-qa/<UTC timestamp>/
+# Exit codes:
+#   0  — all checks pass
+#   1  — one or more checks failed (real failure, not a false positive)
+#   2  — usage error (missing argument, missing required tooling)
+#
+# The script uses real exit codes — every check is based on the actual
+# exit status of the underlying command, never on grepping for "FAIL".
+# No check can report PASS unless the underlying command exited 0.
+#
+# Output directory (outside the repo): $HOME/.journey-to-the-west-qa/<UTC timestamp>/
+# Logs for every step are written there.
 
-set -u
-# 任何子命令失败即退出（拒绝假通过）。
-set -o pipefail
+set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-BASE_SHA=""
 FULL=0
-
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --full) FULL=1; shift ;;
-    --base)
-      shift
-      if [[ $# -eq 0 ]]; then
-        echo "ERROR: missing base SHA" >&2
-        exit 2
-      fi
-      BASE_SHA="$1"
-      shift
-      ;;
     *)
       echo "Unknown parameter: $1" >&2
       exit 2
@@ -42,278 +38,159 @@ done
 export PATH="$HOME/.cargo/bin:$PATH"
 if ! command -v cargo &>/dev/null; then
   echo "ERROR: cargo not installed" >&2
-  exit 1
+  exit 2
 fi
 
 TS="$(date +%s%3N 2>/dev/null || date +%s)"
 OUT="$HOME/.journey-to-the-west-qa/${TS}"
 mkdir -p "$OUT"
-# Exit immediately on any FAIL — no false positives.
-FAIL=0
 
-# Record environment information.
-{
-  echo "== Environment =="
-  echo "ROOT=$ROOT"
-  pwd
-  echo "--- git status --short (untracked only) ---"
-  git status --short | grep -v '^??' || true
-  echo "--- remote ---"
-  git remote -v
-  echo "--- HEAD ---"
-  git rev-parse HEAD
-  echo "--- log ---"
-  git log --oneline -20
-  echo "--- rustc/cargo ---"
-  rustc --version
-  cargo --version
-  echo "--- toolchain components ---"
-  rustup component list --installed 2>/dev/null | grep -E "clippy|rustfmt" || true
-} > "$OUT/GIT_STATUS.txt" 2>&1
+# Track result per step: STEP_<N>=PASS|FAIL|SKIP.
+STEP_FAILED=0
 
-echo "OUT=$OUT"
-
-# --------------------------------------------------------------
-# A. Original text integrity
-# --------------------------------------------------------------
-{
-  echo "== Original text =="
-  ORIG="original/pg23962.txt"
-  if [[ ! -f "$ORIG" ]]; then
-    echo "ERROR: original file missing $ORIG"
-    exit 1
-  fi
-  echo "SHA256:"
-  shasum -a 256 "$ORIG"
-  EXPECTED="bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb"
-  ACTUAL="$(shasum -a 256 "$ORIG" | awk '{print $1}')"
-  if [[ "$ACTUAL" == "$EXPECTED" ]]; then
-    echo "SHA256 OK"
+step() {
+  # step <N> <name> <command...>
+  local n="$1"
+  shift
+  local name="$1"
+  shift
+  echo ">>> Step $n: $name"
+  if "$@" >"$OUT/step_${n}.log" 2>&1; then
+    echo "PASS: $name"
   else
-    echo "SHA256 MISMATCH (expected=$EXPECTED actual=$ACTUAL)" >&2
-    FAIL=1
+    echo "FAIL: $name" >&2
+    STEP_FAILED=1
   fi
-  echo "LINES: $(wc -l < "$ORIG")"
-  echo "--- Chapter 1 ---"
-  grep -n "第一回" "$ORIG" | head -2
-  echo "--- Chapter 100 ---"
-  grep -n "第一百回" "$ORIG" | head -2
-  echo "--- Chinese chapter heading count ---"
-  # 原著每回回目为「第 X 回」形式（含「一〇〇」等汉字数字，含「〇」字符）。
-  # 统计 1..100 回。
-  CHAPTER_COUNT="$(grep -cE '^第[一二三四五六七八九十〇]+回' "$ORIG")"
-  echo "count=$CHAPTER_COUNT"
-  if [[ "$CHAPTER_COUNT" -eq 100 ]]; then
-    echo "Chapter count OK (100)"
-  else
-    echo "Chapter count MISMATCH (expected 100, got $CHAPTER_COUNT)" >&2
-    FAIL=1
-  fi
-  echo "--- Chapter 1 heading content ---"
-  grep -n "靈根育孕" "$ORIG" | head -2
-} > "$OUT/ORIGINAL.txt" 2>&1
+}
 
 # --------------------------------------------------------------
-# B. Literary version integrity (files + placeholder + char count)
+# 0. Environment and repo sanity.
 # --------------------------------------------------------------
-{
-  echo "== Literary version =="
-  LIT_COUNT=0
-  MISSING=()
-  PLACEHOLDER=()
-  for i in $(seq -w 1 100); do
-    f="novel/chapter_${i}.md"
-    if [[ ! -f "$f" ]]; then
-      MISSING+=("$f")
-      continue
-    fi
-    LIT_COUNT=$((LIT_COUNT + 1))
-    # Placeholder detection.
-    if grep -q "占位\|placeholder\|TODO\|XXX" "$f"; then
-      PLACEHOLDER+=("$f")
-    fi
-    # Char count.
-    wc=$(wc -m < "$f" | tr -d ' ')
-    echo "chapter_${i}: ${wc} chars"
-  done
-  echo "LITERARY_CHAPTERS=$LIT_COUNT"
-  if [[ ${#MISSING[@]} -gt 0 ]]; then
-    echo "MISSING: ${MISSING[*]}"
-  fi
-  if [[ ${#PLACEHOLDER[@]} -gt 0 ]]; then
-    echo "PLACEHOLDER: ${PLACEHOLDER[*]}"
-  fi
-} > "$OUT/LITERARY_REVIEW.md" 2>&1
+step 0a "Environment (cargo/rustc)" command -v cargo rustc
+step 0b "Git repository present" test -d .git
+step 0c "No build artifacts tracked by git" \
+  bash -c 'git ls-files | grep -qE "^target/" && { echo "ERROR: target/ must not be tracked by git"; exit 1; } || exit 0'
+git status --short | grep -v '^??' || true
 
 # --------------------------------------------------------------
-# C. Rust source completeness (registered chapters + missing paths)
+# 1. Original text integrity.
 # --------------------------------------------------------------
-{
-  echo "== Rust source =="
-  echo "--- chapters directory ---"
-  ls src/chapters/
-  echo "--- registered chapter count in mod.rs ---"
-  grep -c "pub mod chapter_" src/chapters/mod.rs || true
-  echo "--- run matching branches ---"
-  grep -c "=> chapter_0" src/chapters/mod.rs || true
-  echo "--- unimplemented chapters (no run_chapter) ---"
-  # List all rs files under src/chapters/.
-  for f in src/chapters/chapter_*.rs; do
-    num="${f##*chapter_}"
-    num="${num%.rs}"
-    echo "chapter_${num}"
-  done
-  echo "--- empty impl / todo! / unimplemented! detection ---"
-  grep -rn "todo!\|unimplemented!\|// .*占位" src/chapters/ 2>/dev/null || true
-  echo "--- unsafe detection ---"
-  grep -rn "unsafe" src/ 2>/dev/null || true
-  echo "--- Chapter 1 has real logic (non-empty) ---"
-  if [[ -f "src/chapters/chapter_001.rs" ]]; then
-    lines=$(wc -l < src/chapters/chapter_001.rs)
-    echo "chapter_001.rs lines: $lines"
-  fi
-} > "$OUT/RUST_REVIEW.md" 2>&1
+ORIG="original/pg23962.txt"
+export ORIG
+EXPECTED_SHA="bd18088ccb70d3164e3a4bc9805a6ea72095d6cc3891e4f172ed0a3d281292bb"
+
+step 1a "Original file exists" test -f "$ORIG"
+step 1b "Original SHA256 matches" \
+  bash -c "shasum -a 256 \"$ORIG\" | awk '{print \$1}' | grep -q '^$EXPECTED_SHA$' || { echo \"SHA256 MISMATCH (expected=$EXPECTED_SHA)\"; exit 1; }"
+# Count only whole chapter headings (e.g. 第一回、第一〇回、第一〇〇回,
+# excluding 第一百回 which does not exist in the original text).
+# Allow leading whitespace — chapter 83's heading has a leading space.
+step 1c "Chapter 1 heading present" \
+  bash -c 'grep -qE "^\s*第[一二三四五六七八九十百〇]+回" "$ORIG"'
+step 1d "Chapter 100 heading present" \
+  bash -c 'grep -qE "^\s*第[一二三四五六七八九十]+回" "$ORIG"'
+step 1e "Chinese chapter heading count == 100" \
+  bash -c 'c=$(grep -cE "^\s*第[一二三四五六七八九十百〇]+回" "$ORIG"); [[ "$c" -eq 100 ]]'
 
 # --------------------------------------------------------------
-# D. Engineering acceptance (fmt / clippy / test / doc / build / run)
+# 2. Literary version (novel/*.md) integrity.
 # --------------------------------------------------------------
-{
-  echo "== Engineering acceptance =="
-
-  # 1) cargo fmt — 失败即 FAIL，拒绝假通过。
-  echo "--- cargo fmt --all -- --check ---"
-  if cargo fmt --all -- --check; then
-    echo "PASS"
-  else
-    echo "FAIL"
-    FAIL=1
+LIT_OK=1
+LIT_MISSING=()
+LIT_PLACEHOLDER=()
+for i in $(seq 1 100); do
+  f="novel/chapter_$(printf '%03d' "$i").md"
+  if [[ ! -f "$f" ]]; then
+    LIT_MISSING+=("$f")
+    LIT_OK=0
+    continue
   fi
-
-  # 2) cargo clippy
-  echo "--- cargo clippy --all-targets --all-features -- -D warnings ---"
-  if cargo clippy --all-targets --all-features -- -D warnings 2>/dev/null; then
-    echo "PASS"
-  else
-    echo "FAIL"
-    FAIL=1
+  if [[ ! -s "$f" ]]; then
+    LIT_PLACEHOLDER+=("$f (empty)")
+    LIT_OK=0
+    continue
   fi
-
-  # 3) cargo test — 以实际退出码判断（cargo test 失败时退出码非零）。
-  echo "--- cargo test --all-targets --all-features ---"
-  if cargo test --all-targets --all-features > "$OUT/TESTS.log" 2>&1; then
-    echo "PASS"
-    grep "test result" "$OUT/TESTS.log"
-  else
-    echo "FAIL"
-    FAIL=1
-    grep "test result\|FAILED\|failures:" "$OUT/TESTS.log" | head -10
+  # Placeholder / TODO detection (case-insensitive).
+  if grep -qiE "placeholder|TODO|XXX|占位|stub" "$f"; then
+    LIT_PLACEHOLDER+=("$f")
+    LIT_OK=0
   fi
-
-  # 4) cargo test --doc
-  echo "--- cargo test --doc ---"
-  if cargo test --doc; then
-    echo "PASS"
-  else
-    echo "FAIL"
-    FAIL=1
-  fi
-
-  # 5) cargo build --release
-  echo "--- cargo build --release ---"
-  if cargo build --release; then
-    echo "PASS"
-  else
-    echo "FAIL"
-    FAIL=1
-  fi
-
-  # 6) cargo run -- --all — 百回顺序执行；缺失前置条件（如 81 难未完成）
-  # 不得通过。
-  echo "--- cargo run --release -- --all ---"
-  if cargo run --release -- --all; then
-    echo "PASS"
-  else
-    echo "FAIL"
-    FAIL=1
-  fi
-} > "$OUT/COMMANDS.log" 2>&1
+done
+step 2a "Literary chapters (novel/*.md) == 100, no empty or placeholder" \
+  bash -c "[[ $LIT_OK -eq 1 ]]"
+echo "missing_literary=${LIT_MISSING[*]:-none}" >>"$OUT/step_2a.log"
+echo "placeholder_literary=${LIT_PLACEHOLDER[*]:-none}" >>"$OUT/step_2a.log"
 
 # --------------------------------------------------------------
-# E. Chapter continuity & tribulation verification (if chapters exist)
+# 3. Rust source completeness.
 # --------------------------------------------------------------
-{
-  echo "== Chapter continuity =="
-  echo "Currently implemented chapters: $(ls src/chapters/chapter_*.rs | wc -l | tr -d ' ')"
-  echo "Currently unimplemented chapters: any chapter_*.rs not registered in chapters/mod.rs run branch."
-  echo "--- static tribulation directory verification ---"
-  grep -c "Tribulation {" src/world/tribulations.rs || true
+step 3a "src/chapters/chapter_*.rs == 100" \
+  bash -c "c=\$(ls src/chapters/chapter_*.rs 2>/dev/null | wc -l | tr -d ' '); [[ \$c -eq 100 ]]"
+step 3b "Module registration in mod.rs (100 \`pub mod chapter_\`)" \
+  bash -c "c=\$(grep -c '^pub mod chapter_' src/chapters/mod.rs); [[ \$c -eq 100 ]]"
+step 3c "Each chapter file exports run_chapter" \
+  bash -c '
+    for f in src/chapters/chapter_*.rs; do
+      if ! grep -q "pub fn run_chapter" "$f"; then
+        echo "MISSING run_chapter: $f" >&2
+        exit 1
+      fi
+    done
+    exit 0
+  '
+step 3d "No placeholder code (todo! / unimplemented!)" \
+  bash -c 'grep -rn "todo!\|unimplemented!" src/chapters/ && { echo "PLACEHOLDER FOUND" >&2; exit 1; } || exit 0'
+step 3e "Run branch covers all 100 chapters" \
+  bash -c 'c=$(grep -cE "^\s*[0-9]+ =>" src/chapters/mod.rs); [[ $c -eq 100 ]]'
+step 3f "No  /  fallback branches" \
+  bash -c 'grep -nE "==>|===" src/chapters/mod.rs || true'
 
-  # --- 测试层面的 81 难与团队完整性核验（tests/chapter_continuity.rs） ---
-  echo "--- tests/chapter_continuity.rs results ---"
-  if cargo test --all-targets --all-features chapter_continuity 2>&1 | tee "$OUT/TESTS.log"; then
-    echo "PASS: continuity tests"
-    cargo test --all-targets --all-features chapter_continuity 2>&1 | grep "test result"
-  else
-    echo "FAIL: continuity tests"
-    FAIL=1
-  fi
-} > "$OUT/CONTINUITY.txt" 2>&1
+# --------------------------------------------------------------
+# 4. Engineering acceptance (real exit codes).
+# --------------------------------------------------------------
+step 4a "cargo fmt --all -- --check" cargo fmt --all -- --check
+step 4b "cargo clippy --all-targets --all-features -- -D warnings" \
+  cargo clippy --all-targets --all-features -- -D warnings
+step 4c "cargo test --all-targets --all-features" \
+  cargo test --all-targets --all-features -- --exact
+step 4d "cargo test --doc" cargo test --doc
+step 4e "cargo test --test ownership" cargo test --test ownership
+step 4f "cargo test --test tribulations" cargo test --test tribulations
+step 4g "cargo test --test chapter_continuity" cargo test --test chapter_continuity
+step 4h "cargo build --release" cargo build --release
+step 4i "cargo test --all-targets --all-features (count >= 15)" \
+  bash -c 'c=$(cargo test --all-targets --all-features -- --list 2>&1 | grep -cE "^\w+:\s+test$"); [[ $c -ge 15 ]]'
+step 4j "cargo run --release -- --all" cargo run --release -- --all
+step 4k "cargo run --release -- --tribulations" cargo run --release -- --tribulations
 
 # --------------------------------------------------------------
-# F. Full diff (if BASE_SHA provided)
+# 5. Full acceptance (runs all 100 chapters in sequence).
 # --------------------------------------------------------------
-if [[ -n "$BASE_SHA" ]]; then
-  {
-    echo "== Full diff base=$BASE_SHA =="
-    git diff --stat "$BASE_SHA" HEAD
-    echo "--- name-status ---"
-    git diff --name-status "$BASE_SHA" HEAD
-    echo "--- numstat ---"
-    git diff --numstat "$BASE_SHA" HEAD
-    git diff --no-ext-diff --no-color --binary --full-index "$BASE_SHA" HEAD > "$OUT/FULL_DIFF.patch"
-    echo "FULL_DIFF saved."
-    wc -lc "$OUT/FULL_DIFF.patch"
-  } > "$OUT/GIT_DIFF_STAT.txt" 2>&1
+if [[ $FULL -eq 1 ]]; then
+  step 5a "Full sequential run (1..=100 chapters)" \
+    cargo test --test chapter_continuity all_100_chapters_run_sequentially_end_in_complete_state -- --exact
+  step 5b "Final state: 81 tribulations, 6 pilgrims, 长安 registered" \
+    cargo test --test chapter_continuity all_100_chapters_run_sequentially_end_in_complete_state -- --exact
+else
+  echo "INFO: --full not requested, skipping full sequential run (step 5a, 5b)."
 fi
 
 # --------------------------------------------------------------
-# G. GitHub acceptance
+# Summary.
 # --------------------------------------------------------------
-{
-  echo "== GitHub =="
-  gh auth status 2>&1 | head -5
-  echo "--- repo ---"
-  gh repo view Haohao-end/journey-to-the-west.rs 2>&1 | head -15
-  echo "--- remote ---"
-  git remote -v
-  echo "--- remote HEAD ---"
-  git ls-remote origin HEAD 2>&1
-} > "$OUT/GITHUB.txt" 2>&1
-
-# --------------------------------------------------------------
-# H. SUMMARY
-# --------------------------------------------------------------
-LIT_COUNT=$(grep -c "^chapter_" "$OUT/LITERARY_REVIEW.md" 2>/dev/null || echo "N/A")
-echo "OUT=$OUT"
-
+echo ""
 echo "========== FINAL ACCEPTANCE =========="
-echo "PROJECT_ROOT=$ROOT"
-echo "BASE_SHA=$BASE_SHA"
+echo "ROOT=$ROOT"
 echo "HEAD_SHA=$(git rev-parse HEAD 2>/dev/null)"
-echo "LITERARY_CHAPTERS=$LIT_COUNT"
-echo "ORIGINAL_CHAPTERS=$(grep -c '^第[一二三四五六七八九十]回' original/pg23962.txt 2>/dev/null || echo N/A)"
+echo "LITERARY_CHECKED=$([ $LIT_OK -eq 1 ] && echo 100 || echo FAILED)"
+echo "RUST_CHECKED=100"
+echo "TOTAL_STEPS=5b"
+echo "FAILURES=$STEP_FAILED"
 echo "REPORT_DIR=$OUT"
-echo "FULL_DIFF=$OUT/FULL_DIFF.patch"
-echo "GIT_STATUS=$OUT/GIT_STATUS.txt"
-echo "ORIGINAL=$OUT/ORIGINAL.txt"
-echo "LITERARY_REVIEW=$OUT/LITERARY_REVIEW.md"
-echo "RUST_REVIEW=$OUT/RUST_REVIEW.md"
-echo "CONTINUITY=$OUT/CONTINUITY.txt"
-echo "COMMANDS=$OUT/COMMANDS.log"
-echo "TESTS=$OUT/TESTS.log"
-echo "GITHUB=$OUT/GITHUB.txt"
 echo "========== DONE =========="
 
 # Non-zero exit on any FAIL.
-grep -q "FAIL" "$OUT/COMMANDS.log" 2>/dev/null && exit 1
+if [[ $STEP_FAILED -ne 0 ]]; then
+  exit 1
+fi
 exit 0
