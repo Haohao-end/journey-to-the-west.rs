@@ -28,27 +28,30 @@ const SHELI_FUBAO: &str = "舍利佛寶";
 const JIUYE_LINGZHI: &str = "九葉靈芝";
 
 /// 播放第六三回：二僧蕩怪鬧龍宮，群聖除邪獲寶貝。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 碧波潭龍宮——二僧索寶鬧水府。
-    if !next.locations.iter().any(|l| l.contains(BIBOTAN)) {
-        next.locations.push(BIBOTAN.to_string());
+    if !state.locations.iter().any(|l| l.contains(BIBOTAN)) {
+        state.locations.push(BIBOTAN.to_string());
     }
 
     // 鬧龍宮——八戒破殿打將，行者潛入偷鈀，老龍被擊斃。
-    next.knowledge
+    state
+        .knowledge
         .push("豬八戒與孫行者鬧碧波潭龍宮，老龍被擊斃".to_string());
 
     // 群聖助戰——二郎顯聖率梅山六兄弟、細犬同來。
-    next.knowledge
+    state
+        .knowledge
         .push("二郎顯聖率梅山六兄弟、細犬助戰，九頭蟲被咬傷敗走".to_string());
 
     // 獲寶貝——舍利佛寶、九葉靈芝由行者詐取而歸，塔寶重光。
-    next.knowledge
+    state
+        .knowledge
         .push("舍利佛寶與九葉靈芝復歸金光寺塔頂寶瓶".to_string());
 
     // 劫難簿——取寶救僧（第 51 難）。
 
     let _wukong = CharacterId::SUN_WUKONG;
     let _bajie = CharacterId::ZHU_BAJIE;
-    next.tribulations.push(TribulationId::of(50));
+    state.tribulations.push(TribulationId::of(50));
 }

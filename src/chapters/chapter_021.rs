@@ -46,32 +46,33 @@ const DINGFENG_DAN: &str = "定風丹";
 const HUANGMAO_DIAOSHU: &str = "黃毛貂鼠";
 
 /// 播放第二一回：護法設莊留大聖，須彌靈吉定風魔。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 黃風嶺路過——八百里黃風嶺，山中有怪。
     for place in [HUANGFENG_MOUNTAIN, HUANGFENG_DONG].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 唐僧被黃風怪攝去——綁在後園定風樁上，此難（第 13 難）之起因。
-    next.knowledge.push(TANG_CAPTURED_BY_HUANGFENG.to_string());
+    state.knowledge.push(TANG_CAPTURED_BY_HUANGFENG.to_string());
 
     // 虎先鋒被斬——金蟬脫殼計敗露，被八戒一鈀築死。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}領五十小妖迎戰，被行者打敗，返路途中反被八戒一鈀築死",
         TIGER_PIONEER
     ));
 
     // 八戒先鋒斬妖——八戒爭先，一鈀將虎先鋒築死。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒一鈀把虎先鋒築死，金蟬脫殼計敗露".to_string());
 
     // 唐僧被攝——黃風怪（靈吉菩薩前身）所攝，此難完結在第 14 回。
     let _captured = CharacterId::TANG_SANZANG;
 
     // 行者受三昧神風所傷——火眼金睛被吹得酸痛閉合，此乃黃風洞之劫。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}在黃風洞被{}一口黃風吹傷，火眼金睛無法睜開，賴護法伽藍點{}眼藥",
         sun_wukong().name,
         HUANGFENG_DONG,
@@ -79,13 +80,13 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 行者請靈吉——小須彌山，靈吉菩薩受佛旨鎮押黃風怪，賜定風丹、飛龍寶杖。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}領{}，使{}化八爪金龍，擒{}本相——{}",
         LINGJI_PUZA, FEILONG_ZHANG, FEILONG_ZHANG, HUANGFENG_DONG, HUANGMAO_DIAOSHU
     ));
 
     // 黃風怪現本相——靈山腳下得道老鼠，偷琉璃盞內清油，放歸山野成精。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}乃{}，因偷食琉璃盞內清油，燈火昏暗懼金剛拿取，故出走成精",
         HUANGMAO_DIAOSHU, "靈山腳下"
     ));
@@ -100,5 +101,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者本相——齊天大聖孫悟空。
     let _monkey = sun_wukong();
     let _ = _monkey;
-    next.tribulations.push(TribulationId::of(14));
+    state.tribulations.push(TribulationId::of(14));
 }

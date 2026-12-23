@@ -25,19 +25,22 @@ const SAITAI_SUI: &str = "賽太歲";
 const ZIJIN_BELL: &str = "紫金鈴";
 
 /// 播放第六九回：心主夜間修藥物，君王筵上論妖邪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
-    if !next.locations.iter().any(|l| l.contains(ZHUZI_STATE)) {
-        next.locations.push(ZHUZI_STATE.to_string());
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
+    if !state.locations.iter().any(|l| l.contains(ZHUZI_STATE)) {
+        state.locations.push(ZHUZI_STATE.to_string());
     }
-    if !next.locations.iter().any(|l| l.contains(QILIN_MOUNTAIN)) {
-        next.locations.push(QILIN_MOUNTAIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(QILIN_MOUNTAIN)) {
+        state.locations.push(QILIN_MOUNTAIN.to_string());
     }
 
-    next.knowledge
+    state
+        .knowledge
         .push("行者夜製烏金丹，國王服之病癒".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push("國王道出金聖宮娘娘被賽太歲攝去之事".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push("賽太歲先鋒索女，被行者折槍擊敗".to_string());
 
     let _wukong = CharacterId::SUN_WUKONG;
@@ -45,5 +48,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _bajie = CharacterId::ZHU_BAJIE;
     let _bell = ZIJIN_BELL;
     let _sai = SAITAI_SUI;
-    next.tribulations.push(TribulationId::of(58));
+    state.tribulations.push(TribulationId::of(58));
 }

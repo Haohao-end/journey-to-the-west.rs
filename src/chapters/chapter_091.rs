@@ -42,26 +42,26 @@ const PIDUST_KING: &str = "辟塵大王";
 const FOUR_VALUE_MINISTERS: &str = "四值功曹";
 
 /// 播放第九一回：金平府元夜觀燈，唐僧被攝玄英洞。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 91);
 
     // 金平府——天竺國外郡，元夜觀燈之處。
     for place in [JINPING_PREFECTURE, CIYUN_TEMPLE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 金燈三盞——金燈橋上，燈油乃酥合香油，三缸共一千五百斤，
     // 費銀五萬餘兩，二百四十家燈油大戶年年供獻，民不堪命。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}上元節陳設{}，三盞金燈每缸五百斤，油價昂累民，府縣差徭之弊由此而起",
         JINPING_PREFECTURE, GHEE_LANTERN_OIL
     ));
 
     // 唐僧被攝——正月十五，唐僧在金燈橋上禮拜「佛像」，被妖風攝去
     // 玄英洞，此即第 76 難「玄英洞受苦」之起因。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}趁夜風起，將{}攝入{}，三怪欲割其肉煎油食用",
         JINPING_PREFECTURE,
         CharacterId::TANG_SANZANG.as_u32(),
@@ -69,7 +69,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 四值功曹傳報——唐僧貪歡失覺，功曹隱像化形，傳言青龍山玄英洞三怪。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}傳報：{}有山曰{}，洞曰{}，三怪名{}、{}、{}，犀牛成精，假變佛像騙油",
         FOUR_VALUE_MINISTERS,
         JINPING_PREFECTURE,
@@ -82,7 +82,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 行者獨戰三怪——單棒迎敵，斗經百五十合勝負未分，日暮眾妖圍垓，
     // 行者敗回，八戒、沙僧急欲同往。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}獨戰{}、{}、{}三怪，斗經百五十合不分勝負，日暮敗回{}，八戒沙僧急欲同往解救",
         CharacterId::SUN_WUKONG,
         PIHAN_KING,

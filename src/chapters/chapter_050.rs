@@ -24,26 +24,30 @@ const DIAMOND_SNARE: &str = "金刚镯";
 const FAIR_MANSION: &str = "仙莊";
 
 /// 播放第五〇回：情亂性從因愛慾，神昏心動遇魔頭。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 金山遇魔——唐僧墮入愛慾，出圈遭擒。
     for place in [GOLDEN_MOUNTAIN, JINDOU_DONG, FAIR_MANSION].iter() {
-        next.record_location(place);
+        state.record_location(place);
     }
 
     // 行者畫圈——鐵棒畫地，護持師徒。
-    next.knowledge
+    state
+        .knowledge
         .push("行者以鐵棒畫圈，護持唐僧八戒沙僧".to_string());
 
     // 唐僧出圈——墮入愛慾，竊取妖怪背心。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧出圈，入妖怪仙莊，竊納錦背心".to_string());
 
     // 唐僧、八戒、沙僧皆被擒——入金兜洞。
-    next.knowledge
+    state
+        .knowledge
         .push("三眾皆被独角兕大王擒入金兜洞".to_string());
 
     // 金箍棒被收——金刚镯套去金箍棒。
-    next.knowledge
+    state
+        .knowledge
         .push("行者獨戰群妖，金箍棒被金刚镯套去".to_string());
-    next.tribulations.push(TribulationId::of(46));
+    state.tribulations.push(TribulationId::of(46));
 }

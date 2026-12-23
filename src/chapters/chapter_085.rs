@@ -27,28 +27,28 @@ const PLUM_BLOSSOM_TRAP: &str = "分瓣梅花計";
 const HOLLOW_PITCHFORK: &str = "空心鈀";
 
 /// 播放第八五回：心猿妒木母，魔主計吞禪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 隱霧山、折嶽連環洞。
     for place in [YNW_MOUNTAIN, ZHEUE_CAVER].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 豹子精以分瓣梅花計——三眾被調開，唐僧被撾去。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}使出{}，調開{}、{}、{}三人；於半空中以拿雲手撾走唐僧",
         LEOPARD_DEMON, PLUM_BLOSSOM_TRAP, "心猿", "木母", "沙僧"
     ));
 
     // 八戒初戰遇挫，行者冷眼旁觀，心猿妒木母之意隱現。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}逞能先戰，中{}計，被調開；{}冷眼旁觀，後乃出手",
         "木母", PLUM_BLOSSOM_TRAP, "心猿"
     ));
 
     // 唐僧被擄，禪心遭劫——命將受蒸。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}把唐僧擄回{}，命小妖燒火準備蒸齋",
         LEOPARD_DEMON, ZHEUE_CAVER
     ));
@@ -58,5 +58,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧被困，三眾失散——救援將在第八六回展開。
     let _tang = Character::tang_sanzang();
     let _ = _tang;
-    next.tribulations.push(TribulationId::of(78));
+    state.tribulations.push(TribulationId::of(78));
 }

@@ -27,35 +27,36 @@ const TWO_FEMAL_DEMONS: &str = "二女怪";
 const FLOWER_SHOE_DEMON: &str = "花鞋女怪";
 
 /// 播放第八二回：姹女求陽，元神護道。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 陷空山、無底洞——姹女求陽之地。
     for place in [XIANKONG_MOUNTAIN, WUDI_CAVE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 八戒變化、套話——得知女怪要唐僧成親，真陽喪則墮輪迴。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "八戒變黑胖和尚，套出{}之言：{}攝唐僧於{}，設素筵，欲與成親，求陽長生",
         TWO_FEMAL_DEMONS, FLOWER_SHOE_DEMON, WUDI_CAVE
     ));
-    next.knowledge
+    state
+        .knowledge
         .push(format!("唐僧立志：真陽一喪，身墮輪迴；金蟬再世，不改西行"));
 
     // 行者潛入、螫蜂打筵——姹女求陽被護道元神所破。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "行者變蒼蠅潛入，繼而化螫蜂打翻筵席；{}執意不從，元神護道",
         FLOWER_SHOE_DEMON
     ));
 
     // 行者變紅桃，被妖精吞入腹中——腹中高呼，姹女駭懼。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "行者復化紅桃，{}不察，吞桃之際悟空已入其腹",
         FLOWER_SHOE_DEMON
     ));
 
     // 唐僧堅守元陽，元神護道。
-    next.tribulations.push(TribulationId::of(73));
-    next.tribulations.push(TribulationId::of(74));
+    state.tribulations.push(TribulationId::of(73));
+    state.tribulations.push(TribulationId::of(74));
 }

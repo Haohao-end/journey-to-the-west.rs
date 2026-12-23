@@ -57,42 +57,50 @@ const EMPRESS: &str = "正宮娘娘";
 const NINE_TURN_SOUL_PILL: &str = "九轉還魂丹";
 
 /// 播放第三八回：嬰兒問母知邪正，金木參玄見假真。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 太子問母——太子夜半潛入宮中，親問正宮娘娘三年之事。
-    next.knowledge
+    state
+        .knowledge
         .push("太子夜半潛入宮中，親問正宮娘娘三年之事".to_string());
 
     // 娘娘淚下——道出三年之前溫又暖、三年之後冷如冰。
-    next.knowledge
+    state
+        .knowledge
         .push("正宮娘娘淚下，道出三年冷暖之隱情".to_string());
 
     // 白玉珪認真——太子取出國王遺表白玉珪，娘娘認得，淚如雨下。
-    next.knowledge
+    state
+        .knowledge
         .push("太子取出白玉珪，娘娘認得是國王當年所執，知父王遇害".to_string());
 
     // 行者使法聚獸——山神、土地招聚走獸飛禽，捻就筋，置於四十里路。
-    next.knowledge
+    state
+        .knowledge
         .push("行者使山神、土地招聚走獸飛禽，捻就筋置於四十里路".to_string());
 
     // 太子持以為賀——太子持獸筋歸，與行者定計，夜半潛入王城。
-    next.knowledge
+    state
+        .knowledge
         .push("太子持筋歸，行者與八戒夜半潛入王城".to_string());
 
     // 掘井撈屍——御花園八角琉璃井，捞出國王屍首，八戒背歸寺。
-    next.knowledge
+    state
+        .knowledge
         .push("行者、八戒掘開八角琉璃井，捞出國王屍首，八戒背歸寺".to_string());
 
     // 唐僧慘悼——唐僧見國王屍首，慘然傷悼，哭出眼淚。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧見國王屍首，慘然傷悼，淚如雨下".to_string());
 
     // 行者許醫——行者言陽世即能醫活，唐僧念緊箍咒，行者苦求許諾。
-    next.knowledge
+    state
+        .knowledge
         .push("行者許以陽世醫活國王，唐僧念緊箍咒，行者苦求".to_string());
 
     // 寶林寺路過。
-    if !next.locations.iter().any(|l| l.contains(BAOLIN_TEMPLE)) {
-        next.locations.push(BAOLIN_TEMPLE.to_string());
+    if !state.locations.iter().any(|l| l.contains(BAOLIN_TEMPLE)) {
+        state.locations.push(BAOLIN_TEMPLE.to_string());
     }
 
     // 劫難簿：黑河沉沒（第 32 難）、搬運車遲（第 33 難）。
@@ -101,5 +109,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(32));
+    state.tribulations.push(TribulationId::of(32));
 }

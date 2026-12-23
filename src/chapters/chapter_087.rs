@@ -38,46 +38,47 @@ const FOUR_THUNDER_GENERALS: &str = "鄧辛張陶四將";
 const LIGHTNING_LADIES: &str = "閃電娘子";
 
 /// 播放第八七回：鳳仙郡冒天止雨，孫大圣勸善施霖。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 鳳仙郡三年不雨。
-    if !next
+    if !state
         .locations
         .iter()
         .any(|l| l.contains(FENGXIAN_COMMANDERY))
     {
-        next.locations.push(FENGXIAN_COMMANDERY.to_string());
+        state.locations.push(FENGXIAN_COMMANDERY.to_string());
     }
 
     // 郡侯榜文求雨——行者慨然應諾。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}郡侯榜文招賢，求法師祈雨；{}慨然應諾，喚{}至郡",
         FENGXIAN_COMMANDERY, "孫大圣", EAST_DRAGON_KING
     ));
 
     // 玉帝所立三事——米山、面山、黃金大鎖。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "玉帝立{}、{}、{}三事：雞啄米盡、犬舔面盡、燈燎鎖梃，方該下雨",
         RICE_MOUNTAIN, NOODLE_MOUNTAIN, GOLDEN_LOCK
     ));
 
     // 四天師傳語——一念善慈，天必從之。
-    next.knowledge
+    state
+        .knowledge
         .push("四天師傳語：一念善慈，驚動上天，米面山即倒，鎖梃即斷".to_string());
 
     // 郡侯歸善——啟建道場，滿城念佛。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}叩頭懺悔，召僧道啟建道場；滿城百姓念佛，善聲盈耳",
         FENGXIAN_COMMANDERY
     ));
 
     // 天尊遣四將——甘雨三尺零四十二點。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "天尊遣{}率{}下降，聲雷掣電，甘雨三尺零四十二點",
         FOUR_THUNDER_GENERALS, LIGHTNING_LADIES
     ));
 
     // 甘霖普濟寺——郡侯為唐僧留名建寺。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "郡侯建{}，留唐僧名號；五風十雨，民安樂",
         GANLIN_TEMPLE
     ));
@@ -87,5 +88,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧坐鎮，佛門加被。
     let _tang = Character::tang_sanzang();
     let _ = _tang;
-    next.tribulations.push(TribulationId::of(80));
+    state.tribulations.push(TribulationId::of(80));
 }

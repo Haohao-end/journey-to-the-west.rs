@@ -34,39 +34,40 @@ const HALF_GUANYIN: &str = "半截觀音";
 const DIYONG_LADY: &str = "地涌夫人";
 
 /// 播放第八三回：心猿識得丹頭，姹女還歸本性。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 陷空山、無底洞。
     for place in [XIANKONG_MOUNTAIN, WUDI_CAVE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 女怪中途反悔，復攝唐僧而去——行者尋至牌位，識得丹頭。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}途中反悔，復攝唐僧與行囊白馬而去；行者執牌位告御狀",
         RAT_DEMON
     ));
 
     // 哪吒以劍架刀，天王不認女——真相大白。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}以劍架刀；{}道破{}本相：昔偷如來香花寶燭，拜{}為義父",
         NEZHA, TIAN_WANG, RAT_DEMON, TIAN_WANG
     ));
 
     // 金鼻白毛老鼠精還歸本性。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}曾拜{}、{}，改名{}、{}；今天王點兵，歸正本性",
         RAT_DEMON, TIAN_WANG, NEZHA, HALF_GUANYIN, DIYONG_LADY
     ));
 
     // 唐僧得救，行囊白馬俱還——一應一合，僧寶團圓。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧復還三眾，行囊白馬俱完".to_string());
 
     // 劫難簿——無底洞遭困（第六十九難）至此畫句。
 
     // 李天王、哪吒太子降妖——天上神將登場。
     let _ = crate::world::CharacterId::TIANZUN; // 天尊之位，代指天上降妖之力
-    next.tribulations.push(TribulationId::of(75));
+    state.tribulations.push(TribulationId::of(75));
 }

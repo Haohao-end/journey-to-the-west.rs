@@ -47,34 +47,40 @@ const PRINCE: &str = "太子";
 const LI_DI_HUO: &str = "立帝貨";
 
 /// 播放第三七回：鬼王夜謁唐三藏，悟空神化引嬰兒。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 鬼王夜謁——烏雞國王鬼魂乘夜遊神風，夜訪寶林寺唐僧。
-    next.knowledge
+    state
+        .knowledge
         .push("烏雞國王鬼魂乘夜遊神風，夜訪寶林寺唐僧".to_string());
 
     // 鬼王訴冤——五年前荒旱，鍾南山全真呼風喚雨、點石成金。
-    next.knowledge
+    state
+        .knowledge
         .push("鬼王訴冤：全真呼風喚雨、點石成金，篡其王位".to_string());
 
     // 八角琉璃井——國王被推落井中，屍首被井龍王以定顏珠定住。
-    next.knowledge
+    state
+        .knowledge
         .push("國王被推落八角琉璃井，井龍王以定顏珠定其屍首".to_string());
 
     // 白玉珪作記——國王留白玉珪，囑唐僧傳與太子。
-    next.knowledge
+    state
+        .knowledge
         .push("國王留白玉珪，囑唐僧傳與太子作記".to_string());
 
     // 行者神化——變二寸小和尚入紅金漆匣，由太子捧進寺中。
-    next.knowledge
+    state
+        .knowledge
         .push("行者變二寸小和尚入紅金漆匣，太子捧匣進寺".to_string());
 
     // 立帝貨——行者以「立帝貨」顯化，知太子父母之恩。
-    next.knowledge
+    state
+        .knowledge
         .push("行者以立帝貨顯化，知太子父母之恩".to_string());
 
     // 寶林寺路過。
-    if !next.locations.iter().any(|l| l.contains(BAOLIN_TEMPLE)) {
-        next.locations.push(BAOLIN_TEMPLE.to_string());
+    if !state.locations.iter().any(|l| l.contains(BAOLIN_TEMPLE)) {
+        state.locations.push(BAOLIN_TEMPLE.to_string());
     }
 
     // 劫難簿：請聖降妖（第 31 難）、黑河沉沒（第 32 難）。
@@ -83,5 +89,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(31));
+    state.tribulations.push(TribulationId::of(31));
 }

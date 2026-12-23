@@ -44,24 +44,24 @@ const NINE_TOOTH_RAKE: &str = "九齒釘鈀";
 const WHITE_BONE_DEMON: &str = "白骨夫人";
 
 /// 播放第二九回：脫難江流來國土，承恩八戒轉山林。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 波月洞——碗子山寶塔下，黃袍怪巢穴。
     for place in [BOTE_DONG, WANZI_MOUNTAIN, BOXIANG_GUO].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 公主捎書——百花羞憐憫唐僧，假意應承，令其往西方捎書；唐僧得
     // 脫，公主以書付之。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}憐憫{}，假意應承黃袍怪，令其往西方捎書；{}得脫，公主以書付之",
         BAOHUA_XIU, "唐僧", "唐僧"
     ));
 
     // 八戒沙僧尋師父——至波月洞，見洞門閉，白玉石板上鐫「碗子山
     // 波月洞」六字，知是妖精巢穴。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}、{}至{}，見洞門閉，白玉石板上鐫「{}波月洞」六字，知是妖精巢穴",
         Character::zhu_bajie().name,
         Character::sha_wujing().name,
@@ -71,7 +71,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 黃袍怪出迎——八戒謊稱師父在家，黃袍怪遂釋唐僧，命往西方；
     // 八戒、沙僧鼠竊逃回。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}出迎，八戒謊稱師父在家，{}遂釋{}，命往西方；{}、{}鼠竊逃回",
         HUANG_PAOGUAI,
         HUANG_PAOGUAI,
@@ -82,14 +82,14 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 寶象國朝見——唐僧朝見國王，獻公主家書。國王讀書大哭，文武
     // 百官莫不哀念。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}朝見{}國王，獻公主家書；國王讀書大哭，文武百官莫不哀念",
         "唐僧", BOXIANG_GUO
     ));
 
     // 八戒賣弄變化——國王問誰能降妖，八戒自稱會降妖，殿前賣弄
     // 三十六般變化，變大如开路神，又拱青天窟窿。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}自稱會降妖，殿前賣弄三十六般變化，變大如开路神，又拱青天\
         窟窿，國王賜御酒",
         Character::zhu_bajie().name
@@ -97,7 +97,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 八戒築門——九齒釘鈀一築裂石門，黃袍怪出戰，八戒漸漸不濟，藉
     // 口出恭溜入蒿草叢臥倒不發，沙僧被擒，四馬攢蹄綑住。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}以{}築裂石門，黃袍怪出戰，{}漸漸不濟，藉口出恭溜入蒿草叢\
         臥倒不發，{}被擒，四馬攢蹄綑住",
         Character::zhu_bajie().name,
@@ -112,6 +112,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
-    next.tribulations.push(TribulationId::of(21));
-    next.tribulations.push(TribulationId::of(22));
+    state.tribulations.push(TribulationId::of(21));
+    state.tribulations.push(TribulationId::of(22));
 }

@@ -39,34 +39,34 @@ const ZHENHAI_TEMPLE: &str = "鎮海禪林寺";
 const LAMA_MONK: &str = "喇嘛僧";
 
 /// 播放第八〇回：女育阳求配偶，心猿护主识妖邪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 80);
 
     // 过黑松林——唐僧心怯，行者劈路而入。
-    if !next.locations.iter().any(|l| l.contains(HEI_SONG_LIN)) {
-        next.locations.push(HEI_SONG_LIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(HEI_SONG_LIN)) {
+        state.locations.push(HEI_SONG_LIN.to_string());
     }
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "唐僧师徒过{}，浓阴匝地，日月无光；唐僧心怯，行者持棒开路",
         HEI_SONG_LIN
     ));
 
     // 女怪求救——被强人绑于树上，上半截葛藤缚住，下半截埋土，
     // 绝食五日。唐僧慈悲，教八戒解缚。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}中女怪求救：{}绑树，绝食五日；唐僧慈悲，教八戒解缚",
         HEI_SONG_LIN, "女怪"
     ));
 
     // 行者识破——翻觔斗回来揪住八戒，道破那女子是妖精，专骗出
     // 家人，骗食人肉。唐僧反斥行者多事。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "行者翻觔斗回来，揪住八戒，道破{}是{}，专骗出家人",
         "女怪", "妖精"
     ));
 
     // 女怪随队——八戒不肯驮，唐僧与她同路缓行，八戒牵马。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "女怪扭捏作态要随西行；八戒不肯驮，唐僧与{}同路缓行，\
         八戒牵马，沙僧挑担",
         "女怪"
@@ -74,17 +74,17 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 至镇海禅林寺——寺前荒废是贼寇安歇，后寺方是真修之所，
     // 寺中喇嘛僧出言无状，伸手捻脚摸鼻。
-    if !next.locations.iter().any(|l| l.contains(ZHENHAI_TEMPLE)) {
-        next.locations.push(ZHENHAI_TEMPLE.to_string());
+    if !state.locations.iter().any(|l| l.contains(ZHENHAI_TEMPLE)) {
+        state.locations.push(ZHENHAI_TEMPLE.to_string());
     }
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "至{}，寺前廊房荒废，钟鼓倾颓，是贼寇安歇；后寺方是真修\
         之所，寺中{}出言无状",
         ZHENHAI_TEMPLE, LAMA_MONK
     ));
 
     // 唐僧安歇——次日早早上路，莫惹祸端。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "唐僧教徒弟们明日早早上路，莫在{}惹祸",
         ZHENHAI_TEMPLE
     ));
@@ -93,5 +93,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
-    next.tribulations.push(TribulationId::of(71));
+    state.tribulations.push(TribulationId::of(71));
 }

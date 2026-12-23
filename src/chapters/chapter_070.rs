@@ -29,21 +29,23 @@ const GOLDEN_CONSORT: &str = "金聖宮娘娘";
 const YOU_LAI_YOU_QU: &str = "有來有去";
 
 /// 播放第七〇回：妖魔寶放煙沙火，悟空計盜紫金鈴。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
-    if !next.locations.iter().any(|l| l.contains(QILIN_MOUNTAIN)) {
-        next.locations.push(QILIN_MOUNTAIN.to_string());
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
+    if !state.locations.iter().any(|l| l.contains(QILIN_MOUNTAIN)) {
+        state.locations.push(QILIN_MOUNTAIN.to_string());
     }
 
-    next.knowledge
+    state
+        .knowledge
         .push("行者變作有來有去模樣，潛入獬豸洞".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push("行者以黃金寶串取得金聖宮娘娘信任".to_string());
-    next.knowledge.push("行者盜得紫金鈴，脫身而出".to_string());
+    state.knowledge.push("行者盜得紫金鈴，脫身而出".to_string());
 
     let _wukong = CharacterId::SUN_WUKONG;
     let _bell = ZIJIN_BELL;
     let _bracelet = GOLDEN_BRACELET;
     let _consort = GOLDEN_CONSORT;
     let _sai = SAITAI_SUI;
-    next.tribulations.push(TribulationId::of(59));
+    state.tribulations.push(TribulationId::of(59));
 }

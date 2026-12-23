@@ -93,7 +93,7 @@ const SPIRIT_HEAVEN_HALL: &str = "靈霄寶殿";
 const BEHEAD_PLATFORM: &str = "斬妖臺";
 
 /// 播放第七回：八卦爐中逃大聖，五行山下定心猿。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 猴王——此時為齊天大聖，被眾天兵押赴斬妖臺。
     let _monkey = sun_wukong();
     let _great_sage = "齊天大聖";
@@ -110,11 +110,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 傷。不若與老道領去，放在八卦爐中，以文武火鍛煉，煉出我的
     // 丹來，他身自為灰燼矣。」玉帝聞言，即教六丁、六甲將他解
     // 下，付與老君。
-    next.knowledge.push(BEHEAD_PLATFORM.to_string());
-    next.knowledge.push(LAOZI.to_string());
-    next.knowledge.push(DIAMOND_BODY.to_string());
-    next.knowledge.push(SAMADHI_FIRE.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(BEHEAD_PLATFORM.to_string());
+    state.knowledge.push(LAOZI.to_string());
+    state.knowledge.push(DIAMOND_BODY.to_string());
+    state.knowledge.push(SAMADHI_FIRE.to_string());
+    state.knowledge.push(format!(
         "猴王押赴斬妖臺，刀砍斧剁、雷打火燒俱不能傷，老君奏言將其付與八卦爐鍛煉"
     ));
 
@@ -125,11 +125,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 位下。巽乃風也，有風則無火。只是風攪得煙來，把一雙眼火
     // 熏紅了，弄做個老害病眼，故喚作「火眼金睛」。真個光陰速
     // 迅，不覺七七四十九日，老君的火候俱全。
-    next.knowledge.push(EIGHT_TRIGRAM_FURNACE.to_string());
-    next.knowledge.push(LANTERN_PALACE.to_string());
-    next.knowledge.push(XUN_PALACE.to_string());
-    next.knowledge.push(FIERY_EYES.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(EIGHT_TRIGRAM_FURNACE.to_string());
+    state.knowledge.push(LANTERN_PALACE.to_string());
+    state.knowledge.push(XUN_PALACE.to_string());
+    state.knowledge.push(FIERY_EYES.to_string());
+    state.knowledge.push(format!(
         "猴王被推入八卦爐，鑽藏巽宮位下，風火交攻四十九日，煉就火眼金睛"
     ));
 
@@ -142,8 +142,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 走了。即去耳中掣出如意棒，迎風幌一幌，碗來粗細，依然拿在
     // 手中，不分好歹，卻又大亂天宮，打得那九曜星閉門閉戶，四
     // 天王無影無形。
-    next.knowledge.push(RUYI_JIN_GU_BANG.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(RUYI_JIN_GU_BANG.to_string());
+    state.knowledge.push(format!(
         "猴王蹬倒八卦爐跳出丹爐，掣出如意金箍棒，打得九曜星閉門、四天王無影無形"
     ));
 
@@ -153,10 +153,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 切莫猖狂。」這大聖不由分說，舉棒就打；那靈官鞭起相迎。
     // 兩個在靈霄殿前廝渾一處，好殺：赤膽忠良名譽大，欺天誑上
     // 聲名壞。一低一好幸相持，豪傑英雄同賭賽。
-    next.knowledge.push(WANG_LINGGUAN.to_string());
-    next.knowledge.push(YOU_SHENG_ZHENJUN.to_string());
-    next.knowledge.push(SPIRIT_HEAVEN_HALL.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(WANG_LINGGUAN.to_string());
+    state.knowledge.push(YOU_SHENG_ZHENJUN.to_string());
+    state.knowledge.push(SPIRIT_HEAVEN_HALL.to_string());
+    state.knowledge.push(format!(
         "猴王打到通明殿裏、靈霄殿外，王靈官執殿擋住，二人廝渾一處"
     ));
 
@@ -167,8 +167,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 來的甚緊，他即搖身一變：變做三頭六臂；把如意棒幌一幌，
     // 變作三條；六隻手使開三條棒，好便似紡車兒一般，滴流流，
     // 在那垓心裏飛舞。眾雷神莫能相近。
-    next.knowledge.push(THIRTY_SIX_THUNDER_GENERALS.to_string());
-    next.knowledge.push(format!(
+    state
+        .knowledge
+        .push(THIRTY_SIX_THUNDER_GENERALS.to_string());
+    state.knowledge.push(format!(
         "三十六員雷將圍困垓心，猴王變三頭六臂，使如意棒三條，如紡車飛舞，眾雷神莫能相近"
     ));
 
@@ -177,7 +179,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 得了旨，徑到靈山勝境雷音寶剎之前，對四金剛、八菩薩禮
     // 畢，即煩轉達。眾神隨至寶蓮臺下啟知，如來召請。二聖禮佛
     // 三匝，侍立臺下。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("玉帝傳旨著遊奕靈官同翊聖真君上西方靈山請如來降伏"));
 
     // ---------- 如來降伏 ----------
@@ -194,9 +197,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 殿外。被佑聖真君的佐使王靈官擋住苦戰，又調三十六員雷將
     // 把他困在垓心，終不能相近。事在緊急，因此玉帝特請如來救
     // 駕。」
-    next.knowledge.push(RULAI.to_string());
-    next.knowledge.push(SHAKYAMUNI.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(RULAI.to_string());
+    state.knowledge.push(SHAKYAMUNI.to_string());
+    state.knowledge.push(format!(
         "二聖启奏如來：猴王石卵化生，封弼馬溫嫌小反天，封齊天大聖有官無祿，偷桃、偷酒、偷丹，十萬天兵不能收伏，二郎真君用金剛琢打中方擒，刀砍斧剁火燒雷打俱不能傷，四十九日八卦爐中又跳出大亂天宮"
     ));
 
@@ -209,9 +212,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 止住刀兵問我？」如來笑道：「我是西方極樂世界釋迦牟尼尊
     // 者。南無阿彌陀佛！今聞你猖狂村野，屢反天宮，不知是何方
     // 生長，何年得道，為何這等暴橫？」
-    next.knowledge.push(ANA_NIZU.to_string());
-    next.knowledge.push(KASAYA_NIZU.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(ANA_NIZU.to_string());
+    state.knowledge.push(KASAYA_NIZU.to_string());
+    state.knowledge.push(format!(
         "如來佛祖傳法旨止息干戈，阿儺、迦葉尊者相隨，親自降臨靈霄門外"
     ));
 
@@ -225,7 +228,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 道？你那個初世為人的畜生，如何出此大言？不當人子，不當
     // 人子，折了你的壽算。趁早皈依，切莫胡說。但恐遭了毒手，
     // 性命頃刻而休，可惜了你的本來面目。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王自陳花果山中一老猿，煉就長生變化、駕筋斗雲，欲奪靈霄寶殿；如來笑其欺心奪位，苦歷一千七百五十劫"
     ));
 
@@ -238,7 +241,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 賽：你若有本事，一觔斗打出我這右手掌中，算你贏，再不用
     // 動刀兵，苦爭戰，就請玉帝到西方居住，把天宮讓你；若不
     // 能打出手掌，你還下界為妖，再修幾劫，卻來爭吵。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王自恃七十二般變化、筋斗雲十萬八千里，如來提出賭賽：一筋斗打出如來右手掌中算贏"
     ));
 
@@ -257,7 +260,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 卻在第一根柱子根下撒了一泡猴尿。翻轉觔斗雲，徑回本處，
     // 站在如來掌內道：「我已去，今來了。你教玉帝讓天宮與
     // 我。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王認如來手掌方圓不滿一尺，一筋斗躍出，見五根肉紅柱子撐天，遂留字「齊天大聖，到此一遊」于柱上"
     ));
 
@@ -273,8 +276,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 王推出西天門外，將五指化作金、木、水、火、土五座聯山，
     // 喚名「五行山」，輕輕的把他壓住。眾雷神與阿儺、迦葉一個
     // 個合掌稱揚道：「善哉，善哉！」
-    next.knowledge.push(FIVE_ELEMENTS_MOUNTAIN.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(FIVE_ELEMENTS_MOUNTAIN.to_string());
+    state.knowledge.push(format!(
         "猴王低頭見如來中指上原書「齊天大聖，到此一遊」，如來翻掌一撲，五指化作五行山將其壓住"
     ));
 
@@ -286,7 +289,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 謝曰：「多蒙大法收殄妖邪，望如來少停一日，請諸仙做一會
     // 筵奉謝。」如來不敢違悖，即合掌謝道：「老僧承大天尊宣命
     // 來此，有何法力？還是天尊與眾神洪福。敢勞致謝？」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "如來殄滅妖猴，玉帝駕至靈霄寶殿設宴奉謝，立安天大會"
     ));
 
@@ -295,8 +298,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 又命四大天師、九天仙女，大開玉京金闕、太玄寶宮、洞陽玉
     // 館，請如來高座七寶靈臺，調設各班坐位，安排龍肝鳳髓，玉
     // 液蟠桃。
-    next.knowledge.push(AN_TIAN_DA_HUI.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(AN_TIAN_DA_HUI.to_string());
+    state.knowledge.push(format!(
         "玉帝傳旨，雷部眾神分頭請三清四御五老六司七元八極九曜十都千真萬聖赴會，大開玉京金闕、太玄寶宮、洞陽玉館，設安天大會"
     ));
 
@@ -309,7 +312,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 會。」各仙老異口同聲，俱道：「好個「安天大會」！好個
     // 「安天大會」！」言訖，各坐座位，走斝傳觴，簪花鼓瑟，果
     // 好會也。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "諸仙捧明珠異寶、壽果奇花，向如來拜獻，共立「安天大會」之名"
     ));
 
@@ -318,14 +321,15 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 仙眾佛俱成功。今蒙如來大法鍊鎖頑猴，喜慶「安天大會」，
     // 無物可謝，今是我淨手親摘大株蟠桃數顆奉獻。」真個是：半
     // 紅半綠噴甘香，艷麗仙根萬載長。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("王母娘娘率仙子仙娥献大株蟠桃，慶安天大會成功"));
 
     // 佛祖合掌向王母謝訖。王母又著仙姬、仙子歌舞。滿會群仙又
     // 皆賞讚。正是：縹緲天香滿座，繽紛仙蕊仙花。玉京金闕大榮
     // 華。異品奇珍無價。對對與天齊壽，雙雙萬劫增加。桑田滄
     // 海任更差。他自無驚無訝。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "群仙歌舞滿座，縹緲天香，桑田滄海任更差，妖猴之事無驚無訝"
     ));
 
@@ -339,7 +343,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 率宮鍛煉，以為必致平安，不期他又反出。幸如來善伏此怪，
     // 設宴奉謝，故此聞風而來。更無他物可獻，特具紫芝瑤草、
     // 碧藕金丹奉上。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "壽星捧靈芝、紫芝瑤草、碧藕金丹，至靈霄寶殿謝如來降伏妖猴"
     ));
 
@@ -348,7 +352,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 猴。無物可以表敬，特具交梨二顆、火棗數枚奉獻。」如來
     // 又稱謝了，叫阿儺、迦葉將各所獻之物，一一收起，方向玉帝
     // 前謝宴。眾各酩酊。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "赤腳大仙奉交梨二顆、火棗數枚，獻如來謝恩；阿儺、迦葉收獻，眾仙酩酊"
     ));
 
@@ -358,8 +362,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 拿出天門，到那五行山頂上，緊緊的貼在一塊四方石上，那座
     // 山即生根合縫。可運用呼吸之氣，手兒爬出，可以搖掙搖掙。
     // 阿儺回報道：「已將帖子貼了。」
-    next.knowledge.push(SIX_SYLLABLE_MANTRA.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(SIX_SYLLABLE_MANTRA.to_string());
+    state.knowledge.push(format!(
         "巡視靈官報猴王伸出頭來，如來取出六字真言帖，阿儺尊者贴于五行山頂，山即生根合縫"
     ));
 
@@ -370,9 +374,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 天宮，卻被如來伏手降。渴飲溶銅捱歲月，饑餐鐵彈度時光。
     // 天災苦困遭磨折，人事淒涼喜命長。若得英雄重展掙，他年
     // 奉佛上西方。畢竟不知向後何年何月方滿災殃，且聽下回分解。
-    next.knowledge.push(IRON_PILL.to_string());
-    next.knowledge.push(MOLTEN_COPPER.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(IRON_PILL.to_string());
+    state.knowledge.push(MOLTEN_COPPER.to_string());
+    state.knowledge.push(format!(
         "如來召土地神祗與五方揭諦監押五行山，飢食鐵丸、渴飲溶銅，待災愆滿日自有人救他"
     ));
 }

@@ -126,7 +126,7 @@ const GUANGJIANG_PORT_2: &str = "灌江口";
 const HEAVENLY_NET: &str = "天羅地網";
 
 /// 播放第六回：觀音赴會問原因，小聖施威降大聖。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 觀音菩薩——大慈大悲救苦救難靈感觀世音。
     let _guanyin = CharacterId::GUANYIN;
     // 玉帝——天庭之主（以 ID 指認）。
@@ -142,12 +142,12 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 赤腳大仙等眾俱在此，迎著菩薩，即道玉帝煩惱，調遣天兵，擒
     // 怪未回等因。菩薩道：「我要見見玉帝，煩為轉奏。」天師丘弘
     // 濟即入靈霄寶殿，啟知宣入。
-    next.knowledge.push(GUANYIN.to_string());
-    next.knowledge.push(PU_TUO_LUO_GA_SHAN.to_string());
-    next.knowledge.push(SOUTH_SEA.to_string());
-    next.knowledge.push(TONGMING_HALL.to_string());
-    next.knowledge.push(SPIRIT_HEAVEN_HALL.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(GUANYIN.to_string());
+    state.knowledge.push(PU_TUO_LUO_GA_SHAN.to_string());
+    state.knowledge.push(SOUTH_SEA.to_string());
+    state.knowledge.push(TONGMING_HALL.to_string());
+    state.knowledge.push(SPIRIT_HEAVEN_HALL.to_string());
+    state.knowledge.push(format!(
         "觀音菩薩赴蟠桃勝會，見席面殘亂，引眾仙謁見玉帝，備述妖猴作亂之由"
     ));
 
@@ -164,17 +164,17 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 老君仙丹，又偷御酒若干，去與本山眾猴享樂。朕心為此煩惱，
     // 故調十萬天兵，天羅地網收伏。這一日不見回報，不知勝負如
     // 何。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "玉帝備述猴王石卵化生、目運金光、降龍伏虎、削死籍，封弼馬溫嫌小反天，封齊天大聖有官無祿，偷桃、偷酒、偷丹，攪亂天宮"
     ));
 
     // 菩薩聞言，即命惠岸行者道：「你可快下天宮，到花果山，打探
     // 軍情如何。如遇相敵，可就相助一功，務必的實回話。」惠岸行
     // 者整整衣裙，執一條鐵棍，駕雲離闕，徑至山前。
-    next.knowledge.push(HUI_AN_XING_ZHE.to_string());
-    next.knowledge.push(MU_CHA.to_string());
-    next.knowledge.push(LI_SECOND_PRINCE.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(HUI_AN_XING_ZHE.to_string());
+    state.knowledge.push(MU_CHA.to_string());
+    state.knowledge.push(LI_SECOND_PRINCE.to_string());
+    state.knowledge.push(format!(
         "觀音菩薩命惠岸行者木叉下界打探軍情，如遇相敵可相助一功"
     ));
 
@@ -183,8 +183,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 吒——南海觀音大徒弟惠岸，特來打探軍情。」那營裏五岳神兵，
     // 即傳入轅門之內。早有虛日鼠、昴日雞、星日馬、房日兔，將言
     // 傳到中軍帳下。李天王發下令旗，教開天羅地網，放他進來。
-    next.knowledge.push(HEAVENLY_NET.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(HEAVENLY_NET.to_string());
+    state.knowledge.push(format!(
         "惠岸行者至天羅地網前，五岳神兵傳報入轅門，與李天王相見"
     ));
 
@@ -195,7 +195,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 俱敗走而回。後我等親自提兵，那廝也排開陣勢。我等十萬天
     // 兵，與他混戰至晚，他使個分身法戰退。及收兵查勘時，止捉得
     // 些狼蟲虎豹之類，不曾捉得他半個妖猴。今日還未出戰。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "李天王述九曜星挑戰俱敗，十萬天兵混戰至晚，猴王使分身法戰退，未能捉得半個妖猴"
     ));
 
@@ -204,7 +204,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 薩吩咐，下來打探消息，就說若遇戰時，可助一功。今不才願
     // 往，看他怎麼個大聖。」天王道：「孩兒，你隨菩薩修行這幾
     // 年，想必也有些神通，切須在意。」
-    next.knowledge
+    state
+        .knowledge
         .push(format!("猴王引群猴在營門外叫戰，惠岸行者願往挑戰"));
 
     // 好太子，雙手掄著鐵棍，束一束繡衣，跳出轅門，高叫：「那個
@@ -220,9 +221,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 鎮海神珍法力洪。兩個相逢真對手，往來解數實無窮。這個的
     // 陰手棍萬千兇，繞腰貫索疾如風；那個的夾槍棒不放空，左遮
     // 右擋怎相容。
-    next.knowledge.push(MU_CHA.to_string());
-    next.knowledge.push(HUI_AN_XING_ZHE.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(MU_CHA.to_string());
+    state.knowledge.push(HUI_AN_XING_ZHE.to_string());
+    state.knowledge.push(format!(
         "惠岸行者木叉出轅門挑戰，與猴王棍來棒往，戰經五六十合"
     ));
 
@@ -232,7 +233,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 王、李托塔、哪吒，氣哈哈的喘息未定：「好大聖，好大聖！著
     // 實神通廣大，孩兒戰不過，又敗陣而來也！」李天王見了心驚，
     // 即命寫表求助，便差大力鬼王與木叉太子上天啟奏。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "惠岸行者戰經五六十合，臂膊酸麻，虛幌一幌敗陣而走，李天王驚而寫表求助"
     ));
 
@@ -245,7 +246,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 個猴精。」正講間，他又索戰，是弟子使鐵棍與他戰經五六十
     // 合，不能取勝，敗走回營。父親因此差大力鬼王同弟子上界求
     // 助。」菩薩低頭思忖。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("大力鬼王與木叉太子上界回奏，菩薩低頭思忖"));
 
     // 玉帝拆開表章，見有求助之言，笑道：「叵耐這個猴精，能有多
@@ -256,11 +258,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 六怪，又有梅山兄弟與帳前一千二百草頭神，神通廣大。奈他
     // 只是聽調不聽宣，陛下可降一道調兵旨意，著他助力，便可擒
     // 也。」玉帝聞言，即傳調兵的旨意，就差大力鬼王調。
-    next.knowledge.push(GUANGJIANG_PORT.to_string());
-    next.knowledge.push(GUANGZHOU_ISLAND.to_string());
-    next.knowledge.push(ERLANG_ZHENJUN.to_string());
-    next.knowledge.push(MEI_SHAN_SIX_BROTHERS.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(GUANGJIANG_PORT.to_string());
+    state.knowledge.push(GUANGZHOU_ISLAND.to_string());
+    state.knowledge.push(ERLANG_ZHENJUN.to_string());
+    state.knowledge.push(MEI_SHAN_SIX_BROTHERS.to_string());
+    state.knowledge.push(format!(
         "觀音菩薩舉薦二郎顯聖真君，玉帝即傳調兵旨意，差大力鬼王往灌江口調令"
     ));
 
@@ -273,7 +275,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 賢甥同義兄弟即赴花果山助力剿除。成功之後，高陞重賞。真
     // 君大喜道：「天使請回，吾當就去拔刀相助也。」鬼王回奏不
     // 題。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "二郎真君奉旨大喜，即喚梅山六兄弟，點本部神兵，駕鷹牽犬，搭弩張弓，霎時過了東洋大海，徑至花果山"
     ));
 
@@ -283,11 +285,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 兄弟動手。只請托塔天王與我使個照妖鏡，住立空中。恐他一
     // 時敗陣，逃竄他方，切須與我照耀明白，勿走了他。」天王各居
     // 四維，眾天兵各挨排列陣去訖。
-    next.knowledge.push(FOUR_HEAVENLY_KINGS.to_string());
-    next.knowledge.push(LI_TIAN_WANG.to_string());
-    next.knowledge.push(NEZHA.to_string());
-    next.knowledge.push(DEMON_SEEKING_MIRROR.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(FOUR_HEAVENLY_KINGS.to_string());
+    state.knowledge.push(LI_TIAN_WANG.to_string());
+    state.knowledge.push(NEZHA.to_string());
+    state.knowledge.push(DEMON_SEEKING_MIRROR.to_string());
+    state.knowledge.push(format!(
         "二郎真君賭鬥變化，請托塔李天王與哪吒持照妖鏡住立空中，恐猴王敗陣逃竄"
     ));
 
@@ -297,16 +299,16 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 外，見那一群猴齊齊整整，排作個蟠龍陣勢。中軍裏立一竿旗，
     // 上書「齊天大聖」四字。真君道：「那潑妖，怎麼稱得起齊天之
     // 職？」梅山六弟道：「且休讚嘆，叫戰去來。」
-    next.knowledge.push(MEI_SHAN_SEVEN_SAGES.to_string());
-    next.knowledge.push(KANG.to_string());
-    next.knowledge.push(ZHANG.to_string());
-    next.knowledge.push(YAO.to_string());
-    next.knowledge.push(LI_TAIWEI.to_string());
-    next.knowledge.push(GUO_SHEN.to_string());
-    next.knowledge.push(ZHI_JIAN.to_string());
-    next.knowledge.push(MA_LIU_YUANSHUAI.to_string());
-    next.knowledge.push(BENG_BA.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(MEI_SHAN_SEVEN_SAGES.to_string());
+    state.knowledge.push(KANG.to_string());
+    state.knowledge.push(ZHANG.to_string());
+    state.knowledge.push(YAO.to_string());
+    state.knowledge.push(LI_TAIWEI.to_string());
+    state.knowledge.push(GUO_SHEN.to_string());
+    state.knowledge.push(ZHI_JIAN.to_string());
+    state.knowledge.push(MA_LIU_YUANSHUAI.to_string());
+    state.knowledge.push(BENG_BA.to_string());
+    state.knowledge.push(format!(
         "二郎真君領梅山七兄弟出營挑戰，花果山群猴排作蟠龍陣勢，旗書齊天大聖四字"
     ));
 
@@ -316,7 +318,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 也使神通，變得與二郎身軀一樣，嘴臉一般，舉一條如意金箍
     // 棒，卻就是崑崙頂上擎天之柱，抵住二郎神。諕得那馬流元帥戰
     // 兢兢，搖不得旌旗；崩、芭二將虛怯怯，使不得刀劍。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "二郎真君與猴王斗經三百餘合，真君變化法天象地，身高萬丈，猴王亦化同等身軀抵住，馬流元帥、崩芭二將膽喪"
     ));
 
@@ -325,7 +327,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 四健將，捉拿靈怪二三千。那些猴拋戈棄甲，撇劍丟槍，跑的
     // 跑，喊的喊，上山的上山，歸洞的歸洞。好似夜貓驚宿鳥，飛
     // 灑滿天星。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "梅山六兄弟傳號令，撒放草頭神，縱鷹犬掩殺，沖散四健將，捉拿靈怪二千餘"
     ));
 
@@ -338,7 +340,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 慌了手腳，就把金箍棒捏做繡花針，藏在耳內。搖身一變，變
     // 作個麻雀兒，飛在樹梢頭釘住。那六兄弟慌慌張張，前後尋覓
     // 不見，一齊吆喝道：「走了這猴精也！走了這猴精也！」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王見本營被掩殺，收法象遁走，變麻雀釘在樹梢，二郎神等尋覓不見"
     ));
 
@@ -352,7 +354,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 不見蹤跡。心中暗想道：「這猢猻必然下水去也，定變作魚蝦
     // 之類。等我再變變拿他。」果一變，變作個魚鷹兒，飄蕩在下
     // 溜頭波面上，等待片時。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "二郎真君變化鷂鷹撲打，猴王變大鶿沖天，又變魚兒入水，二郎復變魚鷹撲於波面"
     ));
 
@@ -368,7 +370,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 跳一跳，又變做一隻花鴇，木木樗樗的，立在蓼汀之上。二郎
     // 見他變得低賤，故此不去攏傍。即現原身，走將去，取過彈
     // 弓，拽滿，一彈子把他打個躘踵。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王變水蛇鑽草，二郎變灰鶴啄之，又變花鴇立於蓼汀，二郎嫌其賤，現原身彈弓擊之"
     ));
 
@@ -383,7 +385,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 掣拳先搗窗櫺，後踢門扇。」大聖聽得，心驚道：「好狠，好
     // 狠！門扇是我牙齒，窗櫺是我眼睛，若打了牙，搗了眼，卻怎
     // 麼是好？」撲的一個虎跳，又冒在空中不見。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王變土地廟哄二郎，旗竿豎在廟後，二郎不肯入廟，搗窗踢門，猴王虎跳遁去"
     ));
 
@@ -398,7 +400,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 正打處，就走了。」李天王聞言，又把照妖鏡四方一照，呵呵
     // 的笑道：「真君，快去，快去。那猴使了個隱身法，走出營圍，
     // 往你那灌江口去也。」二郎聽說，即取神鋒，回灌江口來趕。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "二郎真君於半空中以照妖鏡尋覓，天王雲：猴王使隱身法，往灌江口去了"
     ));
 
@@ -414,7 +416,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 粗細，趕到前，對面相還。兩個嚷嚷鬧鬧，打出廟門，半霧半
     // 雲，且行且戰，復打到花果山。慌得那四大天王等眾，隄防愈
     // 緊。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王變作二郎爺爺模樣潛入灌江口廟中，被二郎真君識破，兩人打出廟門，復打到花果山"
     ));
 
@@ -423,7 +425,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 二郎已去赴戰，這一日還不見回報。」觀音合掌道：「貧僧請
     // 陛下同道祖出南天門外，親去看看虛實如何？」玉帝道：「言
     // 之有理。」即擺駕，同道祖、觀音、王母與眾仙卿至南天門。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "大力鬼王回奏，觀音菩薩與玉帝同道祖、王母出南天門觀戰"
     ));
 
@@ -441,8 +443,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 養就一身靈氣，善能變化，水火不侵，又能套諸物。一名「金
     // 鋼琢」，又名「金鋼套」。當年過函關，化胡為佛，甚是虧他。
     // 早晚最可防身。等我丟下去打他一下。」
-    next.knowledge.push(GOLDEN_RING.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(GOLDEN_RING.to_string());
+    state.knowledge.push(format!(
         "觀音菩薩欲以淨瓶楊柳助二郎，太上老君取出金剛琢，謂其錕鋼摶煉、水火不侵，親往助戰"
     ));
 
@@ -453,10 +455,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 罵道：「這個亡人！你不去妨家長，卻來咬老孫！」急翻身爬
     // 不起來，被七聖一擁按住，即將繩索捆綁，使勾刀穿了琵琶骨，
     // 再不能變化。
-    next.knowledge.push(XIAOTIAN_QUAN.to_string());
-    next.knowledge.push(TIANLING.to_string());
-    next.knowledge.push(PILAGU.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(XIAOTIAN_QUAN.to_string());
+    state.knowledge.push(TIANLING.to_string());
+    state.knowledge.push(PILAGU.to_string());
+    state.knowledge.push(format!(
         "太上老君金剛琢正中猴王天靈，哮天犬咬住腿肚子，七聖一擁按住，勾刀穿琵琶骨縛之，再不能變化"
     ));
 
@@ -466,7 +468,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 必須與他鬥個變化……」諸神道：「此皆真君之功，不敢自專。」
     // 當下賞賜金花百朵、御酒百瓶、還丹百粒、異寶明珠、錦繡等
     // 件，教與義兄弟分享。真君謝恩，回灌江口不題。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "眾神收兵拔寨，齊向二郎真君賀喜，賞賜金花御酒還丹，真君謝恩回灌江口"
     ));
 }

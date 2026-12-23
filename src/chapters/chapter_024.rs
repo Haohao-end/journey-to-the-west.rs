@@ -42,32 +42,32 @@ const GOLDEN_BULLET: &str = "金擊子";
 const SPIRIT_GARDEN: &str = "靈根園";
 
 /// 播放第二四回：萬壽山大仙留故友，五莊觀行者竊人參。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 萬壽山、五莊觀——鎮元大仙道場，地仙之祖留故人唐僧。
     for place in [WANSHOU_MOUNTAIN, WUZHUANG_VIEW].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}道號「{}」，地仙之祖，元始天尊門下大弟子，因天尊簡帖赴上清天彌羅宮講經",
         ZHENYUAN_DAXIAN, WITH_SHI_TONGJUN
     ));
 
     // 觀中二童——清風、明月奉命接待唐僧，取兩人參果相奉。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}奉師命，以{}奉唐僧，權表故舊之情",
         QINGFENG_MINGYUE, RENSHEN_FRUIT
     ));
 
     // 唐僧拒食——肉眼凡胎，誤認人參果乃三朝未滿孩童，三推四辭。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}肉眼凡胎，見{}形狀如嬰孩，堅辭不食，二童無奈自食其二",
         "唐僧", RENSHEN_FRUIT
     ));
 
     // 八戒竊果——隔牆窺見，涎涎欲滴，慫恿行者偷金擊子入靈根園。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}隔牆窺見{}，涎涎欲滴，慫恿{}潛入道房取{},入{}偷敲三枚",
         Character::zhu_bajie().name,
         RENSHEN_FRUIT,
@@ -77,7 +77,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 行者偷果——金擊子敲落，兄弟三人各食一枚；果核落地即鑽土不見。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}以{}偷敲{}三枚，兄弟三人各食一枚，果核落地鑽土不見",
         sun_wukong().name,
         GOLDEN_BULLET,
@@ -85,14 +85,14 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 八戒貪心——仍絮絮叨叨，欲得再一枚，聲稱「再得一個兒吃吃才好」。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}貪心不足，仍嚷「再得一個兒吃吃才好」，將{}丟進道房，竟不睬二童",
         Character::zhu_bajie().name,
         GOLDEN_BULLET
     ));
 
     // 二童查園——果數不對，指認唐僧一夥偷吃，穢語辱罵。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}查園，發現{}由三十枚減至二十二枚，指認唐僧一夥偷吃，穢語辱罵",
         QINGFENG_MINGYUE, RENSHEN_FRUIT
     ));
@@ -103,6 +103,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _tang = Character::tang_sanzang();
     let _monkey = sun_wukong();
     let _pig = Character::zhu_bajie();
-    next.tribulations.push(TribulationId::of(18));
-    next.tribulations.push(TribulationId::of(19));
+    state.tribulations.push(TribulationId::of(18));
+    state.tribulations.push(TribulationId::of(19));
 }

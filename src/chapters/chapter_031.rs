@@ -37,43 +37,43 @@ const TWENTY_EIGHT_XIU: &str = "二十八宿";
 const DOUSHUAI_MANSION: &str = "兜率宮";
 
 /// 播放第三一回：八戒義激猴王，行者智降妖怪。
-pub fn run_chapter(
-    _chapter: u32,
-    _state: &WorldState,
-    next: &mut WorldState,
-) -> Result<(), String> {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) -> Result<(), String> {
     // 唐僧在寶象國金鑾殿被黃袍怪變作猛虎——妖術魘住，口眼難開。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧在寶象國金鑾殿被黃袍怪變作猛虎".to_string());
 
     // 八戒義激——行者聽黃袍怪辱罵，怒而決心除妖。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒義激猴王，行者誓報黃袍怪辱罵之仇".to_string());
 
     // 寶象國、波月洞皆已路過。
     for place in [BOXIANG_GUO, BOTE_DONG].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 行者智賺內丹——變百花羞模樣，吸走黃袍怪舍利子玲瓏內丹。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "行者變公主模樣，哄出黃袍怪寶貝，一口吞其舍利子內丹",
     ));
 
     // 奎木狼下界——玉帝查二十八宿，獨少奎宿，命收之上界，貶兜率宮。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}下界十三年，玉帝命{}收之，貶往{}",
         KUIMULANG, TWENTY_EIGHT_XIU, DOUSHUAI_MANSION
     ));
 
     // 行者以紫金缽盂盛水噴虎，退妖術，唐僧復原。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("唐僧以{}水退虎氣，現本相", GOLDEN_BOWL));
 
     // 百花羞公主還朝——十三載婚姻成空，公主得歸父王。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}脫離妖怪，還朝見父王", BAOHUA_XIU));
 
     // 劫難簿：金鑾殿變虎（第 23 難）——唐僧脫虎形，師徒再行。
@@ -84,12 +84,13 @@ pub fn run_chapter(
     let _sha = CharacterId::SHA_WUJING;
 
     // 行者歸隊——唐僧脫虎形，悟空返團，師徒重整。
-    if !next.pilgrims.contains(&CharacterId::SUN_WUKONG) {
-        next.pilgrims.push(CharacterId::SUN_WUKONG);
+    if !state.pilgrims.contains(&CharacterId::SUN_WUKONG) {
+        state.pilgrims.push(CharacterId::SUN_WUKONG);
     }
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}離隊復歸，師徒四人重整陣容", sun_wukong().name));
 
-    next.tribulations.push(TribulationId::of(24));
+    state.tribulations.push(TribulationId::of(24));
     Ok(())
 }

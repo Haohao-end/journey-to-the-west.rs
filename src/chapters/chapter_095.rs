@@ -48,24 +48,24 @@ const PRINCESS_SU_E: &str = "素娥仙子";
 const TIANZHU_MARRIAGE_TRAP: &str = "天竺招婚之局被識破，玉兔伏誅";
 
 /// 播放第九五回：假合真形擒玉兔，真陰歸正會靈元。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 95);
 
     // 布金禪寺——真公主被囚之地。
-    if !next.locations.iter().any(|l| l.contains(BUJIN_TEMPLE)) {
-        next.locations.push(BUJIN_TEMPLE.to_string());
+    if !state.locations.iter().any(|l| l.contains(BUJIN_TEMPLE)) {
+        state.locations.push(BUJIN_TEMPLE.to_string());
     }
     // 毛穎山——玉兔藏身之所。
-    if !next.locations.iter().any(|l| l.contains(MAOYING_MOUNTAIN)) {
-        next.locations.push(MAOYING_MOUNTAIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(MAOYING_MOUNTAIN)) {
+        state.locations.push(MAOYING_MOUNTAIN.to_string());
     }
     // 寶華山——唐僧請國王改百腳山之名。
-    if !next.locations.iter().any(|l| l.contains(BAOHUA_MOUNTAIN)) {
-        next.locations.push(BAOHUA_MOUNTAIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(BAOHUA_MOUNTAIN)) {
+        state.locations.push(BAOHUA_MOUNTAIN.to_string());
     }
 
     // 行者辨妖——在御花園中現本相，揪住公主便罵，妖精掙脫取搗藥杵亂打。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}在御花園現本相，揪{}罵其弄假成真，妖精掙脫取{}亂打",
         CharacterId::SUN_WUKONG,
         JADE_RABBIT,
@@ -74,7 +74,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 太陰星君收玉兔——廣寒宮玉兔私走，素娥仙子思凡下界，玉兔懷仇
     // 拋素娥於荒野，變作公主欲配唐僧。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}收{}歸正：{}本月宮搗藥之兔，因{}曾打其一掌，思凡下界投胎天竺國正宮；{}懷恨，私走官中，拋{}於荒野，變作公主",
         LUNAR_GODDESS,
         JADE_RABBIT,
@@ -86,7 +86,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 國王尋真公主——唐僧具陳布金禪寺老院主陳情，國王大悲，
     // 親至寺中開門見公主，抱持痛哭。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}與{}等同國王尋真公主，{}哭認其女，遂同歸宮",
         CharacterId::TANG_SANZANG,
         CharacterId::SUN_WUKONG,
@@ -95,7 +95,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 寶華山改封——國王改百腳山為寶華山，敕封布金禪寺，封老僧
     // 為報國僧官，撒雄雞千隻以除蜈蚣。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}改{}為{}，敕封{}，封老僧為報國僧官，選雄雞千隻撒放山中除蜈蚣",
         "天竺國王", "百腳山", BAOHUA_MOUNTAIN, BUJIN_TEMPLE
     ));

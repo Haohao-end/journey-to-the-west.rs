@@ -50,36 +50,41 @@ const YISHAN_FORM: &str = "移山倒海法";
 const SAKYAMUNI: &str = "釋迦牟尼";
 
 /// 播放第三三回：外道迷真性，元神助本心。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 八戒被錯拿——二魔見其是唐僧一路之人，不肯放，欲醃晒。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒被金角、銀角二魔錯拿，禁於蓮花洞淨水池".to_string());
 
     // 外道迷真——二魔變老道跌折雙腿，以慈悲試唐僧。
-    next.knowledge
+    state
+        .knowledge
         .push("金角、銀角二魔變作老道，以慈悲相試唐僧".to_string());
 
     // 行者護持——唐僧、沙僧得行者清淨身法護衛，不被二魔攝去。
-    next.knowledge
+    state
+        .knowledge
         .push("行者以清淨身法護持師父、沙僧，不被外道所迷".to_string());
 
     // 二魔遣山——三座大山壓住行者，幸土地、山神、揭諦相助，放行者出。
-    next.knowledge
+    state
+        .knowledge
         .push("二魔遣三座大山壓行者，土地、山神、揭諦助其脫困".to_string());
 
     // 行者變老道——以裝天騙精細鬼、伶俐蟲，換得紫金紅葫蘆、羊脂玉淨瓶。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "行者變老道，以{}騙{}、{}，換得{}、{}",
         ZHUANG_TIAN, XIFENGUI, LINGLICEHONG, RED_GOURD, WHITE_JADE_BOTTLE
     ));
 
     // 哪吒太子攜皂雕旗助行者遮天，方成「裝天」之戲。
-    next.knowledge
+    state
+        .knowledge
         .push("哪吒太子攜皂雕旗遮日月星辰，助行者裝天".to_string());
 
     // 蓮花洞路過。
-    if !next.locations.iter().any(|l| l.contains(LOTUS_CAVE)) {
-        next.locations.push(LOTUS_CAVE.to_string());
+    if !state.locations.iter().any(|l| l.contains(LOTUS_CAVE)) {
+        state.locations.push(LOTUS_CAVE.to_string());
     }
 
     // 劫難簿：蓮花洞高懸（第 25 難）。
@@ -88,5 +93,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(26));
+    state.tribulations.push(TribulationId::of(26));
 }

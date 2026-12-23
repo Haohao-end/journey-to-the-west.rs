@@ -40,18 +40,18 @@ const KSITIGARBHA: &str = "地藏王菩薩";
 const TANG_IMPRISONED_IN_TONGTAI: &str = "唐僧師徒被誣為盜賊，監禁銅臺府牢獄";
 
 /// 播放第九七回：金酬外護遭魔蟄，聖顯幽魂救本原。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 97);
 
     // 銅臺府地靈縣——寇家劫案發生地，刺史坐堂。
     for place in [TONGTAI_PREFECTURE, DILING_COUNTY].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 唐僧師徒蒙冤——被以強盜罪名囚禁，此第 79 難「銅臺府監禁」之正難。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}被以強盜罪名監禁，此即第79難「{}」之正難",
         CharacterId::TANG_SANZANG,
         "銅臺府監禁"
@@ -59,7 +59,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 行者智脫——四更脫身，變作蜢蟲，先至寇家使員外亡魂顯靈，再至
     // 刺史家以刺史伯父顯靈相嚇，刺史懼而釋放。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}四更脫身，變作蜢蟲，先至{}使{}亡魂顯靈，令寇家解狀，再至{}伯父顯靈相嚇，刺史懼而釋放",
         CharacterId::SUN_WUKONG,
         BENEFACITOR_KOU_MANSION,
@@ -69,7 +69,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 冥府尋魂——唐僧師徒入幽冥，至森羅殿，地藏王菩薩憐寇洪積善，
     // 收為掌善緣簿案長，聽行者請求，復延員外陽壽一紀，令還陽辨冤。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}入{}至{}，{}憐{}積善，收為掌善緣簿案長，聽{}請求，復延{}陽壽一紀，令還陽辨冤",
         CharacterId::SUN_WUKONG,
         "幽冥地界",

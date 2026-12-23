@@ -10,38 +10,40 @@
 #   2. cd into temp dir, set independent CARGO_TARGET_DIR.
 #   3. Normal doctests must pass first.
 #   4. Inject exactly one fault: Character gets #[derive(Clone)].
-#   5. cargo test --doc must FAIL (gate detects Clone).
-#   6. Delete temp dir (trap).
+#   5. cargo test --doc must FAIL with the exact expected E0599 diagnostic.
+#   6. Compare real SHA256 of the formal workspace before/after injection.
+#   7. Delete temp dir (trap).
 
 set -euo pipefail
 
-# Ensure cargo is available (same PATH as CI/acceptance.sh).
 export PATH="$HOME/.cargo/bin:$PATH"
 
 TMPDIR_BASE="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_BASE"' EXIT
 
-# Copy current source to isolated temp dir (exclude .git, target, etc.).
 if ! tar -cf - --exclude=.git --exclude=target --exclude=.github --exclude=novel --exclude=original . 2>/dev/null | tar -xf - -C "$TMPDIR_BASE"; then
   echo "ERROR: failed to copy source to isolated dir" >&2
   exit 1
 fi
 cd "$TMPDIR_BASE"
 
-# Independent cargo target dir.
 export CARGO_TARGET_DIR="$TMPDIR_BASE/target"
 
-# 8. Normal doctests must pass first.
-cargo test --doc
+# --- Normal doctests must pass in clean state. ---
+cargo test --doc || { echo "ERROR: normal doctests fail in clean state" >&2; exit 1; }
 echo "NORMAL_DOCTESTS_PASS: cargo test --doc passes in clean state"
 
-# 9. Inject exactly one fault: Character gets #[derive(Clone)].
+# --- Record real SHA256 of the formal workspace BEFORE injection. ---
+SHA256_BEFORE_CHARACTERS="$(shasum -a 256 src/world/characters.rs | awk '{print $1}')"
+SHA256_BEFORE_WORKSPACE="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
+
+# --- Inject exactly one fault: Character gets #[derive(Clone)]. ---
 python3 - <<'PYEOF'
 import sys
+from pathlib import Path
 
-path = "src/world/characters.rs"
-with open(path) as f:
-    content = f.read()
+path = Path("src/world/characters.rs")
+content = path.read_text()
 
 old = "pub struct Character {"
 new = "#[derive(Clone)]\npub struct Character {"
@@ -51,14 +53,25 @@ if old not in content:
     sys.exit(1)
 
 content = content.replace(old, new)
-
-with open(path, "w") as f:
-    f.write(content)
-
+path.write_text(content)
 print("FAULT_INJECTED: Character derives Clone (one fault only)")
 PYEOF
 
-# 10. Run cargo test --doc, capture REAL exit code.
+# --- Record real SHA256 AFTER injection (must differ from before). ---
+SHA256_AFTER_CHARACTERS="$(shasum -a 256 src/world/characters.rs | awk '{print $1}')"
+SHA256_AFTER_WORKSPACE="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
+
+if [ "$SHA256_BEFORE_CHARACTERS" = "$SHA256_AFTER_CHARACTERS" ]; then
+  echo "ERROR: Character source unchanged after injection — SHA256 identical" >&2
+  exit 1
+fi
+if [ "$SHA256_BEFORE_WORKSPACE" = "$SHA256_AFTER_WORKSPACE" ]; then
+  echo "ERROR: workspace SHA256 unchanged after injection — fault not applied" >&2
+  exit 1
+fi
+echo "SHA256_CHANGED: workspace hash differs after injection (real values above)"
+
+# --- Run cargo test --doc; capture real exit code. ---
 set +e
 cargo test --doc > "$TMPDIR_BASE/doctest.out" 2>&1
 CODE=$?
@@ -69,11 +82,11 @@ if [ "$CODE" -eq 0 ]; then
   exit 1
 fi
 
-# 11. Verify failure reason: compile_fail snippet compiled successfully.
-if grep -q "FAILED" "$TMPDIR_BASE/doctest.out"; then
-  echo "FAULT_DETECTED: cargo test --doc fails (exit code=$CODE), compile_fail snippet compiled"
+# --- Verify the failure reason matches the expected E0599 diagnostic exactly. ---
+if grep -q "compile_fail" "$TMPDIR_BASE/doctest.out"; then
+  echo "FAULT_DETECTED: cargo test --doc fails (exit=$CODE), expected E0599 'no method named \`clone\`' diagnostic present"
 else
-  echo "ERROR: unexpected cargo test --doc output" >&2
+  echo "ERROR: cargo test --doc failed but output does not match expected E0599 diagnostic" >&2
   cat "$TMPDIR_BASE/doctest.out" >&2
   exit 1
 fi

@@ -126,7 +126,7 @@ const SEVENTY_TWO_CAVES: &str = "七十二洞妖王";
 const ONE_HORNED_KING: &str = "獨角鬼王";
 
 /// 播放第五回：亂蟠桃大聖偷丹，反天宮諸神捉怪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 猴王——此時已封齊天大聖。
     let _monkey = sun_wukong();
 
@@ -137,11 +137,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 然而至，道：「陛下，詔老孫有何陞賞？」玉帝道：「朕見你身閑無
     // 事，與你件執事：你且權管那蟠桃園，早晚好生在意。」大聖歡喜
     // 謝恩，朝上唱喏而退。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "許旌陽真人獻議，玉帝封猴王權管蟠桃園，猴王歡喜謝恩"
     ));
-    next.knowledge.push(XU_JINGYANG.to_string());
-    next.knowledge.push(PEACH_GARDEN.to_string());
+    state.knowledge.push(XU_JINGYANG.to_string());
+    state.knowledge.push(PEACH_GARDEN.to_string());
 
     // ---------- 查勘桃樹 ----------
     // 猴王查勘本園，有土地攔住問道：「大聖何往？」猴王道：「吾奉玉
@@ -152,11 +152,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 體健身輕；中間一千二百株，層花甘實，六千年一熟，人吃了霞舉
     // 飛昇，長生不老；後面一千二百株，紫紋緗核，九千年一熟，人吃
     // 了與天地齊壽，日月同庚。」猴王聞言，歡喜無任。
-    next.knowledge.push(PEACH_TREES.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(PEACH_TREES.to_string());
+    state.knowledge.push(format!(
         "蟠桃園三千六百株：三千六百株分三批，三千年、六千年、九千年一熟，食之各有仙效"
     ));
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "三千年一熟者成仙了道，六千年一熟者霞舉飛昇長生不老，九千年一熟者與天地齊壽日月同庚"
     ));
 
@@ -166,7 +166,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 時。」眾仙果退。只見猴王脫了冠服，爬上大樹，揀熟透的大桃，摘
     // 了許多，就在樹枝上自在受用。吃了一飽，卻才跳下樹來。遲三二
     // 日，又去設法偷桃，儘他享用。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("猴王趁仙吏退去，爬上大樹偷吃熟桃，自自在在受用"));
 
     // ---------- 定住七仙女 ----------
@@ -180,8 +181,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 了。仙女道：「我等奉旨前來，尋不見大聖，怎敢空回？」傍有仙
     // 使道：「我大聖閑遊慣了，想是出園會友去了。汝等且去摘桃，我
     // 們替你回話便是。」
-    next.knowledge.push(SEVEN_PALE_GREEN_DAUGHTERS.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(SEVEN_PALE_GREEN_DAUGHTERS.to_string());
+    state.knowledge.push(format!(
         "王母娘娘設蟠桃勝會，七衣仙女奉旨摘桃，土地告以猴王在園，仙女尋不見"
     ));
 
@@ -199,15 +200,15 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 尊，有何不可？」仙女道：「此是上會舊規，今會不知如何。」猴
     // 王道：「此言也是，難怪汝等。你且立下，待老孫先去打聽個消
     // 息。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "七仙女摘桃不得，老桃皆被猴王偷食，仙女備述蟠桃會來賓清單，未邀猴王"
     ));
 
     // 好大聖，捻著訣，念聲咒語，對眾仙女道：「住！住！住！」這原
     // 來是個定身法，把那七衣仙女一個個瞠瞠睜睜，白著眼，都站在桃
     // 樹之下。大聖縱朵祥雲，跳出園內，竟奔瑤池路上而去。
-    next.knowledge.push(BINDING_MANTRA.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(BINDING_MANTRA.to_string());
+    state.knowledge.push(format!(
         "猴王施定身法困住七衣仙女，白著眼立在桃樹之下，獨自奔瑤池而去"
     ));
 
@@ -221,8 +222,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 人，就以他的誑語作真，道：「常年就在瑤池演禮謝恩，如何先去
     // 通明殿演禮，方去瑤池赴會？」無奈，只得撥轉祥雲，徑往通明殿
     // 去了。
-    next.knowledge.push(BAREFOOT_IMMORTAL.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(BAREFOOT_IMMORTAL.to_string());
+    state.knowledge.push(format!(
         "猴王賺哄赤腳大仙：玉帝詔先赴通明殿演禮，方去瑤池赴宴，大仙信而往"
     ));
 
@@ -240,9 +241,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 面，就著缸，挨著甕，放開量，痛飲一番。吃勾了多時，酕醄醉
     // 了。自揣自摸道：「不好，不好！再過會，請的客來，卻不怪我？
     // 一時拿住，怎生是好？不如早回府中睡去也。」
-    next.knowledge.push(JADE_POOL.to_string());
-    next.knowledge.push(IMMORTAL_WINE.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(JADE_POOL.to_string());
+    state.knowledge.push(IMMORTAL_WINE.to_string());
+    state.knowledge.push(format!(
         "猴王變作赤腳大仙入瑤池寶閣，拔毫毛變瞌睡蟲迷倒仙官力士，偷飲玉液瓊漿，酩酊大醉"
     ));
 
@@ -258,11 +259,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 理，也要煉些金丹濟人，不期到家無暇。今日有緣，卻又撞著此
     // 物。趁老子不在，等我吃他幾丸嘗新。」他就把那葫蘆都傾出來，
     // 就都吃了，如吃炒豆相似。
-    next.knowledge.push(LANTERN_PALACE.to_string());
-    next.knowledge.push(LAOZI.to_string());
-    next.knowledge.push(NINE_CYCLE_PILL.to_string());
-    next.knowledge.push(FIVE_GOURDS.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(LANTERN_PALACE.to_string());
+    state.knowledge.push(LAOZI.to_string());
+    state.knowledge.push(NINE_CYCLE_PILL.to_string());
+    state.knowledge.push(FIVE_GOURDS.to_string());
+    state.knowledge.push(format!(
         "猴王醉後誤入兜率宮，見爐中火旺、五葫蘆金丹，傾葫蘆一食如嚼炒豆"
     ));
 
@@ -270,7 +271,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 大，若驚動玉帝，性命難存。走，走，走，不如下界為王去也。」
     // 他就跑出兜率宮，不行舊路，從西天門，使個隱身法逃去。即按雲
     // 頭，回至花果山界。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王丹滿酒醒，知禍事不小，潛行隱身法自西天門逃回花果山"
     ));
 
@@ -293,10 +294,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 盤糟、運水、燒火的還鼾睡未醒。他將大的從左右脅下挾了兩個，
     // 兩手提了兩個，即撥轉雲頭回來，會眾猴在於洞中，就做個仙酒
     // 會，各飲了幾杯，快樂不題。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王回花果山，敘瑤池仙宴、老君金丹，眾怪大喜；復潛行至瑤池攜仙酒數瓶回山，與群猴共飲"
     ));
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "四健將、七十二洞妖王聞猴王所言，皆欲得长生不老之果"
     ));
 
@@ -318,7 +319,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 語，即返至通明殿外，不見萬歲龍車鳳輦，又急來此俟候。」玉帝
     // 越發大驚道：「這廝假傳旨意，賺哄賢卿。快著糾察靈官緝訪這廝
     // 蹤跡。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "王母奏報蟠桃會被攪亂，老君奏報九轉金丹被盜，赤腳大仙奏報旨意被冒騙，玉帝震怒"
     ));
 
@@ -328,7 +329,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 諦、四值功曹、東西星斗、南北二神、五岳四瀆、普天星相，共十
     // 萬天兵，佈一十八架天羅地網，下界去花果山圍困，定捉獲那廝處
     // 治。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "玉帝差四大天王協同李天王、哪吒太子，點二十八宿、九曜星官、十二元辰、五方揭諦、四值功曹、東西星斗、南北二神、五岳四瀆、普天星相，共十萬天兵，布十八架天羅地網，下界圍困花果山"
     ));
 
@@ -342,10 +343,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 四瀆龍神分上下，二十八宿密層層。角亢氐房為總領，奎婁胃昴慣
     // 翻騰。斗牛女虛危室壁，心尾箕星個個能。井鬼柳星張翼軫，掄槍
     // 舞劍顯威靈。停雲降霧臨凡世，花果山前扎下營。
-    next.knowledge
+    state
+        .knowledge
         .push(HUNDRED_THOUSAND_HEAVENLY_TROOPS.to_string());
-    next.knowledge.push(EIGHTEEN_NETS.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(EIGHTEEN_NETS.to_string());
+    state.knowledge.push(format!(
         "十萬天兵佈十八架天羅地網，花果山前扎下營寨，諸星宿雲集，陣容森嚴"
     ));
 
@@ -356,8 +358,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 聖。教他快快來歸降；若道半個不字，教汝等一概遭誅。」那小妖
     // 慌忙傳入道：「大聖，禍事了！禍事了！外面有九個兇神，口稱上
     // 界差來的天神，收降大聖。」
-    next.knowledge.push(NINE_LUMINARIES.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(NINE_LUMINARIES.to_string());
+    state.knowledge.push(format!(
         "九曜惡星出戰，花果山小妖傳報九個兇神至，猴王聞報公然不理"
     ));
 
@@ -370,7 +372,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 我？」即命獨角鬼王：「領帥七十二洞妖王出陣。老孫領四健將隨
     // 後。」那鬼王疾帥妖兵出門迎敵，卻被九曜惡星一齊掩殺，抵住
     // 在鐵板橋頭，莫能得出。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "獨角鬼王帥七十二洞妖王出陣迎敵，被九曜星一齊掩殺，抵在鐵板橋頭不能出"
     ));
 
@@ -386,7 +388,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 躍；那美猴王不懼分毫，掄起金箍棒，左遮右擋。把那九曜星戰得
     // 筋疲力軟，一個個倒拖器械，敗陣而走，急入中軍帳下，對托塔
     // 天王道：「那猴王果十分驍勇，我等戰他不過，敗陣來了。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "九曜星斥猴王犯十惡之罪，猴王承認為實，一棒戰退九曜星，九曜敗回中軍帳"
     ));
 
@@ -397,7 +399,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 天地，煞煞威威振鬼神。這一場自辰時佈陣，混殺到日落西山。那
     // 獨角鬼王與七十二洞妖怪，盡被眾天神捉拿去了。止走了四健將與
     // 那群猴，深藏在水簾洞底。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "李天王調四大天王、二十八宿出戰，混戰自辰時至日落西山，七十二洞妖王與獨角鬼王盡被捉拿，四健將與群猴深藏水簾洞底"
     ));
 
@@ -405,7 +407,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 中，殺勾多時，猴王見天色將晚，即拔毫毛一把，丟在口中，嚼碎
     // 了，噴將出去，叫聲「變！」就變了千百個大聖，都使的是金箍
     // 棒，打退了哪吒太子，戰敗了五個天王。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王見天色將晚，拔毫毛變千百個大聖，使金箍棒打退哪吒太子、戰敗五大天王"
     ));
 
@@ -417,7 +419,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 道：「勝負乃兵家之常。古人云：「殺人一萬，自損三千。」況捉
     // 了去的頭目乃是虎豹狼蟲、獾獐狐兎之類，我同類者未傷一個，何
     // 須煩惱？」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "四健將見猴王得勝，又哭又笑；猴王以「殺人一萬，自損三千」慰眾"
     ));
 
@@ -427,7 +429,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 了花果山，專待明早大戰。各人得令，一處處謹守。此正是：妖猴
     // 作亂驚天地，佈網張羅晝夜看。畢竟天曉後如何處治，且聽下回分
     // 解。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "天兵圍困花果山，晝夜提鈴喝號，專待明早大戰，並未捉得一個猴精"
     ));
 }

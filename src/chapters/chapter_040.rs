@@ -54,38 +54,45 @@ const FALSE_GUANYIN: &str = "假觀音";
 const GUANYIN_BODHISATTVA: &str = "觀音菩薩";
 
 /// 播放第四〇回：嬰兒戲化禪心亂，猿馬刀歸木母空。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 行者堅辭國師——烏雞國王欲留行者作國師，行者堅辭西行。
-    next.knowledge
+    state
+        .knowledge
         .push("烏雞國王欲留行者作國師，行者堅辭西行".to_string());
 
     // 師徒抵鑽頭號山——山神土地言火雲洞有聖嬰大王。
-    next.knowledge
+    state
+        .knowledge
         .push("師徒抵六百里鑽頭號山，山神土地言紅孩兒之禍".to_string());
 
     // 紅孩兒戲化——變七歲頑童吊松梢呼救，唐僧慈悲欲救。
-    next.knowledge
+    state
+        .knowledge
         .push("紅孩兒變七歲頑童吊松梢呼救，唐僧慈悲欲救".to_string());
 
     // 行者識破——行者看出妖氣，將紅孩兒摔死於路傍。
-    next.knowledge
+    state
+        .knowledge
         .push("行者識破紅孩兒妖氣，將其摔死".to_string());
 
     // 妖魂不散——紅孩兒元神飛去，捲旋風攝唐僧入火雲洞。
-    next.knowledge
+    state
+        .knowledge
         .push("紅孩兒元神不散，捲旋風攝唐僧入火雲洞".to_string());
 
     // 三昧真火——紅孩兒使三昧真火，八戒被擒入如意袋。
-    next.knowledge
+    state
+        .knowledge
         .push("紅孩兒使三昧真火，八戒被擒裝入如意袋".to_string());
 
     // 行者中計——金剛琢打中行者，行者跌了一跤。
-    next.knowledge
+    state
+        .knowledge
         .push("行者被金剛琢打中，跌了一跤".to_string());
 
     // 火雲洞路過。
-    if !next.locations.iter().any(|l| l.contains(FIRE_CAVE)) {
-        next.locations.push(FIRE_CAVE.to_string());
+    if !state.locations.iter().any(|l| l.contains(FIRE_CAVE)) {
+        state.locations.push(FIRE_CAVE.to_string());
     }
 
     // 劫難簿：魚籃現身（第 38 難）、山遇怪（第 39 難）、
@@ -95,6 +102,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(34));
-    next.tribulations.push(TribulationId::of(35));
+    state.tribulations.push(TribulationId::of(34));
+    state.tribulations.push(TribulationId::of(35));
 }

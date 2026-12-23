@@ -41,32 +41,33 @@ const DAUGHTER_CUI_LAN: &str = "翠蘭";
 const KASAYA_RECOVERED: ItemId = ItemId::KASAYA;
 
 /// 播放第十八回：奪回袈裟，宿高老莊，識豬剛鬣真名。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 黑風洞被付之一炬，化為紅風洞——此處不留餘孽。
     let _cave_burned = "紅風洞";
 
     // 觀音院、黑風山皆已路過，記錄地點。
     for place in [GUANYIN_HALL, BLACK_WIND_MOUNTAIN].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 烏斯藏、高老莊借宿——師徒至此，與高太公結緣。
     for place in [WUSI_CANG, GAO_LAO_ZHUANG].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 袈裟失而復得——唐僧重新持袈裟，此為世界事實。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("袈裟歸唐僧，復返{}", GAO_LAO_ZHUANG));
 
     // 豬剛鬣吐露真名籍貫——行者假作高家女，戲弄豬精，
     // 豬精供出「福陵山雲棧洞，姓豬，官名豬剛鬣」，
     // 此為收降八戒（第 12 難）的緣起憑據。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}自稱{}姓，居{}，曾受敕封{}",
         PIG_SURNAME, PIG_SURNAME, YUNZHAN_DONG, TIANPENG_TITLE
     ));
@@ -80,5 +81,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig_home = format!("{}{}", FULING_MOUNTAIN, YUNZHAN_DONG);
     let _daughter = DAUGHTER_CUI_LAN;
     let _ = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(12));
+    state.tribulations.push(TribulationId::of(12));
 }

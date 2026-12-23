@@ -29,19 +29,19 @@ const ROYAL_BALCONY: &str = "彩樓繡毬";
 const TANG_INVITED_BY_TIANZHU_KING: &str = "唐僧應天竺國王招親之邀入朝";
 
 /// 播放第九三回：給孤園問古談因，天竺國王遇偶。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 93);
 
     // 布金禪寺——舍衛國給孤園遺址，唐僧師徒借宿。
     for place in [BUJIN_TEMPLE, JETAVANA_FOUNDATION, HUNDRED_FEET_MOUNTAIN].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 老院主陳情——祗園基址被風吹來一名女，自云天竺國王公主，
     // 被鎖僻室，裝風作怪，日語夜啼。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}老院主述：{}被風吹至祗園基址，自言天竺國王女，鎖於僻室裝風作怪，{}與{}記在心",
         "布金禪寺",
         "一名美貌女子",
@@ -50,12 +50,12 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 天竺國王招親——公主年二十，結彩樓抛打繡毬招駙馬，今日正值。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}結彩樓抛打繡毬招駙馬，{}被毬打中，被宮娥簇擁同公主入朝",
         "天竺國王",
         CharacterId::TANG_SANZANG.as_u32()
     ));
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}與{}入朝，{}請召其徒弟入朝，暗中圖辨真假",
         CharacterId::TANG_SANZANG.as_u32(),
         CharacterId::SUN_WUKONG,

@@ -36,9 +36,9 @@ const NINE_NETHER: &str = "九幽十類";
 const SEA_TREASURES: &str = "東海寶藏";
 
 /// 播放第三回：龍宮借寶得金箍棒，地府除名消死籍。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 金箍棒所有权显式转移：由龙宫入悟空手。
-    next.take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG);
+    let _ = state.take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG);
 
     // 悟空所得金箍棒——本為大禹治水之定海神針，非龍王所私，
     // 乃天寶現形，唯心猿可御。
@@ -47,22 +47,22 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _ = BAR_HEAVY;
 
     // 悟空親至東海龍宮，四海神兵皆拱伏。
-    next.locations.push(EAST_SEA_DRAGON_PALACE.to_string());
+    state.locations.push(EAST_SEA_DRAGON_PALACE.to_string());
 
     // 金箍棒之来历——大禹治水，天河定針，後歸花果山。
-    next.knowledge.push(HEAVENLY_RIVER_PILLAR.to_string());
-    next.knowledge.push(SEA_TREASURES.to_string());
-    next.knowledge.push(BAR_HEAVY.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(HEAVENLY_RIVER_PILLAR.to_string());
+    state.knowledge.push(SEA_TREASURES.to_string());
+    state.knowledge.push(BAR_HEAVY.to_string());
+    state.knowledge.push(format!(
         "如意金箍棒，原是大禹治水之定海神針，重一萬三千五百斤，\
         被悟空自東海龍宮攜回花果山",
     ));
 
     // 悟空打入幽冥，十代閻君、牛頭馬面，糾集九幽惡鬼，皆被掃蕩。
-    next.locations.push(NETHERWORLD.to_string());
-    next.locations.push(SENLUO_HALL.to_string());
-    next.knowledge.push(BOOK_OF_LIFE_AND_DEATH.to_string());
-    next.knowledge.push(format!(
+    state.locations.push(NETHERWORLD.to_string());
+    state.locations.push(SENLUO_HALL.to_string());
+    state.knowledge.push(BOOK_OF_LIFE_AND_DEATH.to_string());
+    state.knowledge.push(format!(
         "悟空打入幽冥，直闖森羅殿，勾銷生死簿，九幽十類盡除名",
     ));
 }

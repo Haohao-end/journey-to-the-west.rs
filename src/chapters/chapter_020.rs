@@ -28,25 +28,26 @@ const GOLDEN_CICADA: &str = "金蟬脫殼計";
 const TANG_CAPTURED_BY_HUANGFENG: &str = "唐僧為黃風怪所攝";
 
 /// 播放第二十回：黃風嶺唐僧有難，八戒爭先斬虎先鋒。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 黃風嶺路過——八百里黃風嶺，山中有怪。
     for place in [HUANGFENG_MOUNTAIN, HUANGFENG_DONG].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 唐僧被黃風怪攝去——綁在後園定風樁上，此難（第 13 難）之起因。
-    next.knowledge.push(TANG_CAPTURED_BY_HUANGFENG.to_string());
+    state.knowledge.push(TANG_CAPTURED_BY_HUANGFENG.to_string());
 
     // 虎先鋒被斬——金蟬脫殼計敗露，被八戒一鈀築死。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}領五十小妖迎戰，被行者打敗，返路途中反被八戒一鈀築死",
         TIGER_PIONEER
     ));
 
     // 八戒先鋒斬妖——八戒爭先，一鈀將虎先鋒築死。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒一鈀把虎先鋒築死，金蟬脫殼計敗露".to_string());
 
     // 劫難簿「黃風怪阻」（第 13 難）——此回起因；「請求靈吉」（第 14 難）
@@ -60,5 +61,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 定風樁——唐僧綁縛處。
     let _pile = WIND_ANCHOR_PILE;
-    next.tribulations.push(TribulationId::of(13));
+    state.tribulations.push(TribulationId::of(13));
 }

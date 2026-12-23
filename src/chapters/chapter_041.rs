@@ -26,25 +26,28 @@ const FALSE_GUANYIN: &str = "假觀音";
 const GOLDFUNDS_BAG: &str = "销金包袱";
 
 /// 播放第四一回：心猿遭火敗，木母被魔擒。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 紅孩兒火敗行者——三昧真火炽烈，龍王私雨亦不能滅。
-    next.knowledge
+    state
+        .knowledge
         .push("紅孩兒以三昧真火敗行者，龍王私雨不能滅".to_string());
 
     // 火雲洞——號山枯松澗。
-    next.knowledge.push(format!("行者尋至{}", FIRE_CAVE));
+    state.knowledge.push(format!("行者尋至{}", FIRE_CAVE));
 
     // 唐僧被攝——紅孩兒以金蟬脫殼計攝去。
-    next.knowledge.push("唐僧被紅孩兒攝入火雲洞".to_string());
+    state.knowledge.push("唐僧被紅孩兒攝入火雲洞".to_string());
 
     // 八戒被騙——假觀音詐騙，裝入如意袋。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒為假觀音所騙，裝入如意袋".to_string());
 
     // 行者入洞——變銷金包袱，見八戒受縛。
-    next.knowledge
+    state
+        .knowledge
         .push("行者變銷金包袱，潛入火雲洞，見八戒吊於如意袋中".to_string());
-    next.tribulations.push(TribulationId::of(36));
-    next.tribulations.push(TribulationId::of(37));
-    next.tribulations.push(TribulationId::of(38));
+    state.tribulations.push(TribulationId::of(36));
+    state.tribulations.push(TribulationId::of(37));
+    state.tribulations.push(TribulationId::of(38));
 }

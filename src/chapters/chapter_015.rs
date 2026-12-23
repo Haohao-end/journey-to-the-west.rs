@@ -52,47 +52,52 @@ const LIFE_SAVING_HAIRS: &str = "三根救命毫毛";
 const HORSE_TACK: &str = "鞍轡挽手";
 
 /// 播放第十五回：白龍馬化形，收白馬，得救毫毛。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 蛇盤山、鷹愁澗——師徒至此，白龍吞馬。
     for place in [SNAKE_MOUNTAIN, EAGLE_SORROW_STREAM].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 白龍吞馬——唐僧失馬，心灰意冷。
-    next.knowledge.push("白龍在鷹愁澗吞食唐僧白馬".to_string());
+    state.knowledge.push("白龍在鷹愁澗吞食唐僧白馬".to_string());
 
     // 五方揭諦晝夜護持——眾神暗佑。
-    next.knowledge.push("揭諦護持唐僧，眾神暗佑".to_string());
+    state.knowledge.push("揭諦護持唐僧，眾神暗佑".to_string());
 
     // 觀音菩薩現救苦原身，遣揭諦往請。
-    next.knowledge
+    state
+        .knowledge
         .push("菩薩現救苦原身，乘祥光至鷹愁澗".to_string());
 
     // 白龍馬乃西海敖閏之子，奉菩薩之命等候取經人。
-    next.knowledge
+    state
+        .knowledge
         .push("白龍馬乃西海敖閏之子，奉菩薩之命等候取經人".to_string());
 
     // 白龍馬化形——唐僧重新得馬，鞍轡齊全。
-    next.knowledge
+    state
+        .knowledge
         .push("白龍化白馬，得菩薩甘露拂體，鞍轡齊全".to_string());
 
     // 三根救命毫毛——行者隨身法寶。
-    next.knowledge
+    state
+        .knowledge
         .push("行者受三根救命毫毛，可隨機應變".to_string());
 
     // 落伽山山神送鞍轡挽手，山神土地護持。
-    next.knowledge
+    state
+        .knowledge
         .push("山神土地奉菩薩之命贈鞍轡挽手".to_string());
 
     // 唐僧望南禮拜——感菩薩之恩。
-    next.knowledge.push("唐僧望南禮拜，感菩薩恩".to_string());
+    state.knowledge.push("唐僧望南禮拜，感菩薩恩".to_string());
 
     // 劫難簿：陡澗換馬（第 9 難）——鷹愁澗白龍吞馬。
 
     let _dragon = CharacterId::WHITE_DRAGON;
     let _tang = CharacterId::TANG_SANZANG;
     let _monkey = CharacterId::SUN_WUKONG;
-    next.tribulations.push(TribulationId::of(10));
+    state.tribulations.push(TribulationId::of(10));
 }

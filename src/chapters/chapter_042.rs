@@ -27,22 +27,25 @@ const THOUSAND_PETAL_PALM: &str = "千叶莲台";
 const GOOD_CHILD: &str = "善財童子";
 
 /// 播放第四二回：大聖殷勤拜南海，觀音慈善縛紅孩。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 行者假扮牛魔王探洞——以骨肉之情試紅孩兒，反被生辰八字識破。
-    next.knowledge
+    state
+        .knowledge
         .push("行者變牛魔王探火雲洞，紅孩兒疑其非真，以生辰八字駁之".to_string());
 
     // 觀音菩薩親降火雲洞——菩薩慈悲，遠涉南海。
     for place in [SOUTH_SEA, PUTUO_MOUNTAIN, LUOGA_MOUNTAIN].iter() {
-        next.record_location(place);
+        state.record_location(place);
     }
 
     // 天罡刀收紅孩兒——菩薩以刀化蓮臺，童子受戒。
-    next.knowledge
+    state
+        .knowledge
         .push("觀音以天罡刀化千叶莲台，收紅孩兒受戒，賜名善財童子".to_string());
 
     // 五十三參——童子皈依觀音，參拜普陀。
-    next.knowledge
+    state
+        .knowledge
         .push("善財童子五十三參，參參見佛".to_string());
-    next.tribulations.push(TribulationId::of(39));
+    state.tribulations.push(TribulationId::of(39));
 }

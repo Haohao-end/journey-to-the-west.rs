@@ -24,29 +24,34 @@ const WATER_MANSION: &str = "水府";
 const STONE_COFFIN: &str = "石匣";
 
 /// 播放第四八回：魔弄寒風飄大雪，僧思拜佛履層冰。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 通天河結冰——靈感大王降雪作冷，河岸如鏡。
-    next.knowledge
+    state
+        .knowledge
         .push("靈感大王降雪結冰，通天河八百里皆冰".to_string());
 
     for place in [TONGTIAN_RIVER, WATER_MANSION, STONE_COFFIN].iter() {
-        next.record_location(place);
+        state.record_location(place);
     }
 
     // 斑衣鱖婆獻計——降雪結冰，誘唐僧踏冰而渡。
-    next.knowledge
+    state
+        .knowledge
         .push("斑衣鱖婆獻計：降雪結冰，誘唐僧師徒踏冰而渡".to_string());
 
     // 唐僧、八戒、沙僧、白馬墜冰——行者救馬，三眾落水。
-    next.knowledge
+    state
+        .knowledge
         .push("寒冰迸裂，唐僧、八戒、沙僧墜入通天河".to_string());
 
     // 唐僧被擒——妖怪攝回水府，石匣囚之。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧被靈感大王攝回水府，囚於石匣".to_string());
 
     // 八戒、沙僧負水上岸——尋馬、取行李，決心尋妖。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒、沙僧負水上岸，尋唐僧不著，決心尋妖救師".to_string());
-    next.tribulations.push(TribulationId::of(45));
+    state.tribulations.push(TribulationId::of(45));
 }

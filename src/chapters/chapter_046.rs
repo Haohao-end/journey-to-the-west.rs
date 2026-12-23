@@ -27,42 +27,48 @@ const WHITE_DEER: &str = "白鹿";
 const YANG_EWE: &str = "羚羊";
 
 /// 播放第四六回：外道弄強欺正法，心猿顯聖滅諸邪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
-    next.record_location(CLOUD_LADDER);
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
+    state.record_location(CLOUD_LADDER);
 
     // 三斗法：坐禪、猜枚、油鍋。
     for item in [CLOUD_LADDER, BOARD_GAME, OIL_POT].iter() {
-        next.knowledge.push(format!("三仙與行者賭{}", item));
+        state.knowledge.push(format!("三仙與行者賭{}", item));
     }
 
     // 行者坐禪顯聖——蜈蚣叮咬國師，坐禪之賭遂敗。
-    next.knowledge
+    state
+        .knowledge
         .push("行者變蜈蚣叮虎力大仙，坐禪之賭敗".to_string());
 
     // 隔板猜枚——行者三番變物，戲弄道士。
-    next.knowledge
+    state
+        .knowledge
         .push("行者於隔板猜枚中三番變換，道士屢敗".to_string());
 
     // 虎力大仙斬首復活——行者變黃犬銜其頭，道士不能復生。
-    next.knowledge
+    state
+        .knowledge
         .push("虎力大仙斬首，行者變黃犬銜其頭，不能復生，現無頭黃虎原形".to_string());
 
     // 鹿力大仙剖腹——行者變餓鷹叼走其臟腑，現白毛角鹿原形。
-    next.knowledge
+    state
+        .knowledge
         .push("鹿力大仙剖腹，行者變餓鷹叼其臟腑，現白毛角鹿原形".to_string());
 
     // 羊力大仙煠化——冷龍被收，油鍋骨脫皮焦。
-    next.knowledge
+    state
+        .knowledge
         .push("羊力大仙下油鍋，冷龍被收，骨脫皮焦而亡".to_string());
 
     // 車迟國滅妖興僧——三教歸一，敬僧敬道。
-    next.knowledge
+    state
+        .knowledge
         .push("車迟國滅三妖，興佛僧，三教歸一".to_string());
 
     // 劫難簿：祛道興僧（第 35 難）。
 
     let _monkey = CharacterId::SUN_WUKONG;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(43));
-    next.tribulations.push(TribulationId::of(44));
+    state.tribulations.push(TribulationId::of(43));
+    state.tribulations.push(TribulationId::of(44));
 }

@@ -39,17 +39,17 @@ const HUANG_PAOGUAI: &str = "黃袍怪";
 const SOUL_ANCHOR_PILE: &str = "定魂樁";
 
 /// 播放第二八回：花果山群妖聚義，黑松林三藏逢魔。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 花果山焦枯——二郎神放火燒壞，群猴叩問大聖歸來。
     for place in [HUAGUO_MOUNTAIN, WATER_CURTAIN_CAVE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 行者作法呼風——捲碎石擊潰獵戶千餘人馬，收其衣甲兵器，豎「修
     // 重花果山，復整水簾洞，齊天大聖」花旗。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}作法呼風捲碎石，擊潰{}千餘人馬，收其衣甲兵器，豎「修重花果山，\
         復整水簾洞，{}」花旗",
         sun_wukong().name,
@@ -58,27 +58,27 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 群妖聚義——行者逍遙花果山，招魔聚獸，積草屯糧，眾猴稱萬歲。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}逍遙花果山，招魔聚獸，積草屯糧，眾猴稱「{}」",
         sun_wukong().name,
         GIANT_HEAVEN_SAGE
     ));
 
     // 唐僧失散——八戒下山化齋貪睡，沙僧尋之，唐僧獨坐黑松林。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}下山化齋貪睡，沙僧尋之，唐僧獨坐{}失散",
         Character::zhu_bajie().name,
         BLACK_PINE_FOREST
     ));
 
     // 唐僧被攝——誤入寶塔，黃袍怪攔路，縛定魂樁。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}誤入寶塔，為{}所攝，縛{}上",
         "唐僧", HUANG_PAOGUAI, SOUL_ANCHOR_PILE
     ));
 
     // 八戒、沙僧大戰黃袍怪——雲端廝殺數十回合，不分勝負。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}、{}趕至{}，與{}雲端廝殺數十回合，不分勝負",
         Character::zhu_bajie().name,
         Character::sha_wujing().name,

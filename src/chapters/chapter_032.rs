@@ -70,46 +70,53 @@ const BANJIAO_FAN: &str = "芭蕉扇";
 const HUANGJIN_ROPE: &str = "幌金繩";
 
 /// 播放第三二回：功曹傳信，木母（八戒）逢災。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 平頂山——樵子傳言：山中有金角、銀角二魔，畫影圖形捉唐僧。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("樵子告言{}有金角、銀角二魔", PINGDING_MOUNTAIN));
 
     // 日值功曹顯形——行者在雲端趕上責問，功曹囑其護持師父。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}現形報信，行者趕上叱退", RIZHI_GONGCAO));
 
     // 行者變蟭蟟蟲監視八戒巡山。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("行者變{}，暗隨八戒監其巡山", CICADA));
 
     // 八戒偷懶——鑽草坡酣睡，被啄木蟲啄醒，又逢行者再啄。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒巡山偷懶酣睡，被啄木蟲啄醒".to_string());
 
     // 行者再變啄木蟲——八戒疑心四起，驚疑自亂。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("行者變{}，八戒驚疑自亂", WOODPECKER));
 
     // 八戒回謊——以石頭山、石頭洞、釘釘鐵葉門、入內三層搪塞。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "八戒編謊：{}、{}、{}、入內三層",
         STONE_MOUNTAIN, STONE_CAVE, IRON_DOOR
     ));
-    next.knowledge
+    state
+        .knowledge
         .push("八戒朝石頭唱喏，當做唐僧、沙僧、行者三人問答".to_string());
 
     // 行者揭穿——「門上釘子有多少，只說老豬心忙記不真」。
-    next.knowledge.push(format!("行者揭穿{}編謊", BAJIE));
+    state.knowledge.push(format!("行者揭穿{}編謊", BAJIE));
 
     // 八戒再探——被銀角小妖擒獲，擄入蓮花洞。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒巡山再遇群魔，被擄入蓮花洞".to_string());
 
     // 師徒路過。
     for place in [PINGDING_MOUNTAIN, LOTUS_CAVE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
@@ -119,5 +126,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _tang = CharacterId::TANG_SANZANG;
     let _sha = CharacterId::SHA_WUJING;
-    next.tribulations.push(TribulationId::of(25));
+    state.tribulations.push(TribulationId::of(25));
 }

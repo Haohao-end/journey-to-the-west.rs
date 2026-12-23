@@ -29,18 +29,18 @@ const FLIGHT_SPEED: u32 = 108_000;
 const KNOWLEDGE_ENTRIES: &[&str] = &["长生妙道", "地煞七十二变", "筋斗云"];
 
 /// 播放第二回：石猴拜师学艺，得长生妙道、七十二变、筋斗云。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 悟空所学功果登记进世界状态，后续章节（龙宫借宝、花果山称王等）以
     // 此判定他已掌握变化与腾云。
     for entry in KNOWLEDGE_ENTRIES {
-        if !next.knowledge.iter().any(|k| k == entry) {
-            next.knowledge.push(entry.to_string());
+        if !state.knowledge.iter().any(|k| k == entry) {
+            state.knowledge.push(entry.to_string());
         }
     }
 
     // 世界状态记录"悟空已至灵台方寸山修行"的事实。
-    if !next.locations.iter().any(|l| l.contains(MASTER_MOUNTAIN)) {
-        next.locations.push(MASTER_MOUNTAIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(MASTER_MOUNTAIN)) {
+        state.locations.push(MASTER_MOUNTAIN.to_string());
     }
     let _dao = DAOSHU;
     let _dao_skill = HUNDRED_AND_SEVENTY_TWO; // 地煞七十二变

@@ -29,41 +29,48 @@ const WUKONG_ZHONG_DAOMADU: &str = "行者被倒馬毒扎傷頭目";
 const GUANYIN_REVEALS_XIEJING: &str = "觀音顯化指示蝎精本末";
 
 /// 播放第五五回：蝎精色誘，三藏不壞，星官現形，琵琶洞解。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 毒敵山琵琶洞——石屏後的六字門楣，八戒欲以釘鈀築門，被行者止住。
-    if !next.locations.iter().any(|l| l.contains(PILPA_DONG)) {
-        next.locations.push(PILPA_DONG.to_string());
+    if !state.locations.iter().any(|l| l.contains(PILPA_DONG)) {
+        state.locations.push(PILPA_DONG.to_string());
     }
 
     // 唐僧被攝——女怪分person肉餡、鄧沙餡兩盤麵食，要強唐僧做道伴；
     // 三藏寧死不從，衣不解帶、身未沾床，終被綑綁於房廊。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}被{}攝入{}", "唐僧", "蝎子精", PILPA_DONG));
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧堅守清修，不為色誘所動".to_string());
-    next.knowledge.push("唐僧寧死不屈，被蝎精綑綁".to_string());
+    state.knowledge.push("唐僧寧死不屈，被蝎精綑綁".to_string());
 
     // 倒馬毒——行者搗門反被尾鉤扎中，疼痛難禁，敗陣而走；
     // 八戒探路亦被扎嘴唇。此毒非刀斧所傷可比。
-    next.knowledge.push(format!("{}使用{}", "蝎子精", DAOMADU));
-    next.knowledge.push(format!("{}被{}扎傷", "行者", DAOMADU));
-    next.knowledge
+    state.knowledge.push(format!("{}使用{}", "蝎子精", DAOMADU));
+    state.knowledge.push(format!("{}被{}扎傷", "行者", DAOMADU));
+    state
+        .knowledge
         .push("八戒探路亦被倒馬毒扎中嘴唇".to_string());
 
     // 觀音顯化——女怪原是雷音寺聽經之蝎，昔年如來手推，她懷恨以鉤扎
     // 如來拇指；菩薩示現魚籃之像，言己亦近她不得。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}指示告請{}", "觀音菩薩", MAORI_XINGGUAN));
-    next.knowledge
+    state
+        .knowledge
         .push("蝎子精昔在雷音寺聽經，曾扎如來拇指".to_string());
 
     // 昴日星官——自光明宮而下，現大雄雞本相，連叫兩聲，蝎精酥軟伏法。
-    if !next.locations.iter().any(|l| l.contains(GUANGMING_GONG)) {
-        next.locations.push(GUANGMING_GONG.to_string());
+    if !state.locations.iter().any(|l| l.contains(GUANGMING_GONG)) {
+        state.locations.push(GUANGMING_GONG.to_string());
     }
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}現大雄雞本相，制服蝎精", MAORI_XINGGUAN));
-    next.knowledge
+    state
+        .knowledge
         .push("琵琶洞解，唐僧獲救，群女得釋".to_string());
 
     // 劫難簿：琵琶洞受苦。

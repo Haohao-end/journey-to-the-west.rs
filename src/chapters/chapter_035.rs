@@ -57,35 +57,41 @@ const NINE_TAIL_FOX: &str = "九尾狐狸";
 const FENSHEN_FORM: &str = "分身法";
 
 /// 播放第三五回：外道施威欺正法，心猿獲寶伏邪魔。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 行者以紫金紅葫蘆反裝銀角大王——雙魔計窮，金角大王率眾出洞。
-    next.knowledge
+    state
+        .knowledge
         .push("行者以紫金紅葫蘆裝銀角大王，金角大王率眾出洞".to_string());
 
     // 行者奪得幌金繩、七星寶劍、芭蕉扇——雙魔之寶盡歸行者。
-    next.knowledge
+    state
+        .knowledge
         .push("行者奪得幌金繩、七星寶劍、芭蕉扇".to_string());
 
     // 行者以分身法破群妖——金角大王敗走。
-    next.knowledge
+    state
+        .knowledge
         .push("行者使分身法破群妖，金角大王敗走壓龍洞".to_string());
 
     // 行者追至壓龍洞——大戰老奶奶、狐阿七大王，奪七星寶劍。
-    next.knowledge
+    state
+        .knowledge
         .push("行者追至壓龍洞，大戰老奶奶、狐阿七大王".to_string());
 
     // 金角大王被行者以紫金紅葫蘆收伏——化為仙氣，歸還太上老君。
-    next.knowledge
+    state
+        .knowledge
         .push("金角大王被行者以紫金紅葫蘆收伏，化為仙氣".to_string());
 
     // 太上老君親臨——收雙童子、五件寶貝回兜率宮。
-    next.knowledge
+    state
+        .knowledge
         .push("太上老君親臨蓮花洞，收雙童子、五件寶貝回兜率宮".to_string());
 
     // 蓮花洞、壓龍洞路過。
     for place in [LOTUS_CAVE, YALONG_CAVE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
@@ -96,5 +102,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(29));
+    state.tribulations.push(TribulationId::of(29));
 }

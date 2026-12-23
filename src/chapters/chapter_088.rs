@@ -29,30 +29,30 @@ const PIG_FORK: &str = "九齒釘鈀";
 const DEMON_CANE: &str = "降妖寶杖";
 
 /// 播放第八八回：禪到玉華施法會，心猿木母授門人。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 玉華州。
-    if !next.locations.iter().any(|l| l.contains(YUHUA_STATE)) {
-        next.locations.push(YUHUA_STATE.to_string());
+    if !state.locations.iter().any(|l| l.contains(YUHUA_STATE)) {
+        state.locations.push(YUHUA_STATE.to_string());
     }
 
     // 三小王子求師——焚香拜天地，受神力。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}好武，見{}等兵器顯聖，願拜師；焚香拜天地，受神力",
         THREE_PRINCES, "心猿、木母、沙僧"
     ));
 
     // 行者傳神力——三王子各舉得起師之兵器。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "行者傳以神力，大王子舉金箍棒，二王子掄九齒釘鈀，三王子舉降妖寶杖",
     ));
 
     // 鐵匠依樣打造兵器——霞光沖天，瑞氣罩地。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "鐵匠依樣打造金箍棒、九齒釘鈀、降妖寶杖；一放光芒，瑞氣沖天",
     ));
 
     // 豹頭山黃獅精夜盜三寶——奔祖翁九靈元聖而去。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}夜盜三寶，奔豹頭山{}而去，投其祖翁九靈元聖",
         "黃獅精", HUKOU_CAVERN
     ));

@@ -1,6 +1,8 @@
 //! 章节分发器。每一回对应 `src/chapters/chapter_XXX.rs` 一个模块，
 //! 按 `chapter` 编号分发到对应实现。
 
+use crate::world::WorldState;
+
 pub mod chapter_001;
 pub mod chapter_002;
 pub mod chapter_003;
@@ -107,410 +109,406 @@ pub mod chapter_100;
 /// # Errors
 /// 若章节未实现（`src/chapters/chapter_{chapter:03}.rs` 不存在），
 /// 返回明确错误，而非静默返回成功。
-pub fn run(
-    chapter: u32,
-    state: &crate::world::WorldState,
-    next: &mut crate::world::WorldState,
-) -> Result<(), String> {
+pub fn run(chapter: u32, state: &mut WorldState) -> Result<(), String> {
     let chapter_result: Result<(), String> = match chapter {
         1 => {
-            chapter_001::run_chapter(chapter, state, next);
+            chapter_001::run_chapter(chapter, state);
             Ok(())
         }
         2 => {
-            chapter_002::run_chapter(chapter, state, next);
+            chapter_002::run_chapter(chapter, state);
             Ok(())
         }
         3 => {
-            chapter_003::run_chapter(chapter, state, next);
+            chapter_003::run_chapter(chapter, state);
             Ok(())
         }
         4 => {
-            chapter_004::run_chapter(chapter, state, next);
+            chapter_004::run_chapter(chapter, state);
             Ok(())
         }
         5 => {
-            chapter_005::run_chapter(chapter, state, next);
+            chapter_005::run_chapter(chapter, state);
             Ok(())
         }
         6 => {
-            chapter_006::run_chapter(chapter, state, next);
+            chapter_006::run_chapter(chapter, state);
             Ok(())
         }
         7 => {
-            chapter_007::run_chapter(chapter, state, next);
+            chapter_007::run_chapter(chapter, state);
             Ok(())
         }
         8 => {
-            chapter_008::run_chapter(chapter, state, next);
+            chapter_008::run_chapter(chapter, state);
             Ok(())
         }
         9 => {
-            chapter_009::run_chapter(chapter, state, next);
+            chapter_009::run_chapter(chapter, state);
             Ok(())
         }
         10 => {
-            chapter_010::run_chapter(chapter, state, next);
+            chapter_010::run_chapter(chapter, state);
             Ok(())
         }
         11 => {
-            chapter_011::run_chapter(chapter, state, next);
+            chapter_011::run_chapter(chapter, state);
             Ok(())
         }
         12 => {
-            chapter_012::run_chapter(chapter, state, next)?;
+            chapter_012::run_chapter(chapter, state)?;
             Ok(())
         }
         13 => {
-            chapter_013::run_chapter(chapter, state, next);
+            chapter_013::run_chapter(chapter, state);
             Ok(())
         }
         14 => {
-            chapter_014::run_chapter(chapter, state, next)?;
+            chapter_014::run_chapter(chapter, state)?;
             Ok(())
         }
         15 => {
-            chapter_015::run_chapter(chapter, state, next);
+            chapter_015::run_chapter(chapter, state);
             Ok(())
         }
         16 => {
-            chapter_016::run_chapter(chapter, state, next);
+            chapter_016::run_chapter(chapter, state);
             Ok(())
         }
         17 => {
-            chapter_017::run_chapter(chapter, state, next);
+            chapter_017::run_chapter(chapter, state);
             Ok(())
         }
         18 => {
-            chapter_018::run_chapter(chapter, state, next);
+            chapter_018::run_chapter(chapter, state);
             Ok(())
         }
         19 => {
-            chapter_019::run_chapter(chapter, state, next)?;
+            chapter_019::run_chapter(chapter, state)?;
             Ok(())
         }
         20 => {
-            chapter_020::run_chapter(chapter, state, next);
+            chapter_020::run_chapter(chapter, state);
             Ok(())
         }
         21 => {
-            chapter_021::run_chapter(chapter, state, next);
+            chapter_021::run_chapter(chapter, state);
             Ok(())
         }
         22 => {
-            chapter_022::run_chapter(chapter, state, next)?;
+            chapter_022::run_chapter(chapter, state)?;
             Ok(())
         }
         23 => {
-            chapter_023::run_chapter(chapter, state, next);
+            chapter_023::run_chapter(chapter, state);
             Ok(())
         }
         24 => {
-            chapter_024::run_chapter(chapter, state, next);
+            chapter_024::run_chapter(chapter, state);
             Ok(())
         }
         25 => {
-            chapter_025::run_chapter(chapter, state, next)?;
+            chapter_025::run_chapter(chapter, state)?;
             Ok(())
         }
         26 => {
-            chapter_026::run_chapter(chapter, state, next);
+            chapter_026::run_chapter(chapter, state);
             Ok(())
         }
         27 => {
-            chapter_027::run_chapter(chapter, state, next)?;
+            chapter_027::run_chapter(chapter, state)?;
             Ok(())
         }
         28 => {
-            chapter_028::run_chapter(chapter, state, next);
+            chapter_028::run_chapter(chapter, state);
             Ok(())
         }
         29 => {
-            chapter_029::run_chapter(chapter, state, next);
+            chapter_029::run_chapter(chapter, state);
             Ok(())
         }
         30 => {
-            chapter_030::run_chapter(chapter, state, next);
+            chapter_030::run_chapter(chapter, state);
             Ok(())
         }
         31 => {
-            chapter_031::run_chapter(chapter, state, next)?;
+            chapter_031::run_chapter(chapter, state)?;
             Ok(())
         }
         32 => {
-            chapter_032::run_chapter(chapter, state, next);
+            chapter_032::run_chapter(chapter, state);
             Ok(())
         }
         33 => {
-            chapter_033::run_chapter(chapter, state, next);
+            chapter_033::run_chapter(chapter, state);
             Ok(())
         }
         34 => {
-            chapter_034::run_chapter(chapter, state, next);
+            chapter_034::run_chapter(chapter, state);
             Ok(())
         }
         35 => {
-            chapter_035::run_chapter(chapter, state, next);
+            chapter_035::run_chapter(chapter, state);
             Ok(())
         }
         36 => {
-            chapter_036::run_chapter(chapter, state, next);
+            chapter_036::run_chapter(chapter, state);
             Ok(())
         }
         37 => {
-            chapter_037::run_chapter(chapter, state, next);
+            chapter_037::run_chapter(chapter, state);
             Ok(())
         }
         38 => {
-            chapter_038::run_chapter(chapter, state, next);
+            chapter_038::run_chapter(chapter, state);
             Ok(())
         }
         39 => {
-            chapter_039::run_chapter(chapter, state, next);
+            chapter_039::run_chapter(chapter, state);
             Ok(())
         }
         40 => {
-            chapter_040::run_chapter(chapter, state, next);
+            chapter_040::run_chapter(chapter, state);
             Ok(())
         }
         41 => {
-            chapter_041::run_chapter(chapter, state, next);
+            chapter_041::run_chapter(chapter, state);
             Ok(())
         }
         42 => {
-            chapter_042::run_chapter(chapter, state, next);
+            chapter_042::run_chapter(chapter, state);
             Ok(())
         }
         43 => {
-            chapter_043::run_chapter(chapter, state, next);
+            chapter_043::run_chapter(chapter, state);
             Ok(())
         }
         44 => {
-            chapter_044::run_chapter(chapter, state, next);
+            chapter_044::run_chapter(chapter, state);
             Ok(())
         }
         45 => {
-            chapter_045::run_chapter(chapter, state, next);
+            chapter_045::run_chapter(chapter, state);
             Ok(())
         }
         46 => {
-            chapter_046::run_chapter(chapter, state, next);
+            chapter_046::run_chapter(chapter, state);
             Ok(())
         }
         47 => {
-            chapter_047::run_chapter(chapter, state, next);
+            chapter_047::run_chapter(chapter, state);
             Ok(())
         }
         48 => {
-            chapter_048::run_chapter(chapter, state, next);
+            chapter_048::run_chapter(chapter, state);
             Ok(())
         }
         49 => {
-            chapter_049::run_chapter(chapter, state, next);
+            chapter_049::run_chapter(chapter, state);
             Ok(())
         }
         50 => {
-            chapter_050::run_chapter(chapter, state, next);
+            chapter_050::run_chapter(chapter, state);
             Ok(())
         }
         51 => {
-            chapter_051::run_chapter(chapter, state, next);
+            chapter_051::run_chapter(chapter, state);
             Ok(())
         }
         52 => {
-            chapter_052::run_chapter(chapter, state, next);
+            chapter_052::run_chapter(chapter, state);
             Ok(())
         }
         53 => {
-            chapter_053::run_chapter(chapter, state, next);
+            chapter_053::run_chapter(chapter, state);
             Ok(())
         }
         54 => {
-            chapter_054::run_chapter(chapter, state, next);
+            chapter_054::run_chapter(chapter, state);
             Ok(())
         }
         55 => {
-            chapter_055::run_chapter(chapter, state, next);
+            chapter_055::run_chapter(chapter, state);
             Ok(())
         }
         56 => {
-            chapter_056::run_chapter(chapter, state, next);
+            chapter_056::run_chapter(chapter, state);
             Ok(())
         }
         57 => {
-            chapter_057::run_chapter(chapter, state, next);
+            chapter_057::run_chapter(chapter, state);
             Ok(())
         }
         58 => {
-            chapter_058::run_chapter(chapter, state, next);
+            chapter_058::run_chapter(chapter, state);
             Ok(())
         }
         59 => {
-            chapter_059::run_chapter(chapter, state, next);
+            chapter_059::run_chapter(chapter, state);
             Ok(())
         }
         60 => {
-            chapter_060::run_chapter(chapter, state, next);
+            chapter_060::run_chapter(chapter, state);
             Ok(())
         }
         61 => {
-            chapter_061::run_chapter(chapter, state, next);
+            chapter_061::run_chapter(chapter, state);
             Ok(())
         }
         62 => {
-            chapter_062::run_chapter(chapter, state, next);
+            chapter_062::run_chapter(chapter, state);
             Ok(())
         }
         63 => {
-            chapter_063::run_chapter(chapter, state, next);
+            chapter_063::run_chapter(chapter, state);
             Ok(())
         }
         64 => {
-            chapter_064::run_chapter(chapter, state, next);
+            chapter_064::run_chapter(chapter, state);
             Ok(())
         }
         65 => {
-            chapter_065::run_chapter(chapter, state, next);
+            chapter_065::run_chapter(chapter, state);
             Ok(())
         }
         66 => {
-            chapter_066::run_chapter(chapter, state, next);
+            chapter_066::run_chapter(chapter, state);
             Ok(())
         }
         67 => {
-            chapter_067::run_chapter(chapter, state, next);
+            chapter_067::run_chapter(chapter, state);
             Ok(())
         }
         68 => {
-            chapter_068::run_chapter(chapter, state, next);
+            chapter_068::run_chapter(chapter, state);
             Ok(())
         }
         69 => {
-            chapter_069::run_chapter(chapter, state, next);
+            chapter_069::run_chapter(chapter, state);
             Ok(())
         }
         70 => {
-            chapter_070::run_chapter(chapter, state, next);
+            chapter_070::run_chapter(chapter, state);
             Ok(())
         }
         71 => {
-            chapter_071::run_chapter(chapter, state, next);
+            chapter_071::run_chapter(chapter, state);
             Ok(())
         }
         72 => {
-            chapter_072::run_chapter(chapter, state, next);
+            chapter_072::run_chapter(chapter, state);
             Ok(())
         }
         73 => {
-            chapter_073::run_chapter(chapter, state, next);
+            chapter_073::run_chapter(chapter, state);
             Ok(())
         }
         74 => {
-            chapter_074::run_chapter(chapter, state, next);
+            chapter_074::run_chapter(chapter, state);
             Ok(())
         }
         75 => {
-            chapter_075::run_chapter(chapter, state, next);
+            chapter_075::run_chapter(chapter, state);
             Ok(())
         }
         76 => {
-            chapter_076::run_chapter(chapter, state, next);
+            chapter_076::run_chapter(chapter, state);
             Ok(())
         }
         77 => {
-            chapter_077::run_chapter(chapter, state, next);
+            chapter_077::run_chapter(chapter, state);
             Ok(())
         }
         78 => {
-            chapter_078::run_chapter(chapter, state, next);
+            chapter_078::run_chapter(chapter, state);
             Ok(())
         }
         79 => {
-            chapter_079::run_chapter(chapter, state, next);
+            chapter_079::run_chapter(chapter, state);
             Ok(())
         }
         80 => {
-            chapter_080::run_chapter(chapter, state, next);
+            chapter_080::run_chapter(chapter, state);
             Ok(())
         }
         81 => {
-            chapter_081::run_chapter(chapter, state, next);
+            chapter_081::run_chapter(chapter, state);
             Ok(())
         }
         82 => {
-            chapter_082::run_chapter(chapter, state, next);
+            chapter_082::run_chapter(chapter, state);
             Ok(())
         }
         83 => {
-            chapter_083::run_chapter(chapter, state, next);
+            chapter_083::run_chapter(chapter, state);
             Ok(())
         }
         84 => {
-            chapter_084::run_chapter(chapter, state, next);
+            chapter_084::run_chapter(chapter, state);
             Ok(())
         }
         85 => {
-            chapter_085::run_chapter(chapter, state, next);
+            chapter_085::run_chapter(chapter, state);
             Ok(())
         }
         86 => {
-            chapter_086::run_chapter(chapter, state, next);
+            chapter_086::run_chapter(chapter, state);
             Ok(())
         }
         87 => {
-            chapter_087::run_chapter(chapter, state, next);
+            chapter_087::run_chapter(chapter, state);
             Ok(())
         }
         88 => {
-            chapter_088::run_chapter(chapter, state, next);
+            chapter_088::run_chapter(chapter, state);
             Ok(())
         }
         89 => {
-            chapter_089::run_chapter(chapter, state, next);
+            chapter_089::run_chapter(chapter, state);
             Ok(())
         }
         90 => {
-            chapter_090::run_chapter(chapter, state, next);
+            chapter_090::run_chapter(chapter, state);
             Ok(())
         }
         91 => {
-            chapter_091::run_chapter(chapter, state, next);
+            chapter_091::run_chapter(chapter, state);
             Ok(())
         }
         92 => {
-            chapter_092::run_chapter(chapter, state, next);
+            chapter_092::run_chapter(chapter, state);
             Ok(())
         }
         93 => {
-            chapter_093::run_chapter(chapter, state, next);
+            chapter_093::run_chapter(chapter, state);
             Ok(())
         }
         94 => {
-            chapter_094::run_chapter(chapter, state, next);
+            chapter_094::run_chapter(chapter, state);
             Ok(())
         }
         95 => {
-            chapter_095::run_chapter(chapter, state, next);
+            chapter_095::run_chapter(chapter, state);
             Ok(())
         }
         96 => {
-            chapter_096::run_chapter(chapter, state, next);
+            chapter_096::run_chapter(chapter, state);
             Ok(())
         }
         97 => {
-            chapter_097::run_chapter(chapter, state, next);
+            chapter_097::run_chapter(chapter, state);
             Ok(())
         }
         98 => {
-            chapter_098::run_chapter(chapter, state, next);
+            chapter_098::run_chapter(chapter, state);
             Ok(())
         }
         99 => {
-            chapter_099::run_chapter(chapter, state, next);
+            chapter_099::run_chapter(chapter, state);
             Ok(())
         }
         100 => {
-            chapter_100::run_chapter(chapter, state, next)?;
+            chapter_100::run_chapter(chapter, state)?;
             Ok(())
         }
         chapter => Err(format!(

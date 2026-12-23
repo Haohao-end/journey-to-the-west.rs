@@ -35,33 +35,38 @@ const SHARIRA宝: &str = "舍利佛寶";
 const JIUYE_LINGZHI: &str = "九葉靈芝";
 
 /// 播放第六二回：滌垢洗心惟掃塔，縛魔歸主乃修身。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 祭賽國——三藏掃塔，遇負冤僧眾。
     for place in [JISAI_STATE, GOLDEN_LIGHT_TEMPLE, FULONG_TEMPLE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 掃塔捉妖——塔頂賭酒二怪，被行者擒獲。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧掃塔，行者擒塔頂賭酒二怪奔波兒灞、灞波兒奔".to_string());
 
     // 金光寺負冤——僧眾披枷戴鎖，誣陷盜塔寶。
-    next.knowledge
+    state
+        .knowledge
         .push("金光寺僧披枷戴鎖，誣稱盜塔寶而負冤".to_string());
 
     // 塔寶被污——血雨污塔，舍利佛寶被萬聖龍王奪去。
-    next.knowledge
+    state
+        .knowledge
         .push("金光寺塔寶被污，舍利佛寶為萬聖龍王所奪".to_string());
 
     // 九葉靈芝——龍女偷取溫養舍利，塔寶生光之源。
-    next.knowledge
+    state
+        .knowledge
         .push("九葉靈芝草溫養舍利佛寶，金光塔頂重放光彩".to_string());
 
     // 九頭蟲被縛——二郎顯聖助戰，細犬咬其頭，九頭蟲敗走北海；
     // 佛寶、靈芝由行者詐取而復歸塔中。
-    next.knowledge
+    state
+        .knowledge
         .push("九頭蟲為二郎神所敗，舍利佛寶與九葉靈芝復歸塔中".to_string());
 
     // 劫難簿——賽城掃塔（第 50 難）。
@@ -70,5 +75,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _wukong = CharacterId::SUN_WUKONG;
     let _bajie = CharacterId::ZHU_BAJIE;
     let _nine = NINE_HEADED_DEMON;
-    next.tribulations.push(TribulationId::of(49));
+    state.tribulations.push(TribulationId::of(49));
 }

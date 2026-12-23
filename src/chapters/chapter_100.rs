@@ -8,7 +8,7 @@
 //! 4. 真經必須已在第九十八回取得（`knowledge` 含「真經」）；
 //! 5. 還朝（長安）是本章的劇情事件，不是前置條件；
 //! 6. 前置校驗全部通過之後，才允許變更世界狀態（還朝 / 獻經 / 五聖成真）。
-//!    任何一條前置校驗失敗，本章不得修改 `next`（不接受部分寫入）。
+//!    任何一條前置校驗失敗，本章不得修改 `state`（不接受部分寫入）。
 
 use crate::world::{Character, CharacterId, SutraState, TribulationId, WorldState};
 
@@ -28,7 +28,7 @@ const REQUIRED_PILGRIMS: [CharacterId; 5] = [
 ];
 
 /// 播放第一百回：徑回東土，五聖成真。
-pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> Result<(), String> {
+pub fn run_chapter(chapter: u32, state: &mut WorldState) -> Result<(), String> {
     assert_eq!(chapter, 100);
 
     // ---------- 前置校驗（在改寫 world 之前完成，失敗即返回，零修改） ----------
@@ -113,31 +113,34 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
 
     // 還朝——唐僧師徒駕風回東，至長安城外，太宗出城迎接。此乃真實事件：
     // 登記長安、望經樓，供後續章節核验。
-    next.record_location("長安");
-    next.record_location("望經樓");
-    next.knowledge
+    state.record_location("長安");
+    state.record_location("望經樓");
+    state
+        .knowledge
         .push("唐僧師徒還朝，太宗出城迎接".to_string());
 
     // 唐僧師徒取得真經——唐僧師徒四眾立於朝堂，金光燦然，百官驚異，
     // 唐僧獻經上朝。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧师徒取得真经，至大雷音寺还朝，太宗出城迎接".to_string());
 
     // 唐僧師徒四眾立於丹墀。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}师徒{}人立于朝堂，金光灿然，百官惊异",
         CharacterId::TANG_SANZANG,
         4
     ));
 
     // 唐僧師徒取得真經——唐僧師徒四眾立於朝堂，金聖成佛，正果圓成。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}师徒取得真经，功行圆满，五圣成真",
         CharacterId::TANG_SANZANG
     ));
 
     // 五聖成真——唐僧師徒五人成正果，功行圓滿，功德圓滿。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}师徒五圣成真", CharacterId::TANG_SANZANG));
 
     Ok(())

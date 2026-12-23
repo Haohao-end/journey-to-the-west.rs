@@ -30,23 +30,25 @@ const JINJIE_SHIBA_GONG: &str = "勁節十八公";
 const XINGXIAN: &str = "杏仙";
 
 /// 播放第六四回：荊棘嶺悟能努力，木仙庵三藏談詩。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 荊棘嶺——莽蕩棘林八百里，八戒變身開道。
-    if !next.locations.iter().any(|l| l.contains(JINGJI_MOUNTAIN)) {
-        next.locations.push(JINGJI_MOUNTAIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(JINGJI_MOUNTAIN)) {
+        state.locations.push(JINGJI_MOUNTAIN.to_string());
     }
 
     // 木仙庵談詩——十八公、杏仙邀三藏賦詩談禪，一夜逍遙。
-    if !next.locations.iter().any(|l| l.contains(MUXIAN_AN)) {
-        next.locations.push(MUXIAN_AN.to_string());
+    if !state.locations.iter().any(|l| l.contains(MUXIAN_AN)) {
+        state.locations.push(MUXIAN_AN.to_string());
     }
 
     // 悟能努力——八戒變化身軀，雙手開山破棘，師徒得度。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒變化身軀，開破荊棘嶺八百里棘林".to_string());
 
     // 木仙談詩——三藏與孤直公、凌空子、拂雲叟、勁節十八公賦詩酬和。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧與木仙庵十八公賦詩談禪，杏仙獻醜求偶".to_string());
 
     // 劫難簿——取寶救僧（第 51 難）、棘林吟詠（第 52 難）。
@@ -54,6 +56,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _wukong = CharacterId::SUN_WUKONG;
     let _bajie = CharacterId::ZHU_BAJIE;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(51));
-    next.tribulations.push(TribulationId::of(52));
+    state.tribulations.push(TribulationId::of(51));
+    state.tribulations.push(TribulationId::of(52));
 }

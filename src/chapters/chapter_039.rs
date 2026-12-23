@@ -52,38 +52,44 @@ const SAMADHI_FIRE: &str = "三昧真火";
 const DIAMOND_RING: &str = "金剛琢";
 
 /// 播放第三九回：一粒丹砂天上得，三年故主世間生。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 行者頭痛——唐僧再念緊箍咒，行者哀告往陰司查勘國王魂魄。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧再念緊箍咒，行者頭痛，哀告往陰司查勘國王魂魄".to_string());
 
     // 八戒挑唆——八戒又言陽世醫活之法，唐僧信之再念咒。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒挑唆行者陽世醫活國王，唐僧再念緊箍咒".to_string());
 
     // 行者許諾——行者許以陽世醫活國王，唐僧方止咒。
-    next.knowledge.push("行者許諾陽世醫活國王".to_string());
+    state.knowledge.push("行者許諾陽世醫活國王".to_string());
 
     // 行者上三十三天——縱筋斗雲直入南天門，不謁靈霄寶殿，徑上兜率宮。
-    next.knowledge
+    state
+        .knowledge
         .push("行者縱筋斗雲直入南天門，徑上三十三天兜率宮".to_string());
 
     // 老君賜丹——太上老君憐其功，賜九轉還魂丹一粒。
-    next.knowledge
+    state
+        .knowledge
         .push("太上老君賜行者九轉還魂丹一粒".to_string());
 
     // 國王復活——行者噙丹回寺，塞國王口中，國王遂活，登金鑾寶座。
-    next.knowledge
+    state
+        .knowledge
         .push("行者噙九轉還魂丹回寺，國王遂活，登金鑾寶座".to_string());
 
     // 國王與娘娘、太子相認——玉圭為憑，滿朝歡賀。
-    next.knowledge
+    state
+        .knowledge
         .push("國王以白玉珪與娘娘、太子相認，滿朝歡賀".to_string());
 
     // 烏雞國、金鑾殿路過。
     for place in [BAOLIN_TEMPLE, GOLDEN_HALL].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
@@ -94,5 +100,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(33));
+    state.tribulations.push(TribulationId::of(33));
 }

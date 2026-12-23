@@ -39,7 +39,7 @@ const LION_TENDER: &str = "獅奴";
 const NINE_HEADED_LION: &str = "九頭獅子";
 
 /// 播放第九〇回：師獅授受同歸一，盜道纏禪靜九靈。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 豹頭山、虎口洞、竹節山、九曲盤桓洞、妙巖宮。
     for place in [
         BAOTOU_MOUNTAIN,
@@ -50,52 +50,54 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ]
     .iter()
     {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 黃獅精虛設釘鈀宴——盜道之始。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}虛設釘鈀宴，盜{}，引{}下凡糾纏",
         "黃獅精", "九齒釘鈀", NINE_LION_SAGE
     ));
 
     // 九靈元聖率六孫下凡——師獅授受，同歸一體。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}率六孫下凡，至玉華州城中噙走{}、玉華王父子及八戒",
         NINE_LION_SAGE, "唐僧"
     ));
 
     // 八戒被擒——盜道纏禪，苦受柳棍。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "八戒遭{}刑罰，受苦不屈；{}遁去，燒死三小妖，救出沙僧",
         "柳棍刑罰", "行者"
     ));
 
     // 揭諦金甲押竹節山土地——土地言天尊是主人公。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "揭諦、金甲神將押竹節山土地至：{}乃{}座下{}，須往妙巖宮請天尊收伏",
         NINE_LION_SAGE, TIANZUN_TITLE, NINE_HEADED_LION
     ));
 
     // 天尊喚獅奴，騎獅下降——念咒收伏九靈。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}喚獅奴，騎獅下降；{}至洞門索戰，{}念咒收伏",
         TIANZUN_TITLE, "行者", NINE_LION_SAGE
     ));
 
     // 唐僧、王子、八戒、沙僧俱釋；火燒九曲盤桓洞。
-    next.knowledge
+    state
+        .knowledge
         .push("師徒王子俱釋，火燒九曲盤桓洞，玉華太平".to_string());
 
     // 兵器鑄成：金箍棒千斤，九齒釘鈀、降妖寶杖各八百斤。
-    next.knowledge
+    state
+        .knowledge
         .push("金箍棒千斤，九齒釘鈀、降妖寶杖各八百斤，王子皆能操演".to_string());
 
     // 劫難簿——竹節山遭難（第七十五難）。
 
     // 唐僧被九口噙走——持有关系显式记录：唐僧本体转移给九靈元聖。
     // 实体进入 held.tang，原持有者失去实体（真实所有权转移）。
-    next.capture(CharacterId::TANG_SANZANG, CharacterId::TIANZUN);
+    let _ = state.capture(CharacterId::TANG_SANZANG, CharacterId::TIANZUN);
 }

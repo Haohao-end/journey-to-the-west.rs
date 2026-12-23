@@ -35,11 +35,7 @@ const SEVEN_STAR_WHIP: &str = "七星鞭";
 const TREE_LIFEBEAT_PACT: &str = "活樹之約";
 
 /// 播放第二五回：鎮元仙趕捉取經僧，孫行者大鬧五莊觀。
-pub fn run_chapter(
-    _chapter: u32,
-    _state: &WorldState,
-    next: &mut WorldState,
-) -> Result<(), String> {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) -> Result<(), String> {
     // 團隊完整性：收白龙马前，唐僧、悟空、八戒、沙僧已在團隊。
     for id in [
         CharacterId::TANG_SANZANG,
@@ -47,7 +43,7 @@ pub fn run_chapter(
         CharacterId::ZHU_BAJIE,
         CharacterId::SHA_WUJING,
     ] {
-        if !next.pilgrims.contains(&id) {
+        if !state.pilgrims.contains(&id) {
             return Err(format!(
                 "第 25 回需要唐僧、悟空、八戒、沙僧已在团队；{} 尚未随队",
                 Character::name_of(id)
@@ -56,27 +52,27 @@ pub fn run_chapter(
     }
 
     // 行者認罪——兄弟三人各食一枚人參果，實言不隱。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}向唐僧實言：兄弟三人各食一枚{}，不求掩飾",
         sun_wukong().name,
         "人參果"
     ));
 
     // 大仙袖裏乾坤——四僧一馬一行李盡籠入袖，縛唐僧殿柱。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}使「袖裏乾坤」，將四僧一馬一行李盡籠入袖，縛唐僧於殿柱",
         ZHENYUAN_DAXIAN
     ));
 
     // 行者受鞭——先打三十，再打三十；行者變熟鐵腿免刑，鞭打反光亮。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}受{}三十鞭而不疼，變熟鐵腿免刑",
         sun_wukong().name,
         SEVEN_STAR_WHIP
     ));
 
     // 行者推倒靈根園大樹——金箍棒劈下，枒開葉落，根出枝傷。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}使{}將{}推倒，地上果無半枚，悉皆遇土而入",
         sun_wukong().name,
         RUYI_BATON,
@@ -85,7 +81,7 @@ pub fn run_chapter(
 
     // 活樹之約——行者三日海上求方，救活大樹則拜兄弟子相敬，逾期念
     // 緊箍兒咒。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}向大仙立下「活樹之約」：三日內求得醫樹之法，否則甘受{}念{}咒",
         sun_wukong().name,
         "唐僧",
@@ -93,7 +89,7 @@ pub fn run_chapter(
     ));
 
     // 油鍋脫身——行者變石獅子入鍋，大仙擊鍋，鍋漏破底，知其難治。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}變石獅子臥油鍋中，{}擊鍋，鍋漏破底，大仙知其難治，暫饒行者",
         sun_wukong().name,
         "鎮元大仙"
@@ -107,11 +103,11 @@ pub fn run_chapter(
     let _sha = Character::sha_wujing();
 
     // 收白龙马入團隊——白龍馬化為腳力，唐僧四眾一馬，師徒五人齊集。
-    if next.pilgrims.contains(&CharacterId::WHITE_DRAGON) {
+    if state.pilgrims.contains(&CharacterId::WHITE_DRAGON) {
         return Err("白龙马已在团队，不可重复登记".to_string());
     }
-    next.pilgrims.push(CharacterId::WHITE_DRAGON);
-    next.knowledge.push(format!(
+    state.pilgrims.push(CharacterId::WHITE_DRAGON);
+    state.knowledge.push(format!(
         "{}化為白龙馬，為西行腳力，師徒五人齊集",
         Character::white_dragon().name
     ));

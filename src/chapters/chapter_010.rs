@@ -85,52 +85,58 @@ const WRONG_DEATH_CIVIL: &str = "枉死城";
 const RUYI_GOLDBAR: &str = "金箍棒";
 
 /// 播放第十回：老龍王拙計犯天條，魏丞相遺書託冥吏。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 涇河岸邊——漁樵相別，張稍得賣卦之術。
-    next.locations.push(JING_RIVER.to_string());
-    next.knowledge.push(ZHANG_SHAO.to_string());
-    next.knowledge.push(LI_DING.to_string());
-    next.knowledge.push(format!(
+    state.locations.push(JING_RIVER.to_string());
+    state.knowledge.push(ZHANG_SHAO.to_string());
+    state.knowledge.push(LI_DING.to_string());
+    state.knowledge.push(format!(
         "漁翁{}、樵夫{}相別，{}道長安城西門街上賣卦先生袁守誠，袖傳一課，百下百著",
         ZHANG_SHAO, LI_DING, ZHANG_SHAO
     ));
 
     // 袁守誠——欽天監臺正袁天罡之叔父。
-    next.knowledge.push(FORTUNE_TELLER.to_string());
-    next.knowledge.push(YUAN_SHOUCHENG.to_string());
-    next.knowledge.push(YUAN_TIANGANG.to_string());
+    state.knowledge.push(FORTUNE_TELLER.to_string());
+    state.knowledge.push(YUAN_SHOUCHENG.to_string());
+    state.knowledge.push(YUAN_TIANGANG.to_string());
 
     // 涇河龍王——八河都總管，因改時辰、克雨點犯天條。
-    next.knowledge.push(JING_HE_DRAGON.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(JING_HE_DRAGON.to_string());
+    state.knowledge.push(format!(
         "涇河龍王夜至皇宮門首求見{}，叩首哀告",
         TANG_TAI_ZONG
     ));
-    next.knowledge
+    state
+        .knowledge
         .push("唐太宗夢醒念念不忘，設朝文武獨不見魏徵".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push(format!("太宗以計留{}，命其在御前弈棋，不得出宮", WEI_ZHENG));
 
     // 魏徵——人曹官，夢斬涇河老龍。
-    next.knowledge.push(WEI_ZHENG.to_string());
-    next.knowledge
+    state.knowledge.push(WEI_ZHENG.to_string());
+    state
+        .knowledge
         .push("魏徵奉玉帝金旨，午時三刻夢斬涇河老龍".to_string());
 
     // 觀音菩薩——領佛旨，上東土尋取經人。
-    next.knowledge.push(GUANYIN.to_string());
-    next.knowledge
+    state.knowledge.push(GUANYIN.to_string());
+    state
+        .knowledge
         .push("觀音菩薩領佛旨，上東土尋取經人，夜聞鬼泣神號，特來喝退業龍".to_string());
 
     // 酆都判官崔判官——魏徵遺書所託。
-    next.knowledge.push(CUI_PAN_GUAN.to_string());
-    next.knowledge
+    state.knowledge.push(CUI_PAN_GUAN.to_string());
+    state
+        .knowledge
         .push("魏徵遣使賫書赴冥府，託酆都掌案判官崔判官".to_string());
 
     // 唐太宗死而復生——歷六道輪迴、枉死城。
-    next.knowledge.push(TANG_TAI_ZONG.to_string());
-    next.knowledge.push(NETHERWORLD.to_string());
-    next.knowledge.push(SIX_PATHS.to_string());
-    next.knowledge.push(WRONG_DEATH_CIVIL.to_string());
-    next.knowledge
+    state.knowledge.push(TANG_TAI_ZONG.to_string());
+    state.knowledge.push(NETHERWORLD.to_string());
+    state.knowledge.push(SIX_PATHS.to_string());
+    state.knowledge.push(WRONG_DEATH_CIVIL.to_string());
+    state
+        .knowledge
         .push("唐太宗死而復生，歷六道輪迴、枉死城，賜錢賙鬼，得歸陽世".to_string());
 }

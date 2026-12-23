@@ -48,57 +48,66 @@ const TWO_HEARTS_UNIFIED: &str = "二心既滅真性存";
 const SONGGU_ZHOU: &str = "鬆箍兒咒";
 
 /// 播放第五八回：真假美猴王爭持，如來說破，二心歸一。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 靈山——假行者負金箍棒至靈山，欲取代唐僧師徒，真行者亦至，
     // 兩猴爭持，一棒對一棒。
-    if !next.locations.iter().any(|l| l.contains(LING_SHAN)) {
-        next.locations.push(LING_SHAN.to_string());
+    if !state.locations.iter().any(|l| l.contains(LING_SHAN)) {
+        state.locations.push(LING_SHAN.to_string());
     }
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}假行者負棒至{}，欲取代唐僧師徒",
         "假猴王", LING_SHAN
     ));
-    next.knowledge
+    state
+        .knowledge
         .push("真行者亦至，兩猴爭持於如來之前".to_string());
 
     // 靈霄殿——天兵圍守，雷公電母、二十八宿齊出，皆不能辨、不能擒。
-    if !next.locations.iter().any(|l| l.contains(LINGXIAO_HALL)) {
-        next.locations.push(LINGXIAO_HALL.to_string());
+    if !state.locations.iter().any(|l| l.contains(LINGXIAO_HALL)) {
+        state.locations.push(LINGXIAO_HALL.to_string());
     }
-    next.knowledge
+    state
+        .knowledge
         .push("二猴打到靈霄殿，天兵圍守而不能擒".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push("李天王以照妖鏡照之，二猴皆有真像".to_string());
 
     // 森羅殿——陰君查生死簿，更無假行者之名；諦聽言神通無二，
     // 幽冥之神法力有限，不能助力擒拿。
-    if !next.locations.iter().any(|l| l.contains(SENLUO_HALL)) {
-        next.locations.push(SENLUO_HALL.to_string());
+    if !state.locations.iter().any(|l| l.contains(SENLUO_HALL)) {
+        state.locations.push(SENLUO_HALL.to_string());
     }
-    next.knowledge
+    state
+        .knowledge
         .push("陰君查生死簿，無假行者之名".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}言神通無二，不能擒拿", DIDING));
 
     // 照妖鏡——天鏡之下，真假難辨，蓋六耳猕猴善聆人心，能作人形。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}能聆人心，善作人形", LIUERS_MIHOU));
 
     // 如來說破——此猴乃天地靈猴，因擾亂大乘，假作行者之貌；
     // 喚「噤聲」，命悟空打之。悟空奮威一棒，六耳猕猴頓死。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}道破{}", RULAI_REVEALS_TRUTH, LIUERS_MIHOU));
-    next.knowledge
+    state
+        .knowledge
         .push("六耳猕猴善聆人心，能知千里外之事".to_string());
-    next.knowledge.push("孫悟空一棒打死六耳猕猴".to_string());
+    state.knowledge.push("孫悟空一棒打死六耳猕猴".to_string());
 
     // 行者求褪金箍——如來命觀音送返，不得放歸，功成當坐蓮臺。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}求褪{}", "行者", SONGGU_ZHOU));
-    next.knowledge.push("如來命觀音送行者回唐僧處".to_string());
+    state.knowledge.push("如來命觀音送行者回唐僧處".to_string());
 
     // 二心歸一——真性存，唐僧師徒團聚，復向西行，迤邤不題。
-    next.knowledge.push(format!("{}", TWO_HEARTS_UNIFIED));
+    state.knowledge.push(format!("{}", TWO_HEARTS_UNIFIED));
 
     // 劫難簿：難辨獼猴。
 

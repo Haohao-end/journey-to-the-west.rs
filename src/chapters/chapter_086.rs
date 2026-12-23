@@ -25,34 +25,35 @@ const LEOPARD_DEMON: &str = "南山豹子精";
 const BACKYARD_TREE: &str = "後園大樹";
 
 /// 播放第八六回：木母助威征怪物，金公施法滅妖邪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 隱霧山、折嶽連環洞。
     for place in [YNW_MOUNTAIN, ZHEUE_CAVER].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 假人頭——柳樹根所制；真人頭——妖精從剥皮亭取來。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}拋假人頭，{}擊破，原形乃柳樹根；妖精復拋真人頭，三人共葬之",
         LEOPARD_DEMON, "心猿"
     ));
 
     // 豹子精率群妖出戰——行者使分身法，霎時敗眾小妖。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}率眾出戰，{}使分身法，敗群妖；{}遁走，前門被堵",
         LEOPARD_DEMON, "金公", LEOPARD_DEMON
     ));
 
     // 行者潛入，救出唐僧、樵子——唐僧性命無恙。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}潛入地洞，變作螻蟻，見唐僧綁於{}之下；使瞌睡蟲迷倒群妖，救出唐僧及樵子",
         "金公", BACKYARD_TREE
     ));
 
     // 樵子八十有三之母——母女團圓，野菜酬謝。
-    next.knowledge
+    state
+        .knowledge
         .push("樵子之母八十有三，倚門痛哭；師徒飽以野菜而去".to_string());
 
     // 劫難簿——隱霧山遇魔（第七十一難）至此畫句。
@@ -60,5 +61,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 唐僧脫困，重歸三眾。
     let _tang = Character::tang_sanzang();
     let _ = _tang;
-    next.tribulations.push(TribulationId::of(79));
+    state.tribulations.push(TribulationId::of(79));
 }

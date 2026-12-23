@@ -20,31 +20,13 @@ pub enum SutraState {
     ACQUIRED,
 }
 
-/// 持有关系表：直接保存实体本身，以 `Option::take` 实现真实所有权转移。
-///
-/// 实体（唐僧/金箍棒）是真实值类型，不经过 [`CharacterId`] / [`ItemId`] 间接
-/// 引用：
-/// - 唐僧被抓走：`take_tang` 从原持有者处 `take` 出 [`Character`] 本体，
-///   由妖怪取得（原持有者失去实体）；
-/// - 唐僧被解救：`release_tang` 把 [`Character`] 本体取回，回归自由身；
-/// - 金箍棒易主：`take_staff` / `release_staff` 同上。
+/// 实体持有关系表。唐僧/金箍棒是真实非 Clone 实体，快照不复制持有权。
 #[derive(Debug, Default)]
 pub struct HeldEntities {
     /// 唐僧本体——世界内唯一，无持有者即 `None`（回归自由身）。
     pub tang: Option<Character>,
     /// 金箍棒实体——由龙宫入悟空手，可易主。
     pub staff: Option<GoldenStaff>,
-}
-
-// 快照不携带实体持有者：唐僧本体为真实非 Clone 实体，`Option::take` 转移
-// 时才真正变更持有关系；`Clone` 仅复制世界状态的结构部分。
-impl Clone for HeldEntities {
-    fn clone(&self) -> Self {
-        HeldEntities {
-            tang: None,
-            staff: self.staff.clone(),
-        }
-    }
 }
 
 impl HeldEntities {
@@ -111,7 +93,7 @@ impl HeldEntities {
 /// 实体持有关系由 `held` 直接表达：
 /// - `pilgrims` 记录随行名单；
 /// - `held.tang` / `held.staff` 记录唐僧/金箍棒的实体持有者。
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Default)]
 pub struct WorldState {
     /// 随行团队持有的角色 ID（顺序=随行的状态）。
     pub pilgrims: Vec<CharacterId>,
@@ -137,24 +119,44 @@ impl WorldState {
         }
     }
 
+    /// 新建世界状态（实体唯一，无 Clone 快照）。
+    pub fn new() -> Self {
+        WorldState {
+            pilgrims: Vec::new(),
+            held: HeldEntities {
+                tang: None,
+                staff: None,
+            },
+            tribulations: Vec::new(),
+            sutra: SutraState::PENDING,
+            return_home: false,
+            knowledge: Vec::new(),
+            locations: Vec::new(),
+        }
+    }
+
     /// 唐僧被持有：原持有者失去实体，妖怪取得唐僧本体。
-    pub fn capture(&mut self, _held: CharacterId, by: CharacterId) {
+    pub fn capture(&mut self, _held: CharacterId, by: CharacterId) -> Result<(), String> {
         self.held.take_tang(by);
+        Ok(())
     }
 
     /// 唐僧被释放：持有者失去实体，唐僧回归自由身。
-    pub fn rescue(&mut self, _held: CharacterId, _by: CharacterId) {
+    pub fn rescue(&mut self, _held: CharacterId, _by: CharacterId) -> Result<(), String> {
         self.held.release_tang();
+        Ok(())
     }
 
     /// 金箍棒被持有：原持有者失去实体，转入 `by`。
-    pub fn take_item(&mut self, _item: ItemId, by: CharacterId) {
+    pub fn take_item(&mut self, _item: ItemId, by: CharacterId) -> Result<(), String> {
         self.held.take_staff(by);
+        Ok(())
     }
 
     /// 金箍棒被释放：持有者失去实体，回归自由身。
-    pub fn drop_item(&mut self, _item: ItemId) {
+    pub fn drop_item(&mut self, _item: ItemId) -> Result<(), String> {
         self.held.release_staff();
+        Ok(())
     }
 
     /// 播放第 `chapter` 回，更新世界状态。
@@ -163,11 +165,7 @@ impl WorldState {
     ///
     /// # Errors
     /// 若章节未实现，返回明确错误，而非静默返回成功。
-    pub fn run_chapter(
-        chapter: u32,
-        state: &WorldState,
-        next: &mut WorldState,
-    ) -> Result<(), String> {
-        crate::chapters::run(chapter, state, next)
+    pub fn run_chapter(&mut self, chapter: u32) -> Result<(), String> {
+        crate::chapters::run(chapter, self)
     }
 }

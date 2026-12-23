@@ -25,38 +25,38 @@ const WUDI_CAVE: &str = "無底洞";
 const FLOWER_SHOE_DEMON: &str = "花鞋女怪";
 
 /// 播放第八一回：鎮海寺知怪，黑松林尋師。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 鎮海禪林寺寄居——唐僧偶感風寒，臥病三日。
-    if !next.locations.iter().any(|l| l.contains(ZHENHAI_TEMPLE)) {
-        next.locations.push(ZHENHAI_TEMPLE.to_string());
+    if !state.locations.iter().any(|l| l.contains(ZHENHAI_TEMPLE)) {
+        state.locations.push(ZHENHAI_TEMPLE.to_string());
     }
 
     // 妖邪潛入寺中，吞食六僧——行者燈下識破，乃花鞋所化女怪。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}發生：妖邪潛入，吞食六名小僧；行者識破{}，乃花鞋成精",
         ZHENHAI_TEMPLE, FLOWER_SHOE_DEMON
     ));
 
     // 女怪遺鞋中計、乘夜攝唐僧而去——陷空山無底洞。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "唐僧為{}所攝，陷於{}{}",
         FLOWER_SHOE_DEMON, XIANKONG_MOUNTAIN, WUDI_CAVE
     ));
 
     // 山神土地告知：女怪去處在正南千里之外。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "山神土地言：{}{}居正南千里之外",
         FLOWER_SHOE_DEMON, XIANKONG_MOUNTAIN
     ));
 
     // 黑松林尋師——行者、八戒、沙僧同往陷空山。
     for place in [HEISONG_FOREST, XIANKONG_MOUNTAIN].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 唐僧被女怪所攝，暫時離群——其救援將在第八三回由悟空完成。
     let _tang = Character::tang_sanzang();
-    next.tribulations.push(TribulationId::of(72));
+    state.tribulations.push(TribulationId::of(72));
 }

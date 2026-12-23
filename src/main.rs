@@ -187,8 +187,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 ))));
             }
             let mut state = WorldState::default();
-            let initial = state.clone();
-            match WorldState::run_chapter(chapter, &initial, &mut state) {
+            match state.run_chapter(chapter) {
                 Ok(()) => println!("第 {:03} 回运行结果：世界状态已更新", chapter),
                 Err(e) => {
                     eprintln!("第 {} 回运行失败：{}", chapter, e);
@@ -200,8 +199,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("从第 1 回到第 100 回，连续运行……");
             let mut state = WorldState::default();
             for chapter in 1..=100 {
-                let initial = state.clone();
-                match WorldState::run_chapter(chapter, &initial, &mut state) {
+                match state.run_chapter(chapter) {
                     Ok(()) => {}
                     Err(e) => {
                         eprintln!("第 {} 回运行失败：{}", chapter, e);

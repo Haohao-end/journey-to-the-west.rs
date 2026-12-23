@@ -58,60 +58,61 @@ const GUANYIN_AS_MOTHER: &str = "觀音菩薩";
 const MASTER_AND_DISCIPLE: &str = "唐僧與悟空";
 
 /// 播放第十四回：收悟空為徒，六賊殲滅，心猿歸正。
-pub fn run_chapter(
-    _chapter: u32,
-    _state: &WorldState,
-    next: &mut WorldState,
-) -> Result<(), String> {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) -> Result<(), String> {
     // 團隊完整性：收悟空前，唐僧已在團隊。
-    if !next.pilgrims.contains(&CharacterId::TANG_SANZANG) {
+    if !state.pilgrims.contains(&CharacterId::TANG_SANZANG) {
         return Err("第 14 回需要唐僧已在团队".to_string());
     }
 
     // 揭去如來佛祖金字壓帖——神猴脫困，拜唐僧為師。
-    next.knowledge
+    state
+        .knowledge
         .push("揭去如來佛祖金字壓帖，悟空脫五行山，拜唐僧為師".to_string());
 
     // 唐僧賜名「行者」——混名由此而定。
-    next.knowledge.push("唐僧賜混名「行者」".to_string());
+    state.knowledge.push("唐僧賜混名「行者」".to_string());
 
     // 五行山、兩界山——此地一別，師徒西行。
-    if !next
+    if !state
         .locations
         .iter()
         .any(|l| l.contains(FIVE_ELEMENTS_MOUNTAIN))
     {
-        next.locations.push(FIVE_ELEMENTS_MOUNTAIN.to_string());
+        state.locations.push(FIVE_ELEMENTS_MOUNTAIN.to_string());
     }
 
     // 金箍棒——天河鎮底神珍鐵，如意金箍棒。
-    next.knowledge.push("悟空持如意金箍棒".to_string());
+    state.knowledge.push("悟空持如意金箍棒".to_string());
 
     // 六賊殲滅——眼、耳、鼻、舌、身、意六賊，皆被行者一棍打殺。
-    next.knowledge.push("行者殲滅六賊".to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push("行者殲滅六賊".to_string());
+    state.knowledge.push(format!(
         "六賊者，{}、{}、{}、{}、{}、{}也",
         "眼看喜", "耳聽怒", "鼻嗅愛", "舌嘗思", "意欲", "身本憂"
     ));
 
     // 行者負氣回龍宮——老龍王以張良「圯橋三進履」諷之。
-    next.knowledge
+    state
+        .knowledge
         .push("行者回龍宮，老龍王以圯橋三進履諷之".to_string());
 
     // 觀音菩薩喚回行者——「趕早去，莫錯過念頭」。
-    next.knowledge
+    state
+        .knowledge
         .push("觀音菩薩喚行者速回，莫錯過念頭".to_string());
 
     // 觀音菩薩顯化老母——授綿布直裰、嵌金花帽，及「定心真言」。
-    next.knowledge
+    state
+        .knowledge
         .push("觀音菩薩顯化老母，授唐僧密語緊箍咒".to_string());
 
     // 緊箍兒——金箍生根，再不可拔。
-    next.knowledge
+    state
+        .knowledge
         .push("行者戴緊箍兒，咒起金箍生根".to_string());
 
     // 心猿歸正——行者執鞭護唐僧，從此西行不輟。
-    next.knowledge.push("心猿歸正，行者護唐僧西行".to_string());
+    state.knowledge.push("心猿歸正，行者護唐僧西行".to_string());
 
     // 劫難簿：兩界山頭（第 8 難），此回以 CharacterId 記錄。
 
@@ -119,14 +120,15 @@ pub fn run_chapter(
     let _tang = CharacterId::TANG_SANZANG;
 
     // 收悟空入團隊——行者執鞭護唐僧，自此師徒西行。
-    if next.pilgrims.contains(&CharacterId::SUN_WUKONG) {
+    if state.pilgrims.contains(&CharacterId::SUN_WUKONG) {
         return Err("孙悟空已在团队，不可重复登记".to_string());
     }
-    next.pilgrims.push(CharacterId::SUN_WUKONG);
-    next.knowledge
+    state.pilgrims.push(CharacterId::SUN_WUKONG);
+    state
+        .knowledge
         .push(format!("{}加入西行团队，执鞭护唐僧西行", sun_wukong().name));
 
-    next.tribulations.push(TribulationId::of(8));
-    next.tribulations.push(TribulationId::of(9));
+    state.tribulations.push(TribulationId::of(8));
+    state.tribulations.push(TribulationId::of(9));
     Ok(())
 }

@@ -23,30 +23,30 @@ const ROYAL_BALCONY: &str = "彩樓繡毬";
 const TANG_IN_HAREM_OF_TIANZHU: &str = "唐僧入朝作天竺國王駙馬，御花園設宴";
 
 /// 播放第九四回：四僧宴樂御花園，一怪空懷情慾喜。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 94);
 
     // 御花園——国王命掃除館閣樓亭，款待駙馬及三徒。
-    if !next.locations.iter().any(|l| l.contains(IMPERIAL_GARDEN)) {
-        next.locations.push(IMPERIAL_GARDEN.to_string());
+    if !state.locations.iter().any(|l| l.contains(IMPERIAL_GARDEN)) {
+        state.locations.push(IMPERIAL_GARDEN.to_string());
     }
 
     // 唐僧作駙馬——十二日壬子辰良行婚，國王請駙馬赴合巹嘉筵。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}被招入朝作{}駙馬，十二日佳期，御花園設宴",
         CharacterId::TANG_SANZANG,
         "天竺國王"
     ));
 
     // 唐僧和詩——國王命以御園春夏秋冬四景和韻，唐僧揮翰，國王大喜。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}在御花園中和春夏秋冬四景詩，{}覽之稱善",
         CharacterId::TANG_SANZANG,
         "天竺國王"
     ));
 
     // 行者變化——變作蜜蜂潛入朝中，叮在唐僧毘盧帽上安慰，唐僧始覺心寬。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}變作蜜蜂入朝，叮在{}毘盧帽上悄聲安慰，唐僧始覺心寬",
         CharacterId::SUN_WUKONG,
         CharacterId::TANG_SANZANG

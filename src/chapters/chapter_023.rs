@@ -34,34 +34,34 @@ const EMBROIDERED_SHIRT: &str = "珍珠鑲錦汗衫";
 const OLD_CYPRESS: &str = "古柏";
 
 /// 播放第二三回：三藏不忘本，四聖試禪心。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 四聖顯化——黎山老母、觀音、文殊、普賢化一婦人三女，試四眾禪心。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}以{}試四眾禪心：{}假托招婿，共享榮華富貴",
         LISHAN_LAOMU, FOUR_SAGES, SAGE_MOTHER
     ));
 
     // 唐僧守正——不為富貴美色所動，瞑目寧心，寂然不答。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}見婦人招贅之誘，瞑目寧心，如痴如蠢，寂然不答",
         "唐僧"
     ));
 
     // 行者佯狂——識破機關，以狂言戲之，不落窠臼。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}識破機關，佯狂不應，反以言語戲弄八戒",
         sun_wukong().name
     ));
 
     // 沙僧守戒——寧死不肯招贅，誓往西天。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}堅辭：寧死也要往西天去，決不干欺心之事",
         Character::sha_wujing().name
     ));
 
     // 八戒中計——貪戀富貴，自願招贅；撞天婚撈不着姑娘，珍珠鑲錦
     // 汗衫上身被繩緊繃，懸吊古柏樹上一夜。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}貪戀富貴美色，主動應承招贅；撞天婚撈不着姑娘，又換{}，反被繩緊繃，吊掛{}一夜",
         Character::zhu_bajie().name,
         EMBROIDERED_SHIRT,
@@ -69,7 +69,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 八戒受罰——次日晨起，四聖顯形揭帖，八戒羞愧受教，師徒續行。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}被吊樹上一夜，次日受四聖揭帖點化，羞愧誓不再妄為",
         Character::zhu_bajie().name
     ));
@@ -80,5 +80,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
-    next.tribulations.push(TribulationId::of(17));
+    state.tribulations.push(TribulationId::of(17));
 }

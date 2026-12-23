@@ -64,41 +64,41 @@ const HUAGUO_MOUNTAIN: &str = "花果山";
 const GIANT_HEAVEN_SAGE: &str = "齊天大聖";
 
 /// 播放第三〇回：邪魔侵正法，意馬憶心猿。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 寶象國——黃袍怪認親朝堂，唐僧變虎。
     for place in [BOXIANG_GUO, HUAGUO_MOUNTAIN].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 公主求情——黃袍怪盤問公主修書之事，公主求情，沙僧直言之。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}為黃袍怪盤問修書之事，{}求情，沙僧直言之，黃袍怪遂和解",
         BAOHUA_XIU, "沙僧"
     ));
 
     // 黃袍怪認親——化俊俏文人入寶象國認親，國王識作{}。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}化俊俏文人入{}認親，國王識作{}",
         HUANG_PAOGUAI, BOXIANG_GUO, THIRD_CONSORT
     ));
 
     // 黑眼定身法——黃袍怪噴水變唐僧為{}，群臣亂砍不能傷，虎被鎖{}。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}用{}噴{}，使{}真身隱去，變作{}；群臣亂砍不能傷，虎被鎖{}",
         HUANG_PAOGUAI, BLACK_EYE_STUNNING_MANTRA, "唐僧", "唐僧", TIGER_FORM, TIGER_CAGE
     ));
 
     // 黃袍怪夜宴——宴宮娥，現形咬琵琶女，滿殿驚亂。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}夜宴{}，現形咬琵琶女，滿殿驚亂",
         HUANG_PAOGUAI, PALACE_MAIDENS
     ));
 
     // 白龍馬救師父——化龍入殿，變宮娥斟酒「逼水法」，舞刀戲妖，銀安
     // 殿大戰，被满堂红擊中後腿，遁御水河，回館驛伏槽。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}化龍入{}，變宮娥斟酒「逼水法」，舞刀戲妖，銀安殿大戰，被{}\
         擊中後腿，遁{}，回館驛伏槽",
         WHITE_DRAGON, YINIAN_HALL, "滿堂紅", YUSHUI_RIVER
@@ -106,7 +106,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 意馬心猿——白龍馬吐人言，哭告八戒師父變虎，請其回花果山請大
     // 師兄孫悟空。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}吐人言，哭告八戒：師父變{}，請其回{}請{}孫悟空",
         WHITE_DRAGON,
         TIGER,
@@ -116,7 +116,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 八戒請行者——赴花果山，見{}聚群妖稱萬歲；謊稱師父想念，行者
     // 拒行，留語「既趕退了，再莫想我」；八戒罵猴歸去，被眾猴擒獲。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}赴{}，見{}聚群妖稱「{}」；謊稱師父想念，{}拒行，留語「既\
         趕退了，再莫想我」；八戒罵猴歸去，被眾猴擒獲",
         Character::zhu_bajie().name,
@@ -133,5 +133,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = Character::zhu_bajie();
     let _sha = Character::sha_wujing();
     let _tang = Character::tang_sanzang();
-    next.tribulations.push(TribulationId::of(23));
+    state.tribulations.push(TribulationId::of(23));
 }

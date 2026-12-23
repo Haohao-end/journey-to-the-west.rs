@@ -21,18 +21,19 @@ const XISHITONG: &str = "稀柿衕";
 const PYTHON_DEMON: &str = "紅鱗大蟒";
 
 /// 播放第六七回：拯救駝羅禪性穩，脫離穢污道心清。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     for place in [TUOLUO_ZHUANG, QIJUE_MOUNTAIN, XISHITONG].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
-    next.knowledge
+    state
+        .knowledge
         .push("駝羅莊蟒妖被行者打殺，稀柿衕為八戒拱開".to_string());
 
     let _wukong = CharacterId::SUN_WUKONG;
     let _bajie = CharacterId::ZHU_BAJIE;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(56));
+    state.tribulations.push(TribulationId::of(56));
 }

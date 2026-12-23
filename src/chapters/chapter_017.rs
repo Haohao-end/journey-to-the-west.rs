@@ -56,43 +56,47 @@ const GUARDIAN_OF_THE_MOUNTAIN: &str = "守山大神";
 const GUANYIN_MOUNTAIN: &str = "普陀山";
 
 /// 播放第十七回：黑風山奪回袈裟，收伏熊羆怪。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 黑風山、黑風洞——再度此地，此回收伏妖邪。
     for place in [BLACK_WIND_MOUNTAIN, BLACK_WIND_CAVE].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 行者打死白衣秀士（白花蛇精）——不教其走脫。
-    next.knowledge.push("行者打死白花蛇精".to_string());
+    state.knowledge.push("行者打死白花蛇精".to_string());
 
     // 行者再戰黑熊精，不分勝負。
-    next.knowledge
+    state
+        .knowledge
         .push("行者與黑熊精大戰數十回合，不分勝負".to_string());
 
     // 行者變作老院主模樣潛入黑風洞——探袈裟，被巡山小妖看破。
-    next.knowledge
+    state
+        .knowledge
         .push("行者變作老院主潛入黑風洞，探袈裟".to_string());
 
     // 凌虛子捧盤獻壽——蒼狼成精，被行者打死。
-    next.knowledge.push("行者打死蒼狼凌虛子".to_string());
+    state.knowledge.push("行者打死蒼狼凌虛子".to_string());
 
     // 菩薩依行者之謀，以仙丹誘黑熊精吞服，行者潛入其腹。
-    next.knowledge
+    state
+        .knowledge
         .push("菩薩化凌虛子，以仙丹誘黑熊精吞服".to_string());
 
     // 菩薩以金箍套黑熊精之頭——縛其妖魔之性。
-    next.knowledge.push("菩薩以金箍收伏黑熊精".to_string());
+    state.knowledge.push("菩薩以金箍收伏黑熊精".to_string());
 
     // 黑熊精皈依——成為菩薩座下守山大神。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}皈依，為{}守山大神",
         BLACK_BEAR, GUANYIN_MOUNTAIN
     ));
 
     // 袈裟奪回——唐僧重新持袈裟西行。
-    next.knowledge
+    state
+        .knowledge
         .push("行者奪回錦襕袈裟，唐僧重新持袈裟西行".to_string());
 
     // 唐僧、行者、白龍馬——师徒再啟行程。

@@ -290,7 +290,7 @@ const GUANYIN_ID: CharacterId = CharacterId::GUANYIN;
 const TANG_SANZANG_ID: CharacterId = CharacterId::TANG_SANZANG;
 
 /// 播放第八回：我佛造經傳極樂，觀音奉旨上長安。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 如來佛祖——西方極樂世界釋迦牟尼尊者。
     let _rulai = CharacterId::RULAI;
     let _ = _rulai;
@@ -302,10 +302,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 「我以甚深般若，遍觀三界。根本性原，畢竟寂滅。同虛空
     // 相，一無所有。殄伏乖猴，是事莫識。名生死始，法相如是。」
     // 說罷，放舍利之光，滿空有白虹四十二道，南北通連。
-    next.knowledge.push(LING_SHAN_LEI_YIN_BAO_CHA.to_string());
-    next.knowledge.push(LING_SHAN.to_string());
-    next.knowledge.push(LOTUS_SEAT.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(LING_SHAN_LEI_YIN_BAO_CHA.to_string());
+    state.knowledge.push(LING_SHAN.to_string());
+    state.knowledge.push(LOTUS_SEAT.to_string());
+    state.knowledge.push(format!(
         "如來說般若，放舍利之光，滿空有白虹四十二道，南北通連"
     ));
 
@@ -314,16 +314,16 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 處不知年月，料凡間有半千年矣。今值孟秋望日，我有一寶
     // 盆，盆中具設百樣奇花、千般異果等物，與汝等享此盂蘭盆
     // 會，如何？」
-    next.knowledge.push(ULLAMBANA_FEAST.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(ULLAMBANA_FEAST.to_string());
+    state.knowledge.push(format!(
         "如來說自伏乖猿安天之後，凡間已半千年，設盂蘭盆會眾僧"
     ));
 
     // 如來卻將寶盆中花果品物，著阿儺捧定，著迦葉佈散。大眾
     // 感激，各獻詩伸謝。福詩、祿詩、壽詩皆獻。
-    next.knowledge.push(ANA_NIZU.to_string());
-    next.knowledge.push(KASAYA_NIZU.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(ANA_NIZU.to_string());
+    state.knowledge.push(KASAYA_NIZU.to_string());
+    state.knowledge.push(format!(
         "如來令阿儺捧定花果品物，迦葉佈散，大眾獻福詩、祿詩、壽詩"
     ));
 
@@ -331,7 +331,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 口，敷演大法，宣揚正果，講的是三乘妙典，五蘊楞嚴。但
     // 見那天龍圍繞，花雨繽紛。正是：禪心朗照千江月，真性清
     // 涵萬里天。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "如來說三乘妙典、五蘊楞嚴，天龍圍繞，花雨繽紛，禪心朗照千江月，真性清涵萬里天"
     ));
 
@@ -350,14 +350,14 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 土尋一個善信，教他苦歷千山，詢經萬水，到我處求取真
     // 經，永傳東土，勸化眾生，卻乃是個山大的福緣，海深的善
     // 慶。誰肯去走一遭來？」
-    next.knowledge.push(THREE_PITAKAS.to_string());
-    next.knowledge.push(DHARMA_PITAKA.to_string());
-    next.knowledge.push(ABHIDHARMA_PITAKA.to_string());
-    next.knowledge.push(SUTRA_PITAKA.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(THREE_PITAKAS.to_string());
+    state.knowledge.push(DHARMA_PITAKA.to_string());
+    state.knowledge.push(ABHIDHARMA_PITAKA.to_string());
+    state.knowledge.push(SUTRA_PITAKA.to_string());
+    state.knowledge.push(format!(
         "如來說法一藏談天、論一藏說地、經一藏度鬼，共三十五部一萬五千一百四十四卷，乃修真之經、正善之門"
     ));
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "四大部洲眾生善惡各方不一，南贍部洲貪淫樂禍，多殺多爭，如來說三藏真經可勸人為善"
     ));
 
@@ -370,8 +370,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 生，大慈憫；故鎮太山，居南海，救苦尋聲，萬稱萬應，
     // 千聖千靈。蘭心欣紫竹，蕙性愛香藤。他是落伽山上慈悲
     // 主，潮音洞裏活觀音。
-    next.knowledge.push(GUANYIN.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(GUANYIN.to_string());
+    state.knowledge.push(format!(
         "觀音菩薩行近蓮臺，禮佛三匝，願上東土尋取經人，如來道別個是也去不得，須是觀音尊者，神通廣大，方可去得"
     ));
 
@@ -384,9 +384,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 袈裟、錫杖，可與那取經人親用。若肯堅心來此，穿我的袈
     // 裟，免墮輪迴；持我的錫杖，不遭毒害。」這菩薩皈依拜
     // 領。
-    next.knowledge.push(KASAYA.to_string());
-    next.knowledge.push(NIANKA_ZHANG.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(KASAYA.to_string());
+    state.knowledge.push(NIANKA_ZHANG.to_string());
+    state.knowledge.push(format!(
         "如來說袈裟、錫杖可與取經人親用，穿袈裟免墮輪迴，持錫杖不遭毒害，觀音菩薩皈依拜領"
     ));
 
@@ -400,9 +400,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 行者隨行。那惠岸使一條渾鐵棍，重有千斤，只在菩薩左右
     // 作一個降魔的大力士。菩薩遂將錦襴袈裟，作一個包裹，令
     // 他背了。菩薩將金箍藏了，執了錫杖，徑下靈山。
-    next.knowledge.push(BANZHANG_SHU.to_string());
-    next.knowledge.push(HUI_AN_XING_ZHE.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(BANZHANG_SHU.to_string());
+    state.knowledge.push(HUI_AN_XING_ZHE.to_string());
+    state.knowledge.push(format!(
         "如來說緊箍兒金緊禁咒語三篇，教縛妖魔，菩薩將金箍藏了，執錫杖，徑下靈山"
     ));
 
@@ -414,9 +414,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 程途。有詩為證：萬里相尋自不言，卻云誰得意難全。求
     // 人忽若渾如此，是我平生豈偶然。傳道有方成妄說，說明無
     // 信也虛傳。願傾肝膽尋相識，料想前頭必有緣。
-    next.knowledge.push(YUZHEN_TEMPLE.to_string());
-    next.knowledge.push(GOLDEN_TOP_IMMORTAL.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(YUZHEN_TEMPLE.to_string());
+    state.knowledge.push(GOLDEN_TOP_IMMORTAL.to_string());
+    state.knowledge.push(format!(
         "菩薩至玉真觀，金頂大仙接住，菩薩曰上東土尋取經人，未定約摸二三年間，或可至此"
     ));
 
@@ -430,8 +430,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 難到此，蓮葉莫能浮。衰草斜陽流曲浦，黃雲影日暗長堤。
     // 那裏得客商來往？何曾有漁叟依棲？平沙無雁落，遠岸有
     // 猿啼。只是紅蓼花蘩知景色，白蘋香細任依依。
-    next.knowledge.push(LIU_SHA_RIVER.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(LIU_SHA_RIVER.to_string());
+    state.knowledge.push(format!(
         "菩薩見弱水三千流沙河界，河闊八百里，上下千萬里，水流一似地翻身，浪滾如山聳背"
     ));
 
@@ -450,8 +450,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 分松。只殺得昏漠漠，星辰燦爛；霧騰騰，天地朦朧。那個
     // 久住弱水惟他狠，這個初出靈山第一功。他兩個來來往往，
     // 戰上數十合，不分勝負。
-    next.knowledge.push(JUANTIAN_DA_JIANG.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(JUANTIAN_DA_JIANG.to_string());
+    state.knowledge.push(format!(
         "流沙河中妖魔十分醜惡，手持寶杖上岸捉菩薩，惠岸掣渾鐵棒擋住，雙方惡殺數十合不分勝負"
     ));
 
@@ -481,8 +481,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 如此，願領教誨。」菩薩方與他摩頂受戒，指沙為姓，就
     // 姓了沙；起個法名，叫做個沙悟淨。當時入了沙門，送菩
     // 薩過了河。
-    next.knowledge.push(SHA_WUJING.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(SHA_WUJING.to_string());
+    state.knowledge.push(format!(
         "怪物乃靈霄殿下侍鑾輿捲簾大將，因蟠桃會上失手打碎玻璃盞被貶，今遵菩薩教誨，皈依善果，法名沙悟淨"
     ));
 
@@ -493,10 +493,10 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 睛；獠牙鋒利如鋼剉，長嘴張開似火盆；金盔緊繫腮邊帶，
     // 勒甲絲絛蟒退鱗；手執釘鈀龍探爪，腰挎彎弓月半輪；糾
     // 糾威風欺太歲，昂昂志氣壓天神。
-    next.knowledge.push(FULING_MOUNTAIN.to_string());
-    next.knowledge.push(YUNZAN_CAVE.to_string());
-    next.knowledge.push(TIANPENG_YUANSHUAI.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(FULING_MOUNTAIN.to_string());
+    state.knowledge.push(YUNZAN_CAVE.to_string());
+    state.knowledge.push(TIANPENG_YUANSHUAI.to_string());
+    state.knowledge.push(format!(
         "菩薩行至福陵山，山中惡氣遮漫，狂風起處又閃一妖魔，捲臟蓮蓬吊搭嘴，耳如蒲扇顯金睛"
     ));
 
@@ -515,7 +515,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 不認得哩！」那怪道：「南海菩薩，可是掃三災救八難的
     // 觀世音麼？」木叉道：「不是他是誰？」怪物撇了釘鈀，
     // 納頭下禮道：「老兄，菩薩在那裏？累煩你引見一引見。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "木叉與怪物在山底下沖撞賭鬥，觀世音在半空中拋下蓮花隔開鈀杖"
     ));
 
@@ -531,7 +531,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 又喚做倒蹅門。不上一年，他死了，將一洞的家當，盡
     // 歸我受用。在此日久年深，沒有贍身的勾當，只是依本
     // 等吃人度日。萬望菩薩恕罪。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "怪物自云天河裏天蓬元帥，帶酒戲弄嫦娥，玉帝打二千鎚貶下塵凡，奪舍投胎投在母豬胎裏，占福陵山雲棧洞吃人度日"
     ));
 
@@ -549,8 +549,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 與他摩頂受戒，指身為姓，就姓了豬；替他起了法名，就
     // 叫做豬悟能。遂此領命歸真，持齋把素，斷絕了五葷三厭，
     // 專候那取經人。
-    next.knowledge.push(ZHU_WUNENG.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(ZHU_WUNENG.to_string());
+    state.knowledge.push(format!(
         "怪物滿口願隨，菩薩摩頂受戒，指身為姓，法名豬悟能，持齋把素，專候取經人"
     ));
 
@@ -569,8 +569,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 頭謝活命之恩，聽從菩薩使喚。菩薩把他送在深澗之中，
     // 只等取經人來，變做白馬，上西方立功。小龍領命潛身不
     // 題。
-    next.knowledge.push(WEST_SEA_DRAGON_PRINCE.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(WEST_SEA_DRAGON_PRINCE.to_string());
+    state.knowledge.push(format!(
         "西海龍王敖閏之子縱火烧殿上明珠，玉帝吊空中打三百不日遭誅，菩薩求情赦宥，龍王獻白馬作腳力"
     ));
 
@@ -584,9 +584,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 當年狂妄逞英雄。欺心攪亂蟠桃會，大膽私行兜率宮。十
     // 萬軍中無敵手，九重天上有威風。自遭我佛如來困，何
     // 日舒伸再顯功？
-    next.knowledge.push(WUXING_MOUNTAIN.to_string());
-    next.knowledge.push(SIX_SYLLABLE_MANTRA.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(WUXING_MOUNTAIN.to_string());
+    state.knowledge.push(SIX_SYLLABLE_MANTRA.to_string());
+    state.knowledge.push(format!(
         "菩薩重探五行山，見如來壓帖乃唵嘛呢叭吽六字真言，嘆惜妖猴不奉公，當年狂妄逞英雄"
     ));
 
@@ -600,7 +600,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 怎麼不認得你，你好的是那南海普陀落伽山救苦救難大慈
     // 大悲南無觀世音菩薩。承看顧，承看顧。我在此度日如
     // 年，更無一個相知的來看我一看。你從那裏來也？」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "大聖在山根下高叫，菩薩下山尋看，大聖壓於石匣之中，口能言身不能動，認得觀音菩薩"
     ));
 
@@ -611,7 +611,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 禍害，反為不美。」大聖道：「我已知悔了，但願大慈悲
     // 指條門路，情願修行。」這才是：人心生一念，天地盡
     // 皆知。善惡若無報，乾坤必有私。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "大聖稱被壓五百餘年，不能展掙，願修行；菩薩道其罪業彌深，救出來恐再生禍害"
     ));
 
@@ -625,7 +625,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 有名了，叫做孫悟空。」菩薩又喜道：「我前面也有二人
     // 歸降，正是「悟」字排行，你今也是「悟」字，卻與他相
     // 合，甚好，甚好。這等也不消叮囑，我去也。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "大聖願去，菩薩與其起法名，三人皆「悟」字排行，相合甚好"
     ));
 
@@ -640,16 +640,16 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 尋訪取經人。借你廟宇，權住幾日，待訪著真僧即回。」
     // 眾神各歸本處，把個土地趕在城隍廟裏暫住，他師徒們
     // 隱遁真形。
-    next.knowledge.push(CHANGAN.to_string());
-    next.knowledge.push(DATANG.to_string());
-    next.knowledge.push(LAND_TEMPLE.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(CHANGAN.to_string());
+    state.knowledge.push(DATANG.to_string());
+    state.knowledge.push(LAND_TEMPLE.to_string());
+    state.knowledge.push(format!(
         "菩薩至長安大唐國，變作疥癩遊僧，權住土地廟，隱遁真形尋訪取經人"
     ));
 
     // ---------- 結局 ----------
     // 畢竟不知尋出那個取經人來，且聽下回分解。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "菩薩在長安尋訪取經人，畢竟不知尋出那個取經人來，且聽下回分解"
     ));
 }

@@ -44,10 +44,10 @@ const WILLOW_BRANCH: &str = "楊柳枝";
 const TREE_CURE: &str = "活樹之法";
 
 /// 播放第二六回：孫悟空三島求方，觀世音甘泉活樹。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 行者三島求方——遍遊蓬萊、方丈、瀛洲，訪三星、東方朔、九老，
     // 皆云仙木靈根無方可活。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}縱筋斗雲遍遊{}蓬萊、方丈、瀛洲三島，訪三星、{}、{}，皆云\
         仙木靈根無方可活",
         sun_wukong().name,
@@ -57,7 +57,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 行者苦求——三日之限已迫，唐僧怒念緊箍兒咒，行者志心朝禮普陀。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}苦求三日之限，唐僧怒念{}，行者志心朝禮普陀拜菩薩",
         sun_wukong().name,
         "緊箍兒咒"
@@ -65,7 +65,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 菩薩甘露——淨瓶底甘露水善治仙樹靈苗；昔太上老君賭勝，拔菩薩
     // 楊柳枝入爐炙焦，菩薩插瓶中一晝夜復得青枝綠葉。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}示「{}」善治仙樹靈苗，昔太上老君賭勝，拔{}入丹爐炙焦，菩薩\
         插瓶中一晝夜復得青枝綠葉",
         "觀音菩薩", SWEET_SPRING, WILLOW_BRANCH
@@ -73,7 +73,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 甘泉活樹——菩薩親臨五莊觀，以甘露滴手心符字，教玉器舀泉，扶
     // 樹澆灌，霎時根皮相合，葉長芽生，枝青果出，增至三十三枚。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}親至五莊觀，以{}蘸{}畫符滴行者手心，教玉器舀泉扶樹澆灌，\
         霎時根皮相合，葉長芽生，枝青果出，增至三十三枚",
         "觀音菩薩", SWEET_SPRING, WILLOW_BRANCH
@@ -81,7 +81,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 鎮元大仙結拜——大仙大喜，與行者結為兄弟，設人參果會謝勞；師徒
     // 四人喜歡歇宿。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}大喜，與{}結為兄弟，設人參果會謝勞；師徒四人喜歡，天晚歇宿",
         "鎮元大仙",
         sun_wukong().name

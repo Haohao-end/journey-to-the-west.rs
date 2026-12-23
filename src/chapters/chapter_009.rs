@@ -70,80 +70,87 @@ const RU_YI_PEARL: &str = "如意珠";
 const JIU_YUAN: &str = "九淵";
 
 /// 播放第九回：陳光蕊赴任逢災，江流僧復讎報本。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 陳光蕊中狀元——唐王御筆親賜狀元，遊街三日。
-    next.knowledge.push(CHEN_GUANGRUI.to_string());
-    next.knowledge
+    state.knowledge.push(CHEN_GUANGRUI.to_string());
+    state
+        .knowledge
         .push("陳萼字光蕊，海州弘農縣人，中狀元，唐王御筆親賜狀元，遊街三日".to_string());
 
     // 殷小姐拋繡毬——恰打光蕊烏紗帽，入相府成婚。
-    next.knowledge.push(WENJIAO.to_string());
-    next.knowledge
+    state.knowledge.push(WENJIAO.to_string());
+    state
+        .knowledge
         .push("丞相殷開山女溫嬌拋繡毬卜婿，恰打光蕊烏紗帽，遂入相府成婚".to_string());
 
     // 光蕊授江州州主——夫妻同赴任。
-    next.locations.push(JIANGZHOU.to_string());
-    next.knowledge
+    state.locations.push(JIANGZHOU.to_string());
+    state
+        .knowledge
         .push(format!("唐王授{}江州州主，夫妻同赴任", CHEN_GUANGRUI));
 
     // 洪江渡口遇害——劉洪、李彪謀財害命，奪衣冠官憑。
-    next.knowledge.push(LIUHONG.to_string());
-    next.knowledge.push(LIBIAO.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(LIUHONG.to_string());
+    state.knowledge.push(LIBIAO.to_string());
+    state.knowledge.push(format!(
         "行至洪江渡口，稍子{}、{}害死{}，奪其衣冠官憑，冒名赴任",
         LIUHONG, LIBIAO, CHEN_GUANGRUI
     ));
 
     // 洪江龍王——昔年受光蕊放生金鯉之恩，救其魂魄還魂。
-    next.knowledge.push(RED_FISH.to_string());
-    next.knowledge.push(FISH_DRAGON.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(RED_FISH.to_string());
+    state.knowledge.push(FISH_DRAGON.to_string());
+    state.knowledge.push(format!(
         "洪江龍王昔年曾受{}放生金鯉之恩，遣夜叉喚其魂魄救活，以定顏珠護其軀，權留水府做都領",
         CHEN_GUANGRUI
     ));
 
     // 殷小姐產子——玄奘出世。
-    next.knowledge.push(XUANZANG.to_string());
-    next.knowledge.push(JIULIU.to_string());
-    next.knowledge
+    state.knowledge.push(XUANZANG.to_string());
+    state.knowledge.push(JIULIU.to_string());
+    state
+        .knowledge
         .push("殷小姐至江州，感南極星君之囑，產下一子，即玄奘，乳名江流".to_string());
 
     // 江流被棄——殷小姐咬破手指寫血書，將嬰放木板上推入江中。
-    next.knowledge
+    state
+        .knowledge
         .push("殷小姐乘隙抱嬰出衙，咬破手指寫血書，繫嬰胸前，放木板上推入江中".to_string());
 
     // 玄奘為法明長老所救——金山寺中長大，削髮為僧。
-    next.locations.push(JINSHAN_TEMPLE.to_string());
-    next.knowledge.push(FAMING_ABOT.to_string());
-    next.knowledge.push(format!(
+    state.locations.push(JINSHAN_TEMPLE.to_string());
+    state.knowledge.push(FAMING_ABOT.to_string());
+    state.knowledge.push(format!(
         "嬰兒順流至{}腳下，{}長老救起，取乳名江流，養育削髮，法名玄奘",
         JINSHAN_TEMPLE, FAMING_ABOT
     ));
 
     // 玄奘尋母——十八歲讀血書知冤仇，往江州私衙尋母。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "玄奘長至十八歲，讀血書知父母姓名冤仇，往江州私衙尋母，母子相認",
     ));
 
     // 玄奘至洪州見祖母張氏——舌尖舔目，雙目復明。
-    next.knowledge
+    state
+        .knowledge
         .push("玄奘至洪州見祖母張氏，以舌尖舔其雙目，雙目復明".to_string());
 
     // 玄奘至長安呈書殷丞相——丞相入朝啟奏，唐王發兵滅賊。
-    next.knowledge.push(YIN_PRIME_MINISTER.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(YIN_PRIME_MINISTER.to_string());
+    state.knowledge.push(format!(
         "玄奘至長安丞相府，呈書{}，丞相入朝啟奏，唐王發御林軍六萬，滅{}、{}，凌遲梟首",
         YIN_PRIME_MINISTER, LIUHONG, LIBIAO
     ));
 
     // 光蕊還魂重生——龍王賜如意珠、走盤珠、絞綃、明珠玉帶。
-    next.knowledge.push(RU_YI_PEARL.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(RU_YI_PEARL.to_string());
+    state.knowledge.push(format!(
         "洪江龍王遣鱉元帥迎{}還魂，賜如意珠、走盤珠、絞綃、明珠玉帶；一家團聚，唐王升{}為學士",
         CHEN_GUANGRUI, CHEN_GUANGRUI
     ));
 
     // 玄奘報恩——復歸金山寺。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("玄奘復歸{}，報{}之恩", JINSHAN_TEMPLE, FAMING_ABOT));
 }

@@ -30,28 +30,33 @@ const ZHIYUAN_TEMPLE: &str = "智淵寺";
 const GRAIN_CYCLE_SECRET: &str = "五穀輪迴之所";
 
 /// 播放第四四回：法身元運逢車力，心正妖邪度脊關。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 車迟國敬道滅僧——三仙惑主，拆寺毀像。
     for place in [CHECHI_STATE, THREE_PURITIES_TEMPLE, ZHIYUAN_TEMPLE].iter() {
-        next.record_location(place);
+        state.record_location(place);
     }
-    next.knowledge
+    state
+        .knowledge
         .push("車迟國敬道滅僧，拆寺毀像，追僧度牒".to_string());
 
     // 行者變雲水全真入城——探知三仙惑君之事。
-    next.knowledge
+    state
+        .knowledge
         .push("行者變雲水全真，入城探知三仙惑君滅僧之冤".to_string());
 
     // 夜闖三清觀——毀三清聖像，塞廁所，受用供養。
-    next.knowledge
+    state
+        .knowledge
         .push("行者夜闖三清觀，假扮三清，毀聖像，塞五穀輪迴之所".to_string());
 
     // 尿作聖水——三仙誤飲臊尿，計謀敗露。
-    next.knowledge
+    state
+        .knowledge
         .push("行者以尿作聖水，三仙誤飲，計敗".to_string());
 
     // 打殺兩道士——行者在城外以鐵棒懲治追打道士。
-    next.knowledge
+    state
+        .knowledge
         .push("行者打死追打之二道士，惹出人命".to_string());
-    next.tribulations.push(TribulationId::of(41));
+    state.tribulations.push(TribulationId::of(41));
 }

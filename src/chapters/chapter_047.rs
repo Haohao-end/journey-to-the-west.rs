@@ -28,24 +28,28 @@ const GIRL_OFFERING: &str = "童女";
 const PROVISIONAL_TEMPLE: &str = "靈感廟";
 
 /// 播放第四七回：聖僧夜阻通天水。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 通天河阻路——八百里洪波，亙古少行人。
-    next.knowledge
+    state
+        .knowledge
         .push("通天河阻路，八百里洪波，亙古少行人".to_string());
 
     for place in [TONGTIAN_RIVER, PROVISIONAL_TEMPLE].iter() {
-        next.record_location(place);
+        state.record_location(place);
     }
 
     // 靈感大王要祭童男女——每年一祭，風調雨順。
-    next.knowledge
+    state
+        .knowledge
         .push("靈感大王年年祭賽，需童男、童女各一，豬羊牲醴".to_string());
 
     // 行者、八戒代祭——變作童男童女，戲弄妖怪。
-    next.knowledge
+    state
+        .knowledge
         .push("行者變童男陳關保，八戒變童女一秤金，代赴祭賽".to_string());
 
     // 妖怪鑽河——八戒現形，妖怪敗走，鑽入河腹。
-    next.knowledge
+    state
+        .knowledge
         .push("八戒現形，妖怪敗走，鑽入通天河腹".to_string());
 }

@@ -60,7 +60,7 @@ const TEAM_MEMBERS: &[CharacterId] = &[
 ];
 
 /// 播放第二七回：屍魔三戲唐三藏，聖僧恨逐美猴王。
-pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> Result<(), String> {
+pub fn run_chapter(chapter: u32, state: &mut WorldState) -> Result<(), String> {
     assert_eq!(chapter, 27);
 
     // 團隊完整性：離隊前團隊必須完整（唐僧、悟空、八戒、沙僧）。
@@ -74,13 +74,13 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
     }
 
     // 白虎嶺——高山險峻，屍魔三戲唐僧之處。
-    if !next.locations.iter().any(|l| l.contains(BAIHU_MOUNTAIN)) {
-        next.locations.push(BAIHU_MOUNTAIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(BAIHU_MOUNTAIN)) {
+        state.locations.push(BAIHU_MOUNTAIN.to_string());
     }
 
     // 一變村姑——白骨夫人提青砂罐綠磁瓶送飯齋僧；行者火眼金睛認得
     // 妖邪，掣棒當頭就打；妖精使「解屍法」遁去，唯留假屍首。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}三番變化，欲戲弄{}，食其肉以長生：一變村姑，提青砂罐綠磁瓶送飯；\
         行者火眼金睛認得妖邪，掣棒當頭就打；妖精使{}遁去，唯留假屍首",
         WHITE_BONE_DEMON, TANG_SANZANG, SOLID_SHELL
@@ -88,27 +88,27 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
 
     // 二變老婦——白骨夫人白髮如彭祖，拄杖哭尋女兒；行者舉棒又打，
     // 妖精再脫真而去，再留假屍。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}又變老婦哭尋女，行者舉棒又打，妖精再脫真而去",
         WHITE_BONE_DEMON
     ));
 
     // 三變老公公——白骨夫人白髮蒼髯誦經；行者請當坊土地、本處山神
     // 空中作證，一棒打死，現粉骷髏，脊梁有「白骨夫人」四字。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}變老公公誦經，行者請當坊土地、本處山神空中作證，一棒打死，\
         現{}，脊梁留有「{}」四字",
         WHITE_BONE_DEMON, SKULL_HEAP, WHITE_BONE_DEMON
     ));
 
     // 真形現狀——行者棒下妖精真形一現，白骨夫人現本相，魂歸地府。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}三變被識破，真形一現，魂歸地府，白虎嶺上再無屍魔",
         WHITE_BONE_DEMON
     ));
 
     // 唐僧被迷魂三度——白骨夫人三變實為{}；唐僧昏迷，被抬走。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}屢勸不從，怒念{}二十遍；{}唆嘴，{}信之，{}被解，{}寫{}逐行者",
         TANG_SANZANG,
         HEADACHE_MANTRA,
@@ -121,8 +121,8 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
 
     // 貶書逐行者——行者含淚叩別，縱筋斗雲徑回花果山水簾洞。
     // 現實離隊：行者從團隊中移除。
-    next.pilgrims.retain(|&id| id != CharacterId::SUN_WUKONG);
-    next.knowledge.push(format!(
+    state.pilgrims.retain(|&id| id != CharacterId::SUN_WUKONG);
+    state.knowledge.push(format!(
         "{}含淚叩別，縱筋斗雲徑回花果山水簾洞；{}遣散眾猴，自此獨守洞府",
         sun_wukong().name,
         sun_wukong().name
@@ -130,6 +130,6 @@ pub fn run_chapter(chapter: u32, state: &WorldState, next: &mut WorldState) -> R
 
     // 劫難簿——「貶退心猿」（第 20 難）——唐僧誤逐悟空。
     // 劫難簿登記由分發器統一執行（見 `super::run`）。
-    next.tribulations.push(TribulationId::of(20));
+    state.tribulations.push(TribulationId::of(20));
     Ok(())
 }

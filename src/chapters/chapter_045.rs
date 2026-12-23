@@ -27,26 +27,30 @@ const RAIN_DEITY: &str = "雨師";
 const FOUR_SEAS_DRAGONS: &str = "四海龍王";
 
 /// 播放第四五回：三清觀大聖留名，車迟國猴王顯法。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
-    next.record_location(RAIN_ALTAR);
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
+    state.record_location(RAIN_ALTAR);
 
     // 三仙譖訟——行者揭穿假三清。
-    next.knowledge
+    state
+        .knowledge
         .push("三仙譖訟，行者揭穿假三清留名".to_string());
 
     // 祈雨賭勝——虎力大仙令牌風雲雷電，行者卻令四司退避。
-    next.knowledge
+    state
+        .knowledge
         .push("行者與虎力大仙賭祈雨，召雨師諸神卻令退避".to_string());
 
     // 靜功祈雨——三藏誦經，行者棒指天地，大雨傾盆。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧靜坐誦經，行者棒指天地，大雨傾盆而止".to_string());
 
     // 呼龍顯聖——四海龍王奉召現形，金鑾殿上俯伏。
-    next.knowledge
+    state
+        .knowledge
         .push("行者呼四海龍王現形，國王親見真龍".to_string());
 
     // 關文賜還——國王准行。
-    next.knowledge.push("國王准唐僧等護持關文西去".to_string());
-    next.tribulations.push(TribulationId::of(42));
+    state.knowledge.push("國王准唐僧等護持關文西去".to_string());
+    state.tribulations.push(TribulationId::of(42));
 }

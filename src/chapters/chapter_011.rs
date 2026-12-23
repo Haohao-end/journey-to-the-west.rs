@@ -31,41 +31,45 @@ const LI_CUI_LIAN: &str = "李翠蓮";
 const WATER_LAND_ASSEMBLY: &str = "水陸大會";
 
 /// 播放第十一回：太宗遊地府還魂，劉全進瓜續配。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 太宗還魂——生死簿中「一」字添兩畫，貞觀十三年之期畢，
     // 陽壽尚餘二十年。
-    next.knowledge
+    state
+        .knowledge
         .push("太宗魂遊地府還陽，陽壽續二十載".to_string());
 
     // 地府三境——太宗親歷。
     for place in [NETHERWORLD, TRANSFER_PAVER, WRONGDEAD_CITY].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 崔判官秉筆，救太宗於枉死城中。
-    next.knowledge
+    state
+        .knowledge
         .push("崔判官引路，太宗脫枉死城還陽".to_string());
 
     // 太宗親觀六道輪迴、十八層地獄，允諾水陸大會超度孤魂。
-    next.knowledge
+    state
+        .knowledge
         .push("太宗觀六道輪迴，允作水陸大會超度冥府孤魂".to_string());
 
     // 劉全捨身進瓜，李翠蓮借御妹李玉英之屍還魂。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}捨身進瓜，{}借{}之屍還魂",
         LIU_QUAN, LI_CUI_LIAN, "李玉英"
     ));
 
     // 尉遲恭奉旨償還相良金銀一庫；相良不貪，太宗遂修寺建祠。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}不貪金銀，太宗遣{}還庫，因修「敕建相國寺」以償之",
         XIANG_LIANG, "尉遲恭"
     ));
 
     // 太宗感冥府之恩，發願水陸大會，為第十二回張本。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("太宗發願修{}", WATER_LAND_ASSEMBLY));
 
     // 唐僧尚在東土，此回未涉取經人。

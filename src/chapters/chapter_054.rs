@@ -30,30 +30,30 @@ const DINGSHEN_FA: &str = "定身法";
 const FENGYUE_MO: &str = "風月魔";
 
 /// 播放第五四回：西梁女國，假親脫網，唐僧被風月魔攝去。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 西梁女國——滿街婦女，呼「人種來了」；驛丞奏女王求親。
-    if !next.locations.iter().any(|l| l.contains(XIOLIANG_NU_GUO)) {
-        next.locations.push(XIOLIANG_NU_GUO.to_string());
+    if !state.locations.iter().any(|l| l.contains(XIOLIANG_NU_GUO)) {
+        state.locations.push(XIOLIANG_NU_GUO.to_string());
     }
-    next.knowledge.push("西梁女國國中盡是婦女".to_string());
+    state.knowledge.push("西梁女國國中盡是婦女".to_string());
 
     // 迎陽驛——驛丞啟奏女王，女王夢見金屏生彩艷、玉鏡展光明，
     // 遂欲招唐僧為夫，太師作媒、驛丞主婚。
-    if !next.locations.iter().any(|l| l.contains(YINGYANG_YI)) {
-        next.locations.push(YINGYANG_YI.to_string());
+    if !state.locations.iter().any(|l| l.contains(YINGYANG_YI)) {
+        state.locations.push(YINGYANG_YI.to_string());
     }
-    next.knowledge.push("女王願以國之富招唐僧為夫".to_string());
+    state.knowledge.push("女王願以國之富招唐僧為夫".to_string());
 
     // 假親脫網——行者定計：先允親事，求倒換關文、書押手字，
     // 受饋不貪，出城施定身法縛住君臣，唐僧騎馬西遁。
-    next.knowledge.push(format!("{}定計", "假親脫網"));
-    next.knowledge.push("唐僧得以倒換關文通行".to_string());
+    state.knowledge.push(format!("{}定計", "假親脫網"));
+    state.knowledge.push("唐僧得以倒換關文通行".to_string());
 
     // 定身法——行者施法，女王君臣皆不能動，唐僧得脫。
-    next.knowledge.push(format!("{}縛住君臣", "定身法"));
+    state.knowledge.push(format!("{}縛住君臣", "定身法"));
 
     // 風月魔——正欲遠遁，路傍一女子捲旋風攝唐僧而去，不知下落。
-    next.knowledge.push(format!("{}攝唐僧而去", "風月魔"));
+    state.knowledge.push(format!("{}攝唐僧而去", "風月魔"));
 
     // 劫難簿：西梁國留婚。
 

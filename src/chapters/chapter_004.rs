@@ -87,7 +87,7 @@ const RONG_KING: &str = "狨王";
 const HEAVENLY_TROOPS: &str = "天庭諸神";
 
 /// 播放第四回：官封弼馬心何足，名注齊天意未寧。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 猴王——美猴王，此回封弼馬溫，後封齊天大聖。
     let _monkey = sun_wukong();
     let _king = BEAUTIFUL_MONKEY_KING;
@@ -98,35 +98,35 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 天丁擋住天門。猴王怨金星哄他，金星笑道：「大王自重來未曾到此
     // 天堂，卻又無名，眾天丁又與你素不相識，他怎肯放你擅入？等如今
     // 見了天尊，授了仙籙，注了官名，向後隨你出入，誰復擋也？」
-    next.locations.push(SOUTH_HEAVEN_GATE.to_string());
-    next.knowledge.push(format!(
+    state.locations.push(SOUTH_HEAVEN_GATE.to_string());
+    state.knowledge.push(format!(
         "太白金星奉詔宣猴王上天，猴王筋斗雲先至南天門，天丁天將擋門，金星以仙籙官名解之"
     ));
 
     // 猴王同金星緩步入天庭，但見金光萬道滾紅霓，瑞氣千條噴紫霧；
     // 南天門碧沉沉琉璃造就，明幌幌寶玉粧成。天庭有三十三座天宮、
     // 七十二重寶殿，九重的靈霄寶殿之上，紫巍巍大金葫蘆頂。
-    next.locations.push(SPIRIT_HEAVEN_HALL.to_string());
+    state.locations.push(SPIRIT_HEAVEN_HALL.to_string());
 
     // 猴王至靈霄殿外，不等宣詔，直至御前，躬身答應「老孫便是」。
     // 眾仙卿大驚失色，玉帝傳旨：「那孫悟空乃下界妖仙，初得人身，
     // 不知朝禮，且姑恕罪。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王至靈霄殿前躬身答應「老孫便是」，玉帝恕其初得人身不知朝禮"
     ));
 
     // ---------- 封弼馬溫 ----------
     // 武曲星君啟奏：御馬監缺個正堂管事。玉帝傳旨：「就除他做個弼馬
     // 溫罷。」木德星官送他到任。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "武曲星君奏御馬監缺正堂管事，玉帝封猴王為弼馬溫，木德星官送之赴任"
     ));
-    next.locations.push(IMPERIAL_STABLES.to_string());
-    next.knowledge.push(BI_MAWEN.to_string());
+    state.locations.push(IMPERIAL_STABLES.to_string());
+    state.knowledge.push(BI_MAWEN.to_string());
 
     // 猴王查勘本監事務，止有天馬千匹。驊騮騏驥、騄駬纖離，龍媒紫燕，
     // 八駿九逸，千里絕群。猴王晝夜不睡，滋養馬匹，倒養得肉肥膘滿。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "御馬監中天馬千匹，驊騮騏驥之類，猴王晝夜滋養，倒養得肉肥膘滿"
     ));
 
@@ -135,8 +135,8 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 甚麼官銜？」眾曰：「官名就是此了。」又問：「此官是個幾品？」
     // 眾道：「沒有品從。」猴王道：「沒品，想是大之極也？」眾道：
     // 「不大，不大，只喚做未入流。」
-    next.knowledge.push("未入流".to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push("未入流".to_string());
+    state.knowledge.push(format!(
         "猴王問弼馬溫品秩，方知是「未入流」之末等官，心頭火起"
     ));
 
@@ -144,7 +144,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 我來替他養馬？養馬者，乃後生小輩下賤之役，豈是待我的？」忽喇
     // 一聲推倒公案，耳中取出寶貝，一晃碗來粗細，一路解數打出御馬監，
     // 徑至南天門。眾天丁知他受了仙籙，乃弼馬溫，不敢阻當。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王聞「未入流」，推倒公案，掣出金箍棒打出御馬監，一路解數徑奔南天門"
     ));
 
@@ -152,10 +152,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 按落雲頭，回至花果山。四健將與各洞妖王操演兵卒。猴王厲聲高叫
     // 「小的們，老孫來了」。獨角鬼王整衣跑入洞中，倒身下拜，獻赭黃
     // 袍一件。猴王大喜，穿上赭黃袍，封鬼王為前部總督先鋒。
-    next.locations.push(HUAGUO_MOUNTAIN.to_string());
-    next.locations.push(WATER_CURTAIN_CAVE.to_string());
-    next.knowledge.push(AZHURE_ROBE.to_string());
-    next.knowledge
+    state.locations.push(HUAGUO_MOUNTAIN.to_string());
+    state.locations.push(WATER_CURTAIN_CAVE.to_string());
+    state.knowledge.push(AZHURE_ROBE.to_string());
+    state
+        .knowledge
         .push(format!("獨角鬼王獻赭黃袍稱慶，猴王大喜，封為前部總督先鋒"));
 
     // 鬼王又奏：「大王在天許久，所授何職？」猴王道：「玉帝輕賢，封
@@ -163,15 +164,15 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 就做個齊天大聖，有何不可？」猴王歡喜不勝，連道幾個「好！好！
     // 好！」教四健將快置旌旗，旗上寫「齊天大聖」四大字，立竿張掛。
     // 自此以後，只稱為齊天大聖，不許再稱大王。
-    next.knowledge.push(GREAT_SAGE_EQUAL_TO_HEAVEN.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(GREAT_SAGE_EQUAL_TO_HEAVEN.to_string());
+    state.knowledge.push(format!(
         "獨角鬼王獻議，猴王遂封「齊天大聖」，立旌旗四字於花果山"
     ));
 
     // 六大鬼王隨之自稱自號：牛魔王稱平天大聖，蛟魔王稱覆海大聖，鵬
     // 魔王稱混天大聖，獅猢王稱移山大聖，獼猴王稱通風大聖，狨王稱驅
     // 神大聖。七大聖自作自為，耍樂一日，各散訖。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "花果山六大鬼王各稱大聖：牛魔王平天大聖、蛟魔王覆海大聖、鵬魔王混天大聖、獅猢王移山大聖、獼猴王通風大聖、狨王驅神大聖"
     ));
 
@@ -180,9 +181,9 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 因嫌官小，昨日反下天宮去了。」玉帝即遣天兵擒拿此怪。班部中閃
     // 上托塔李天王與哪吒三太子，越班奏上。玉帝大喜，封李靖為降魔大
     // 元帥，哪吒三太子為三壇海會大神，即刻興師下界。
-    next.knowledge.push(LI_TIAN_WANG.to_string());
-    next.knowledge.push(NEZHA.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(LI_TIAN_WANG.to_string());
+    state.knowledge.push(NEZHA.to_string());
+    state.knowledge.push(format!(
         "玉帝封托塔李天王為降魔大元帥、哪吒三太子為三壇海會大神，點兵下界收伏猴王"
     ));
 
@@ -195,14 +196,15 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 砍。猴王將金箍棒應手相迎——這一場好殺：棒名如意，斧號宣花，
     // 斧和棒左右交加。巨靈神本領不如他，猴王輕輕掄鐵棒，著頭一下
     // 滿身麻，一棒將斧柄打做兩截。
-    next.knowledge.push(JU_LING_SHEN.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(JU_LING_SHEN.to_string());
+    state.knowledge.push(format!(
         "巨靈神持宣花斧挑戰，被猴王一棒打得滿身麻，斧柄被打做兩截，敗陣逃生"
     ));
 
     // 巨靈神回至營門，跪下請罪。哪吒太子拜告：「父王息怒，且恕巨靈
     // 之罪。待孩兒出師一遭，便知深淺。」天王聽諫。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("巨靈神敗回請罪，哪吒太子求情，天王教回營待罪管事"));
 
     // 哪吒甲冑齊整，跳出營盤。他三頭六臂，手持斬妖劍、砍妖刀、縛
@@ -213,7 +215,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 演著哪吒；真身一縱，趕至哪吒腦後，著左膊上一棒打來。哪吒正
     // 使法間，聽得棒頭風響，急躲閃時不能措手，負痛逃走，收了法，
     // 敗陣而回。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "哪吒太子三頭六臂出戰，猴王以毫毛分身誘其使法，真身突襲，打傷其左膊，太子敗陣而回"
     ));
 
@@ -223,14 +225,15 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 天大聖』四字。親口誇稱，教玉帝就封他做齊天大聖，萬事俱休；若還
     // 不是此號，定要打上靈霄寶殿哩。」天王道：「既然如此，且不要與
     // 他相持，且去上界，將此言回奏。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "哪吒敗回，天王驚訝：猴王洞門外豎旗書「齊天大聖」四字，若不依此號，定要打上靈霄寶殿"
     ));
 
     // ---------- 金星再宣，封齊天大聖 ----------
     // 猴王得勝歸山，七十二洞妖王與六弟兄俱來賀喜。卻對六弟兄說：
     // 「小弟既稱齊天大聖，你們亦可以大聖稱之。」
-    next.knowledge
+    state
+        .knowledge
         .push(format!("猴王勝回花果山，七十二洞妖王與四健將俱來賀喜"));
 
     // 金星復出南天門，徑至花果山水簾洞外觀看，威風凜凜，殺氣森森。
@@ -239,7 +242,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 大喜，教眾頭目大開旗鼓，擺隊迎接。大聖即帶引群猴，頂冠貫甲，
     // 甲上罩了赭黃袍，足踏雲履，躬身施禮，高叫道：「老星請進，恕我
     // 失迎之罪。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "太白金星再至花果山，猴王大開旗鼓迎接，躬身施禮，喚「老星請進」"
     ));
 
@@ -247,7 +250,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 惡官小，躲離御馬監……玉帝准奏，因此來請。」悟空笑道：「前番
     // 動勞，今又蒙愛，多謝，多謝！」金星道：「老漢以此銜奏准，方敢
     // 領旨而來；如有不遂，只坐罪老漢便是。」
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "金星奏言玉帝准奏「齊天大聖」之銜，坐以罪責，方敢領旨再來"
     ));
 
@@ -255,7 +258,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 迎。徑入靈霄殿下。金星拜奏：「臣奉詔宣弼馬溫孫悟空已到。」玉
     // 帝道：「那孫悟空過來，今宣你做個齊天大聖，官品極矣，但切不可
     // 胡為。」猴王止朝上唱個喏，道聲「謝恩」。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "玉帝宣猴王面聖，封「齊天大聖，官品極矣」，猴王唱喏謝恩"
     ));
 
@@ -265,11 +268,11 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 志，再勿胡為。猴王信受奉行，即日與五斗星君到府，打開酒瓶，同
     // 眾盡飲。送星官回轉本宮，他才遂心滿意，喜地歡天，在於天宮快
     // 樂，無掛無礙。
-    next.knowledge.push(GREAT_SAGE_MANSION.to_string());
-    next.knowledge.push(format!(
+    state.knowledge.push(GREAT_SAGE_MANSION.to_string());
+    state.knowledge.push(format!(
         "玉帝命工幹官張、魯二班於蟠桃園右首起齊天大聖府，設安靜司、寧神司二司，差五斗星君送任，賜御酒金花"
     ));
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "猴王信受奉行，封齊天大聖，有官無祿，在于天宮快樂無掛礙"
     ));
 

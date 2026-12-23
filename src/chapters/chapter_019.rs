@@ -41,14 +41,10 @@ const BAJIE: &str = "八戒";
 const TRAVEL_GIFT: u32 = 200;
 
 /// 播放第十九回：收降豬八戒，浮屠山受心經。
-pub fn run_chapter(
-    _chapter: u32,
-    _state: &WorldState,
-    next: &mut WorldState,
-) -> Result<(), String> {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) -> Result<(), String> {
     // 團隊完整性：收八戒前，唐僧、悟空已在團隊。
     for id in [CharacterId::TANG_SANZANG, CharacterId::SUN_WUKONG] {
-        if !next.pilgrims.contains(&id) {
+        if !state.pilgrims.contains(&id) {
             return Err(format!(
                 "第 19 回需要唐僧、悟空已在团队；{} 尚未随队",
                 Character::name_of(id)
@@ -61,19 +57,21 @@ pub fn run_chapter(
 
     // 雲棧洞、浮屠山皆已路過。
     for place in [YUNZHAN_DONG, FOTU_MOUNTAIN].iter() {
-        if !next.locations.iter().any(|l| l.contains(place)) {
-            next.locations.push(place.to_string());
+        if !state.locations.iter().any(|l| l.contains(place)) {
+            state.locations.push(place.to_string());
         }
     }
 
     // 八戒受戒——斷五葷三厭，受菩薩摩頂受戒，名豬悟能。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("豬剛鬣受菩薩摩頂受戒，法名{}", WUNENG));
-    next.knowledge
+    state
+        .knowledge
         .push(format!("唐僧賜名{}，斷五葷三厭", BAJIE));
 
     // 唐僧受《多心經》——烏巢禪師口誦，凡五十四句、二百七十字。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "唐僧受{}一卷，凡{}句、{}字",
         HEART_SUTRA, HEART_SUTRA_LINES, HEART_SUTRA_CHARS
     ));
@@ -97,11 +95,11 @@ pub fn run_chapter(
     let _travel_fee = TRAVEL_GIFT;
 
     // 收八戒入團隊——八戒拜師，稱行者為師兄。
-    if next.pilgrims.contains(&CharacterId::ZHU_BAJIE) {
+    if state.pilgrims.contains(&CharacterId::ZHU_BAJIE) {
         return Err("猪八戒已在团队，不可重复登记".to_string());
     }
-    next.pilgrims.push(CharacterId::ZHU_BAJIE);
-    next.knowledge.push(format!(
+    state.pilgrims.push(CharacterId::ZHU_BAJIE);
+    state.knowledge.push(format!(
         "{}拜入西行團隊，稱行者為師兄",
         Character::zhu_bajie().name
     ));

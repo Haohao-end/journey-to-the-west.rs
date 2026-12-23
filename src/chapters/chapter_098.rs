@@ -85,31 +85,31 @@ const GUIDING_BUDDHA: &str = "接引佛祖";
 const TANG_CROSSES_LINGYUN_FERRY: &str = "唐僧師徒登凌雲渡，脫去凡胎";
 
 /// 播放第九八回：猿熟馬馴方脫殼，功成行滿見真如。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 98);
     // 真经取得——由本章真实标记（SutraState::ACQUIRED），供第 100 回核验。
-    next.sutra = SutraState::ACQUIRED;
+    state.sutra = SutraState::ACQUIRED;
 
     // 靈山玉真觀——金頂大仙迎唐僧師徒入觀，設齋沐浴。
-    if !next
+    if !state
         .locations
         .iter()
         .any(|l| l.contains(LINGSHAN_YUZHEN_TEMPLE))
     {
-        next.locations.push(LINGSHAN_YUZHEN_TEMPLE.to_string());
+        state.locations.push(LINGSHAN_YUZHEN_TEMPLE.to_string());
     }
     // 靈鷲山——唐僧師徒至山門外遙望稽首。
-    if !next
+    if !state
         .locations
         .iter()
         .any(|l| l.contains(SPIRITUAL_PELT_MOUNTAIN))
     {
-        next.locations.push(SPIRITUAL_PELT_MOUNTAIN.to_string());
+        state.locations.push(SPIRITUAL_PELT_MOUNTAIN.to_string());
     }
 
     // 唐僧師徒至靈山——四大金剛迎住，躬身入見，直至大雄寶殿，
     // 釋迦牟尼佛座前，此即如來道場。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}師徒至{}山門外，{}躬身入見，金剛傳報三門，入大雄寶殿，見{}",
         CharacterId::TANG_SANZANG,
         WESTERN_HEAVEN_THUNDER_SOUND_TEMPLE,
@@ -119,7 +119,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 唐僧師徒脫胎——登凌雲渡，跌入水中，被接引佛祖扯起，舊胎已
     // 死，新胎已成，自此脫去凡胎。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}師徒登{}，師父跌入水中，舊胎已死，新胎已成，脫去凡胎",
         CharacterId::TANG_SANZANG,
         LINGYUN_FERRY
@@ -127,7 +127,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 唐僧師徒取經——至靈山寶閣，阿儺伽葉討人事不成，傳無字白本，
     // 旋復取真經五千零四十八卷，一藏之數，傳留唐僧師徒。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}師徒至靈山寶閣，{}討人事不成，傳無字白本，旋復取真經五千零四十八卷，一藏之數，傳留{}",
         CharacterId::TANG_SANZANG,
         ANA_AND_KALYANA,

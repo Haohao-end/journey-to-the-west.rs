@@ -49,21 +49,23 @@ const FIRE_PROTECTING_COVER: &str = "辟火罩";
 const FIRE_AT_GUANYIN_TEMPLE: &str = "观音院大火";
 
 /// 播放第十六回：觀音院謀寶、火燒禪堂、袈裟被竊。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 袈裟被竊——世界事實，為第十七回收回埋下伏筆。
-    next.knowledge.push("錦襕袈裟被黑風山怪竊走".to_string());
+    state.knowledge.push("錦襕袈裟被黑風山怪竊走".to_string());
 
     // 觀音禪院火毀——老院主撞牆而死，衆僧罹難。
-    next.knowledge
+    state
+        .knowledge
         .push("觀音禪院火毀，老院主撞牆而死".to_string());
 
     // 黑風洞——袈裟暫落妖手。
-    if !next.locations.iter().any(|l| l.contains(BLACK_WIND_CAVE)) {
-        next.locations.push(BLACK_WIND_CAVE.to_string());
+    if !state.locations.iter().any(|l| l.contains(BLACK_WIND_CAVE)) {
+        state.locations.push(BLACK_WIND_CAVE.to_string());
     }
 
     // 行者借辟火罩——護唐僧、白馬、行李，却故意助風。
-    next.knowledge
+    state
+        .knowledge
         .push("行者借廣目天王辟火罩，護唐僧、白馬、行李".to_string());
 
     // 劫難簿：失卻袈裟（第 11 難）。
@@ -73,5 +75,5 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     let _tang = CharacterId::TANG_SANZANG;
     let _monkey = CharacterId::SUN_WUKONG;
-    next.tribulations.push(TribulationId::of(11));
+    state.tribulations.push(TribulationId::of(11));
 }

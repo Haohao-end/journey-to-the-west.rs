@@ -33,18 +33,14 @@ const RED_GOURD: &str = "紅葫蘆";
 const MAGIC_BOAT: &str = "法船";
 
 /// 播放第二二回：八戒大戰流沙河，木叉奉法收悟淨。
-pub fn run_chapter(
-    _chapter: u32,
-    _state: &WorldState,
-    next: &mut WorldState,
-) -> Result<(), String> {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) -> Result<(), String> {
     // 團隊完整性：收沙僧前，唐僧、悟空、八戒已在團隊。
     for id in [
         CharacterId::TANG_SANZANG,
         CharacterId::SUN_WUKONG,
         CharacterId::ZHU_BAJIE,
     ] {
-        if !next.pilgrims.contains(&id) {
+        if !state.pilgrims.contains(&id) {
             return Err(format!(
                 "第 22 回需要唐僧、悟空、八戒已在团队；{} 尚未随队",
                 Character::name_of(id)
@@ -53,19 +49,19 @@ pub fn run_chapter(
     }
 
     // 流沙河——八百里弱水三千，師徒至此難渡。
-    if !next.locations.iter().any(|l| l.contains(LIUSHA_RIVER)) {
-        next.locations.push(LIUSHA_RIVER.to_string());
+    if !state.locations.iter().any(|l| l.contains(LIUSHA_RIVER)) {
+        state.locations.push(LIUSHA_RIVER.to_string());
     }
 
     // 捲簾大將——項掛骷髏九個，持降妖寶杖，自稱天蓬舊識。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}本天將臨凡，墜落此河，項下骷髏九個，手持{}阻路",
         CURTAIN_GENERAL, DEMON_SUBDUER_STAFF
     ));
 
     // 八戒大戰流沙河——初戰二十合不分勝負；三番水戰，詐敗誘之，終不能
     // 擒，反被其滑。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}三番下水與{}交戰，初戰二十合不分勝負，繼戰三十合，詐敗誘之，\
         竟不能擒，反被其滑",
         Character::zhu_bajie().name,
@@ -73,20 +69,20 @@ pub fn run_chapter(
     ));
 
     // 木叉奉法——觀音菩薩遣木叉攜紅葫蘆至流沙河，喚「悟淨」歸依唐僧。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}奉菩薩法旨，以{}盛「悟淨」之名，喚{}歸依唐僧",
         MUZHA, RED_GOURD, "沙悟淨"
     ));
 
     // 九骷髏作船——按九宮佈列九個骷髏，安葫蘆於中，唐僧登船穩渡。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}以九個骷髏按九宮佈列，安{}於中，作{}渡唐僧過流沙",
         "悟淨", RED_GOURD, MAGIC_BOAT
     ));
 
     // 悟淨受戒——指沙為姓，法名悟淨，剃度受戒，拜唐僧、行者、八戒，
     // 師徒四人齊集。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}領受菩薩教化：指沙為姓，法名悟淨，剃度受戒，拜唐僧为师，
         稱行者、八戒為師兄，師徒四人齊集",
         "沙悟淨"
@@ -100,16 +96,16 @@ pub fn run_chapter(
     let _tang = Character::tang_sanzang();
 
     // 收沙僧入團隊——師徒四人齊集，登法船穩渡流沙。
-    if next.pilgrims.contains(&CharacterId::SHA_WUJING) {
+    if state.pilgrims.contains(&CharacterId::SHA_WUJING) {
         return Err("沙悟净已在团队，不可重复登记".to_string());
     }
-    next.pilgrims.push(CharacterId::SHA_WUJING);
-    next.knowledge.push(format!(
+    state.pilgrims.push(CharacterId::SHA_WUJING);
+    state.knowledge.push(format!(
         "{}拜入西行團隊，師徒四人齊集",
         Character::sha_wujing().name
     ));
 
-    next.tribulations.push(TribulationId::of(15));
-    next.tribulations.push(TribulationId::of(16));
+    state.tribulations.push(TribulationId::of(15));
+    state.tribulations.push(TribulationId::of(16));
     Ok(())
 }

@@ -21,7 +21,7 @@ const WATER_CAVE: &str = "水帘洞";
 const MASTER_MOUNTAIN: &str = "灵台方寸山";
 
 /// 播放第一回：建立世界秩序，奠定取经之缘起。
-pub fn run_chapter(chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(chapter: u32, state: &mut WorldState) {
     assert_eq!(chapter, 1);
 
     // ---------- 仙石育猴 ----------
@@ -46,12 +46,12 @@ pub fn run_chapter(chapter: u32, _state: &WorldState, next: &mut WorldState) {
     // 悟空在斜月三星洞修行，所学功果登记进世界状态。
     let _skills = (72u32, 108_000_u32);
     for entry in ["长生妙道", "地煞七十二变", "筋斗云"] {
-        if !next.knowledge.iter().any(|k| k == entry) {
-            next.knowledge.push(entry.to_string());
+        if !state.knowledge.iter().any(|k| k == entry) {
+            state.knowledge.push(entry.to_string());
         }
     }
-    if !next.locations.iter().any(|l| l.contains(MASTER_MOUNTAIN)) {
-        next.locations.push(MASTER_MOUNTAIN.to_string());
+    if !state.locations.iter().any(|l| l.contains(MASTER_MOUNTAIN)) {
+        state.locations.push(MASTER_MOUNTAIN.to_string());
     }
 
     // ---------- 唐僧不可 Clone / Copy ----------

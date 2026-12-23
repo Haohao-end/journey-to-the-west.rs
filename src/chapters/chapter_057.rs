@@ -38,45 +38,54 @@ const RULAI_SENTENCES_TRUTH: &str = "菩薩斷言真假";
 const WUKONG_AT_PUTUO: &str = "行者已在普陀崖四日";
 
 /// 播放第五七回：真行者落伽山訴苦，假猴王水簾洞謄文。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 落伽山普陀崖——行者被逐，悲憤交集，往普陀崖叩菩薩而訴。
     // 菩薩嘆言唐僧不久有傷身之難，行者皈依侍立。
-    if !next.locations.iter().any(|l| l.contains(LUOGA_SHAN)) {
-        next.locations.push(LUOGA_SHAN.to_string());
+    if !state.locations.iter().any(|l| l.contains(LUOGA_SHAN)) {
+        state.locations.push(LUOGA_SHAN.to_string());
     }
-    if !next.locations.iter().any(|l| l.contains(PUTUO_YA)) {
-        next.locations.push(PUTUO_YA.to_string());
+    if !state.locations.iter().any(|l| l.contains(PUTUO_YA)) {
+        state.locations.push(PUTUO_YA.to_string());
     }
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}往{}，跪告{}", "行者", LUOGA_SHAN, "觀音菩薩"));
-    next.knowledge
+    state
+        .knowledge
         .push("行者被逐，更遭惡咒，心如死灰".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push("菩薩嘆言唐僧不久有傷身之難".to_string());
 
     // 唐僧獨困——八戒尋食、沙僧取水皆失，行者復返，佯獻涼水，
     // 掄棒打倒長老，搶走青氈包袱。
-    next.knowledge
+    state
+        .knowledge
         .push("行者復返，打倒唐僧，搶去青氈包袱".to_string());
-    next.knowledge.push("唐僧饑渴交煎，昏倒在地".to_string());
+    state.knowledge.push("唐僧饑渴交煎，昏倒在地".to_string());
 
     // 沙僧往水簾洞尋討——行者高坐石臺，朗誦通關文牒，揚言自往西天
     // 取經，送還東土，立己為祖。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}往{}尋討", "沙僧", SHUILIAN_DONG));
-    next.knowledge
+    state
+        .knowledge
         .push("行者謄文自稱向西天取經，獨立功果".to_string());
-    next.knowledge
+    state
+        .knowledge
         .push("偽行者變作唐僧、八戒、沙僧".to_string());
-    next.knowledge.push(format!("{}", SHA_KILLS_DECOY));
-    next.knowledge
+    state.knowledge.push(format!("{}", SHA_KILLS_DECOY));
+    state
+        .knowledge
         .push("沙僧被圍，走脫奔普陀崖求告菩薩".to_string());
 
     // 菩薩斷言——行者在此四日，未曾放歸花果山，命沙僧同往水簾洞
     // 辨真假。
-    next.knowledge
+    state
+        .knowledge
         .push(format!("{}斷言{}", "菩薩", WUKONG_AT_PUTUO));
-    next.knowledge.push("命沙僧同往水簾洞辨真假".to_string());
+    state.knowledge.push("命沙僧同往水簾洞辨真假".to_string());
 
     // 劫難簿：難辨獼猴之前奏。
 

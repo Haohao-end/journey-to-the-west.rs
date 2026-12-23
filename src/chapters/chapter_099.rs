@@ -45,25 +45,29 @@ const SUTRA_DRYING_STONE: &str = "曬經石";
 const TANG_ACHIEVES_NINETY_NINE_TRIBULATIONS: &str = "唐僧師徒八十一難圓滿";
 
 /// 播放第九九回：九九數完魔滅盡，三三行滿道歸根。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     assert_eq!(_chapter, 99);
 
     // 通天河——唐僧師徒由西返渡，老黿伏候多時，馱之徑回東岸。
-    if !next.locations.iter().any(|l| l.contains(TONGTIAN_RIVER)) {
-        next.locations.push(TONGTIAN_RIVER.to_string());
+    if !state.locations.iter().any(|l| l.contains(TONGTIAN_RIVER)) {
+        state.locations.push(TONGTIAN_RIVER.to_string());
     }
     // 陳家莊——唐僧師徒登岸，漁人邀入，盡設齋。
-    if !next.locations.iter().any(|l| l.contains(CHEN_VILLAGE)) {
-        next.locations.push(CHEN_VILLAGE.to_string());
+    if !state.locations.iter().any(|l| l.contains(CHEN_VILLAGE)) {
+        state.locations.push(CHEN_VILLAGE.to_string());
     }
     // 救生寺——陳家莊上為謝恩所建之寺。
-    if !next.locations.iter().any(|l| l.contains(LIFESAVING_TEMPLE)) {
-        next.locations.push(LIFESAVING_TEMPLE.to_string());
+    if !state
+        .locations
+        .iter()
+        .any(|l| l.contains(LIFESAVING_TEMPLE))
+    {
+        state.locations.push(LIFESAVING_TEMPLE.to_string());
     }
 
     // 老黿淬水——老黿問昔年所託壽數之事，長老未及答，老黿知未
     // 代問，遂淬水，把唐僧師徒連馬帶經皆落水。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}馱唐僧師徒渡{}，問昔年所託壽數之事，{}未及答，{}知未代問，遂淬水，把{}連馬帶經皆落水",
         OLD_TURTLE,
         TONGTIAN_RIVER,
@@ -74,14 +78,14 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
 
     // 陰魔暗奪——唐僧師徒登岸，忽遇風雷閃霧，陰魔欲奪所取之經，
     // 勞攘一夜，天明方息。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}登岸，忽遇{}欲奪所取之經，勞攘一夜，天明方息",
         CharacterId::TANG_SANZANG,
         DARK_DEMONS
     ));
 
     // 唐僧師徒八十一難圓滿——至此九九數完，魔滅盡，道歸根。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "{}師徒至此八十一難圓滿，{}，{}，道歸根",
         CharacterId::TANG_SANZANG,
         "魔滅盡",
@@ -89,7 +93,7 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     ));
 
     // 劫難簿「白黿淬水」（第 81 難）——此難至此結束。
-    next.tribulations.push(TribulationId::of(81));
+    state.tribulations.push(TribulationId::of(81));
     // 最后一难完成——返程状态由本章真实置位，供第 100 回核验。
-    next.return_home = true;
+    state.return_home = true;
 }

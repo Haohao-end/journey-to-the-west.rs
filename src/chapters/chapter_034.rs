@@ -53,36 +53,41 @@ const GOLDEN_SPARKLE: &str = "太白金星";
 const TWO_DEMONS: &str = "金角、銀角";
 
 /// 播放第三四回：魔王巧算困心猿，大聖騰那騙寶貝。
-pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
+pub fn run_chapter(_chapter: u32, state: &mut WorldState) {
     // 魔王巧算——行者被三山困壓，幸得太白金星現身護持，破山而出。
-    next.knowledge
+    state
+        .knowledge
         .push("金角、銀角巧算困住行者，太白金星現身護其脫三山".to_string());
 
     // 唐僧、沙僧被攝——二魔攜紫金紅葫蘆、羊脂玉淨瓶，攝唐僧、沙僧入洞。
-    next.knowledge
+    state
+        .knowledge
         .push("唐僧、沙僧被金角、銀角攝入蓮花洞".to_string());
 
     // 行者脫困——太白金星為其解縛，徑尋二魔。
-    next.knowledge
+    state
+        .knowledge
         .push("行者得太白金星護持，脫三山困厄".to_string());
 
     // 行者遇精細鬼、伶俐蟲——倆小妖攜寶貝來捉行者。
-    next.knowledge
+    state
+        .knowledge
         .push("行者途中遇精細鬼、伶俐蟲攜紫金紅葫蘆、羊脂玉淨瓶".to_string());
 
     // 行者變蓬萊山神仙——以「裝天」騙倆小妖換寶。
-    next.knowledge.push(format!(
+    state.knowledge.push(format!(
         "行者變蓬萊山神仙，以{}騙{}、{}換得{}、{}",
         ZHUANG_TIAN, XIFENGUI, LINGLICEHONG, RED_GOURD, WHITE_JADE_BOTTLE
     ));
 
     // 行者一棍打死二妖——奪寶貝，潛往蓮花洞。
-    next.knowledge
+    state
+        .knowledge
         .push("行者一棍打死精細鬼、伶俐蟲，奪寶潛入蓮花洞".to_string());
 
     // 蓮花洞路過。
-    if !next.locations.iter().any(|l| l.contains(LOTUS_CAVE)) {
-        next.locations.push(LOTUS_CAVE.to_string());
+    if !state.locations.iter().any(|l| l.contains(LOTUS_CAVE)) {
+        state.locations.push(LOTUS_CAVE.to_string());
     }
 
     // 劫難簿：蓮花洞高懸（第 25 難）。
@@ -91,6 +96,6 @@ pub fn run_chapter(_chapter: u32, _state: &WorldState, next: &mut WorldState) {
     let _pig = CharacterId::ZHU_BAJIE;
     let _sha = CharacterId::SHA_WUJING;
     let _tang = CharacterId::TANG_SANZANG;
-    next.tribulations.push(TribulationId::of(27));
-    next.tribulations.push(TribulationId::of(28));
+    state.tribulations.push(TribulationId::of(27));
+    state.tribulations.push(TribulationId::of(28));
 }
