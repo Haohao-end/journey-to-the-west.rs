@@ -313,6 +313,58 @@ fn staff_duplicate_drop_keeps_entity() {
 }
 
 #[test]
+fn rescue_wrong_held_entity_rejected() {
+    // 其他已注册角色不得被错误识别为唐僧；held 实体状态必须保持不变。
+    let mut state = WorldState::new();
+    state
+        .capture(CharacterId::TANG_SANZANG, CharacterId::REZHI_BUDA)
+        .unwrap();
+    assert!(state.held.tang.is_some());
+    assert!(state.free_tang.is_none());
+    for wrong in [
+        CharacterId::SUN_WUKONG,
+        CharacterId::ZHU_BAJIE,
+        CharacterId::SHA_WUJING,
+        CharacterId::WHITE_DRAGON,
+        CharacterId::GUANYIN,
+        CharacterId::REZHI_BUDA,
+        CharacterId::LAOMEI,
+        CharacterId::TIANZUN,
+        CharacterId::RULAI,
+        CharacterId::GOLDEN_KONG,
+    ] {
+        assert!(state.rescue(wrong, CharacterId::SUN_WUKONG).is_err());
+    }
+    // 原实体状态未被覆盖、未被清空。
+    assert!(state.held.tang.is_some());
+    assert!(state.free_tang.is_none());
+}
+
+#[test]
+fn drop_item_wrong_item_rejected() {
+    // 其他已注册法宝不得被错误识别为金箍棒；实体状态必须保持不变。
+    let mut state = WorldState::new();
+    state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    assert!(state.held.staff.is_some());
+    assert!(state.free_staff.is_none());
+    for wrong in [
+        ItemId::TIANYI_GARABAO,
+        ItemId::KASAYA,
+        ItemId::LOTUS_LANTERN,
+        ItemId::YANGJIU,
+        ItemId::PEARL,
+        ItemId::TONGTIAN_JIE,
+    ] {
+        assert!(state.drop_item(wrong).is_err());
+    }
+    // 金箍棒仍持于原处，未被清空。
+    assert!(state.held.staff.is_some());
+    assert!(state.free_staff.is_none());
+}
+
+#[test]
 fn staff_take_item_rejects_mismatched_entity() {
     let mut state = WorldState::new();
     // 已持有金箍棒时，再请求其他法宝——实体 ID 不一致，拒绝冒充。

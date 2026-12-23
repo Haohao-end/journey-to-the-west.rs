@@ -140,6 +140,13 @@ impl WorldState {
                 Character::name_of(by)
             ));
         }
+        // held 必须是被操作的唐僧本体——其他已注册角色不得被错误识别为唐僧。
+        if held != CharacterId::TANG_SANZANG {
+            return Err(format!(
+                "rescue 失败：持有者 {} 不是唐僧，无法按唐僧实体解救",
+                Character::name_of(held)
+            ));
+        }
         // 实体归还自由身——仅在确实取回实体时更新 free_tang（防止重复 rescue 覆盖已有实体）。
         // 同时恢复唐僧 Alive 状态（复用 Character::rescued_by）。
         if let Some(mut tang) = self.held.tang.take() {
@@ -201,6 +208,14 @@ impl WorldState {
     pub fn drop_item(&mut self, item: ItemId) -> Result<(), String> {
         if !item.is_known() {
             return Err(format!("drop_item 失败：法宝 {:?} 是未注册的 ID", item));
+        }
+        // 必须释放的只有金箍棒——其他已注册法宝不得被错误识别为金箍棒，
+        // 且原实体状态必须保持不变。
+        if item != ItemId::JIN_GU_BANG {
+            return Err(format!(
+                "drop_item 失败：法宝 {:?} 不是金箍棒，无法释放",
+                item
+            ));
         }
         let _ = item;
         // 实体回归自由身——仅在确实取回实体时更新 free_staff（防止重复 drop 覆盖已有实体）。

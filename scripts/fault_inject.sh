@@ -21,6 +21,10 @@ export PATH="$HOME/.cargo/bin:$PATH"
 TMPDIR_BASE="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_BASE"' EXIT
 
+# --- Record real SHA256 of the formal workspace BEFORE entering temp dir. ---
+export REAL_WORKSPACE="$(pwd)"
+SHA256_WORKSPACE_FORMAL="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
+
 if ! tar -cf - --exclude=.git --exclude=target --exclude=.github --exclude=novel --exclude=original . 2>/dev/null | tar -xf - -C "$TMPDIR_BASE"; then
   echo "ERROR: failed to copy source to isolated dir" >&2
   exit 1
@@ -65,11 +69,11 @@ if [ "$SHA256_BEFORE_CHARACTERS" = "$SHA256_AFTER_CHARACTERS" ]; then
   echo "ERROR: Character source unchanged after injection — SHA256 identical" >&2
   exit 1
 fi
-if [ "$SHA256_BEFORE_WORKSPACE" = "$SHA256_AFTER_WORKSPACE" ]; then
-  echo "ERROR: workspace SHA256 unchanged after injection — fault not applied" >&2
+if [ "$SHA256_WORKSPACE_FORMAL" != "$(shasum -a 256 "$REAL_WORKSPACE/Cargo.toml" "$REAL_WORKSPACE/Cargo.lock" "$REAL_WORKSPACE/src/world/mod.rs" "$REAL_WORKSPACE/src/world/characters.rs" "$REAL_WORKSPACE/src/lib.rs" 2>/dev/null | shasum -a 256 | awk '{print $1}')" ]; then
+  echo "ERROR: formal workspace SHA256 changed after injection — fault leaked out of isolated dir" >&2
   exit 1
 fi
-echo "SHA256_CHANGED: workspace hash differs after injection (real values above)"
+echo "SHA256_FORMAL_UNCHANGED: formal workspace hash consistent before/after injection (real values above)"
 
 # --- Run cargo test --doc; capture real exit code. ---
 set +e
