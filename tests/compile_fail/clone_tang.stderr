@@ -1,5 +1,0 @@
-error[E0599]: no method named `clone` found for struct `Character` in the current scope
-  --> tests/compile_fail/clone_tang.rs:11:23
-   |
-11 |     let _clone = tang.clone();
-   |                       ^^^^^ method not found in `Character`
