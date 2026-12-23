@@ -6,13 +6,16 @@
 #   bash scripts/fault_inject.sh
 #
 # Behavior (isolated, no repo modification):
-#   1. Copy current source to mktemp -d isolated dir (exclude .git, target, etc.).
-#   2. cd into temp dir, set independent CARGO_TARGET_DIR.
-#   3. Normal doctests must pass first.
-#   4. Inject exactly one fault: Character gets #[derive(Clone)].
-#   5. cargo test --doc must FAIL with the exact expected E0599 diagnostic.
-#   6. Compare real SHA256 of the formal workspace before/after injection.
-#   7. Delete temp dir (trap).
+#   1. Record real SHA256 of the formal workspace in the real tree.
+#   2. Copy current source to mktemp -d isolated dir (exclude .git, target, etc.).
+#   3. cd into temp dir, set independent CARGO_TARGET_DIR.
+#   4. Normal doctests must pass first (in isolated copy).
+#   5. Inject exactly one fault: Character gets #[derive(Clone)].
+#   6. cargo test --doc in isolated copy must FAIL with the exact expected
+#      compile_fail diagnostic.
+#   7. cd back to the real tree and verify the formal workspace SHA256
+#      is unchanged — fault must not leak into the real tree.
+#   8. Delete temp dir (trap).
 
 set -euo pipefail
 
@@ -25,12 +28,20 @@ trap 'rm -rf "$TMPDIR_BASE"' EXIT
 export REAL_WORKSPACE="$(pwd)"
 SHA256_WORKSPACE_FORMAL="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
 
-# --- Normal doctests must pass in clean state. ---
-cargo test --doc || { echo "ERROR: normal doctests fail in clean state" >&2; exit 1; }
-echo "NORMAL_DOCTESTS_PASS: cargo test --doc passes in clean state"
+if ! tar -cf - --exclude=.git --exclude=target --exclude=.github --exclude=novel --exclude=original . 2>/dev/null | tar -xf - -C "$TMPDIR_BASE"; then
+  echo "ERROR: failed to copy source to isolated dir" >&2
+  exit 1
+fi
 
-# --- Record real SHA256 of the formal workspace BEFORE injection. ---
-SHA256_BEFORE_CHARACTERS="$(shasum -a 256 src/world/characters.rs | awk '{print $1}')"
+# --- cd into isolated dir; all builds/tests/hashes now operate on the COPY. ---
+cd "$TMPDIR_BASE"
+export CARGO_TARGET_DIR="$TMPDIR_BASE/target"
+
+# --- Normal doctests must pass in clean isolated state. ---
+cargo test --doc || { echo "ERROR: normal doctests fail in clean state" >&2; exit 1; }
+echo "NORMAL_DOCTESTS_PASS: cargo test --doc passes in clean isolated state"
+
+# --- Record SHA256 of the isolated copy AFTER injection target (same relative path). ---
 SHA256_BEFORE_WORKSPACE="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
 
 # --- Inject exactly one fault: Character gets #[derive(Clone)]. ---
@@ -53,27 +64,16 @@ path.write_text(content)
 print("FAULT_INJECTED: Character derives Clone (one fault only)")
 PYEOF
 
-# --- Record real SHA256 AFTER injection (must differ from before). ---
-SHA256_AFTER_CHARACTERS="$(shasum -a 256 src/world/characters.rs | awk '{print $1}')"
+# --- Record real SHA256 AFTER injection (isolated copy must differ from before). ---
 SHA256_AFTER_WORKSPACE="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
 
-if [ "$SHA256_BEFORE_CHARACTERS" = "$SHA256_AFTER_CHARACTERS" ]; then
-  echo "ERROR: Character source unchanged after injection — SHA256 identical" >&2
+if [ "$SHA256_BEFORE_WORKSPACE" = "$SHA256_AFTER_WORKSPACE" ]; then
+  echo "ERROR: isolated copy unchanged after injection — fault not applied" >&2
   exit 1
 fi
-# --- Verify the formal workspace is unchanged after injection.
-# Re-enter the real workspace and recompute the SAME relative-hash;
-# any mutation of the real tree (fault leak) makes it differ.
-cd "$REAL_WORKSPACE" || exit 1
-SHA256_WORKSPACE_AFTER="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
+echo "SHA256_INJECTED: isolated copy hash differs after injection (real values above)"
 
-if [ "$SHA256_WORKSPACE_FORMAL" != "$SHA256_WORKSPACE_AFTER" ]; then
-  echo "ERROR: formal workspace SHA256 changed after injection — fault leaked out of isolated dir" >&2
-  exit 1
-fi
-echo "SHA256_FORMAL_UNCHANGED: formal workspace hash consistent before/after injection (real values above)"
-
-# --- Run cargo test --doc; capture real exit code. ---
+# --- Run cargo test --doc in the isolated dir; capture real exit code. ---
 set +e
 cargo test --doc > "$TMPDIR_BASE/doctest.out" 2>&1
 CODE=$?
@@ -94,5 +94,18 @@ else
   cat "$TMPDIR_BASE/doctest.out" >&2
   exit 1
 fi
+
+# --- cd back to the real tree and verify the formal workspace is unchanged.
+# The real tree must NOT have been mutated by the injection — any fault
+# leak makes this hash differ from the value recorded before entering the
+# isolated dir.
+cd "$REAL_WORKSPACE" || exit 1
+SHA256_WORKSPACE_AFTER="$(shasum -a 256 Cargo.toml Cargo.lock src/world/mod.rs src/world/characters.rs src/lib.rs 2>/dev/null | shasum -a 256 | awk '{print $1}')"
+
+if [ "$SHA256_WORKSPACE_FORMAL" != "$SHA256_WORKSPACE_AFTER" ]; then
+  echo "ERROR: formal workspace SHA256 changed after injection — fault leaked out of isolated dir" >&2
+  exit 1
+fi
+echo "SHA256_FORMAL_UNCHANGED: formal workspace hash consistent before/after injection (real values above)"
 
 echo "TEMP_DIR_CLEANED: $(rm -rf "$TMPDIR_BASE" 2>/dev/null; echo ok)"
