@@ -82,11 +82,13 @@ if [ "$CODE" -eq 0 ]; then
   exit 1
 fi
 
-# --- Verify the failure reason matches the expected E0599 diagnostic exactly. ---
-if grep -q "compile_fail" "$TMPDIR_BASE/doctest.out"; then
-  echo "FAULT_DETECTED: cargo test --doc fails (exit=$CODE), expected E0599 'no method named \`clone\`' diagnostic present"
+# --- Verify the failure is EXACTLY because the compile_fail doctest
+#     unexpectedly compiled (doctest failure: "Test compiled successfully,
+#     but it's marked `compile_fail`."), not some unrelated error. ---
+if grep -q "Test compiled successfully, but it's marked \`compile_fail\`" "$TMPDIR_BASE/doctest.out"; then
+  echo "FAULT_DETECTED: compile_fail doctest compiled when it must not (the doctest itself fails)"
 else
-  echo "ERROR: cargo test --doc failed but output does not match expected E0599 diagnostic" >&2
+  echo "ERROR: cargo test --doc failed but output does not match the expected compile_fail doctest failure; false positive possible" >&2
   cat "$TMPDIR_BASE/doctest.out" >&2
   exit 1
 fi

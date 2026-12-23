@@ -157,6 +157,106 @@ fn golden_staff_transfer_recorded() {
 }
 
 #[test]
+fn tang_capture_rescue_capture_chain() {
+    let mut state = WorldState::new();
+    // 无旧实体，首次 capture 由 tang_sanzang 新建；释放后返回同一实体。
+    state
+        .capture(CharacterId::TANG_SANZANG, CharacterId::REZHI_BUDA)
+        .unwrap();
+    let first = state.held.tang.as_ref().unwrap();
+    assert!(
+        matches!(first.status, CharacterStatus::Captured { by } if by == CharacterId::REZHI_BUDA)
+    );
+    let first_name = first.name;
+    // 解救——实体回归自由身（persisted 到 free_tang）。
+    state
+        .rescue(CharacterId::TANG_SANZANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    assert!(state.held.tang.is_none());
+    assert!(state.free_tang.is_some());
+    // 再次 capture——复用 free_tang 中的同一实体，不再重建。
+    state
+        .capture(CharacterId::TANG_SANZANG, CharacterId::TIANZUN)
+        .unwrap();
+    assert!(state.held.tang.is_some());
+    let second = state.held.tang.as_ref().unwrap();
+    assert_eq!(second.name, first_name);
+    assert!(
+        matches!(second.status, CharacterStatus::Captured { by } if by == CharacterId::TIANZUN)
+    );
+}
+
+#[test]
+fn tang_capture_invalid_ids_rejected() {
+    let mut state = WorldState::new();
+    // 未知 ID 拒绝 capture。
+    assert!(state
+        .capture(CharacterId::UNKNOWN, CharacterId::REZHI_BUDA)
+        .is_err());
+    assert!(state
+        .capture(CharacterId::TANG_SANZANG, CharacterId::UNKNOWN)
+        .is_err());
+}
+
+#[test]
+fn tang_rescue_invalid_id_rejected() {
+    let mut state = WorldState::new();
+    state
+        .capture(CharacterId::TANG_SANZANG, CharacterId::REZHI_BUDA)
+        .unwrap();
+    // 未知 ID 拒绝 rescue。
+    assert!(state
+        .rescue(CharacterId::TANG_SANZANG, CharacterId::UNKNOWN)
+        .is_err());
+}
+
+#[test]
+fn golden_staff_consecutive_transfer_and_release() {
+    let mut state = WorldState::new();
+    // 首次 take_item——新建实体入 held.staff。
+    state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    assert!(state.held.staff.is_some());
+    assert_eq!(state.held_staff_holder, Some(CharacterId::SUN_WUKONG));
+    let staff = state.held.staff.as_ref().unwrap();
+    assert_eq!(staff.id, ItemId::JIN_GU_BANG);
+    // 易主——实体转移到妖怪，持有权更新。
+    state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::REZHI_BUDA)
+        .unwrap();
+    assert!(state.held.staff.is_some());
+    assert_eq!(state.held_staff_holder, Some(CharacterId::REZHI_BUDA));
+    let staff = state.held.staff.as_ref().unwrap();
+    assert_eq!(staff.id, ItemId::JIN_GU_BANG);
+    // 释放——实体回归自由身，不销毁。
+    state.drop_item(ItemId::JIN_GU_BANG).unwrap();
+    assert!(state.held.staff.is_none());
+    assert!(state.free_staff.is_some());
+    assert_eq!(state.held_staff_holder, None);
+    // 再次 take_item——复用 free_staff 中的同一实体。
+    state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::TIANZUN)
+        .unwrap();
+    assert!(state.held.staff.is_some());
+    assert_eq!(state.held_staff_holder, Some(CharacterId::TIANZUN));
+}
+
+#[test]
+fn take_item_invalid_ids_rejected() {
+    let mut state = WorldState::new();
+    // 未注册的角色 ID 拒绝 take_item。
+    assert!(state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::UNKNOWN)
+        .is_err());
+    // 未注册的法宝 ID 拒绝 take_item。
+    assert!(state
+        .take_item(ItemId::BODHI_SEED, CharacterId::SUN_WUKONG)
+        .is_err());
+    assert!(state.drop_item(ItemId::BODHI_SEED).is_err());
+}
+
+#[test]
 fn world_state_carries_entity_holders_chapter_90() {
     let mut state = WorldState::new();
     // 独立运行第 90 回前，唐僧须已进入世界状态。

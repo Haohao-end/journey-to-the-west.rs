@@ -53,6 +53,16 @@ impl fmt::Display for CharacterId {
     }
 }
 
+impl CharacterId {
+    /// 未注册的未知角色 ID（仅供测试非法 ID；不用于构造已知角色）。
+    pub const UNKNOWN: Self = Self(100);
+
+    /// 判定角色 ID 是否注册过（合法角色 ID 0..=10）。
+    pub fn is_known(&self) -> bool {
+        matches!(self.as_u32(), 0..=10)
+    }
+}
+
 /// 角色本质（种族/神格）。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CharacterKind {
@@ -100,6 +110,33 @@ pub enum CharacterStatus {
     ReturnToSource,
 }
 
+impl ItemId {
+    /// 判定法宝 ID 是否注册过（非法 id 拒绝一切操作）。
+    pub fn is_known(&self) -> bool {
+        !matches!(
+            self,
+            ItemId::BODHI_SEED | ItemId::LOTUS_SEAT | ItemId::BANZHANG_SHU
+        )
+    }
+}
+
+impl fmt::Display for ItemId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ItemId::JIN_GU_BANG => write!(f, "JIN_GU_BANG"),
+            ItemId::TIANYI_GARABAO => write!(f, "TIANYI_GARABAO"),
+            ItemId::KASAYA => write!(f, "KASAYA"),
+            ItemId::LOTUS_LANTERN => write!(f, "LOTUS_LANTERN"),
+            ItemId::YANGJIU => write!(f, "YANGJIU"),
+            ItemId::PEARL => write!(f, "PEARL"),
+            ItemId::TONGTIAN_JIE => write!(f, "TONGTIAN_JIE"),
+            ItemId::BODHI_SEED => write!(f, "BODHI_SEED"),
+            ItemId::LOTUS_SEAT => write!(f, "LOTUS_SEAT"),
+            ItemId::BANZHANG_SHU => write!(f, "BANZHANG_SHU"),
+        }
+    }
+}
+
 /// 孙悟空毫毛分身——唯一可 Clone 的实体。
 ///
 /// 由 [`SunWukong::clone_wukong`] 产生，只允许 Wukong 实体调用。
@@ -113,7 +150,7 @@ pub struct WukongClone {
 /// 金箍棒实体——原为大禹治水定海神针，后归孙悟空。
 /// 世界内唯一实体：以实体值本身存储，由 `Option::take` 真实转移，
 /// 不通过 [`ItemId`] 间接引用。
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, PartialEq)]
 pub struct GoldenStaff {
     pub id: ItemId,
     pub name: &'static str,
