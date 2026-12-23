@@ -257,6 +257,108 @@ fn take_item_invalid_ids_rejected() {
 }
 
 #[test]
+fn tang_rescue_recovers_alive_status() {
+    let mut state = WorldState::new();
+    state
+        .capture(CharacterId::TANG_SANZANG, CharacterId::REZHI_BUDA)
+        .unwrap();
+    // 唐僧处于捕获状态。
+    let tang = state.held.tang.as_ref().unwrap();
+    assert!(matches!(tang.status, CharacterStatus::Captured { .. }));
+    let original_name = tang.name;
+    // 解救——唐僧恢复 Alive 状态，袈裟回归。
+    state
+        .rescue(CharacterId::TANG_SANZANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    let free = state.free_tang.as_ref().unwrap();
+    assert!(matches!(free.status, CharacterStatus::Alive { .. }));
+    assert!(free.items.is_some());
+    assert_eq!(free.name, original_name);
+    assert!(state.held.tang.is_none());
+}
+
+#[test]
+fn tang_duplicate_rescue_keeps_entity() {
+    let mut state = WorldState::new();
+    state
+        .capture(CharacterId::TANG_SANZANG, CharacterId::REZHI_BUDA)
+        .unwrap();
+    state
+        .rescue(CharacterId::TANG_SANZANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    // 重复解救——自由身槽位不应被覆盖。
+    state
+        .rescue(CharacterId::TANG_SANZANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    assert!(state.free_tang.is_some());
+    let free = state.free_tang.as_ref().unwrap();
+    assert!(matches!(free.status, CharacterStatus::Alive { .. }));
+    // held 保持为空。
+    assert!(state.held.tang.is_none());
+}
+
+#[test]
+fn staff_duplicate_drop_keeps_entity() {
+    let mut state = WorldState::new();
+    state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    state.drop_item(ItemId::JIN_GU_BANG).unwrap();
+    assert!(state.free_staff.is_some());
+    assert!(state.held.staff.is_none());
+    // 金箍棒已处于自由身：后续重复 drop_item 不得重新消费该槽位。
+    state.drop_item(ItemId::JIN_GU_BANG).unwrap();
+    assert!(state.free_staff.is_some());
+    assert!(state.held.staff.is_none());
+}
+
+#[test]
+fn staff_take_item_rejects_mismatched_entity() {
+    let mut state = WorldState::new();
+    // 已持有金箍棒时，再请求其他法宝——实体 ID 不一致，拒绝冒充。
+    state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::SUN_WUKONG)
+        .unwrap();
+    for wrong in [
+        ItemId::TIANYI_GARABAO,
+        ItemId::KASAYA,
+        ItemId::LOTUS_LANTERN,
+        ItemId::YANGJIU,
+        ItemId::PEARL,
+        ItemId::TONGTIAN_JIE,
+    ] {
+        assert!(state.take_item(wrong, CharacterId::REZHI_BUDA).is_err());
+    }
+    // 金箍棒仍归悟空持有，未被覆盖。
+    assert_eq!(state.held_staff_holder, Some(CharacterId::SUN_WUKONG));
+}
+
+#[test]
+fn staff_take_item_invalid_ids_rejected() {
+    let mut state = WorldState::new();
+    // 未注册的角色 ID 拒绝 take_item。
+    assert!(state
+        .take_item(ItemId::JIN_GU_BANG, CharacterId::UNKNOWN)
+        .is_err());
+    // 未注册的法宝 ID 拒绝 take_item。
+    assert!(state
+        .take_item(ItemId::BODHI_SEED, CharacterId::SUN_WUKONG)
+        .is_err());
+    assert!(state.drop_item(ItemId::BODHI_SEED).is_err());
+    // 已注册的其他法宝不得被错误识别为金箍棒。
+    for wrong in [
+        ItemId::TIANYI_GARABAO,
+        ItemId::KASAYA,
+        ItemId::LOTUS_LANTERN,
+        ItemId::YANGJIU,
+        ItemId::PEARL,
+        ItemId::TONGTIAN_JIE,
+    ] {
+        assert!(state.take_item(wrong, CharacterId::SUN_WUKONG).is_err());
+    }
+}
+
+#[test]
 fn world_state_carries_entity_holders_chapter_90() {
     let mut state = WorldState::new();
     // 独立运行第 90 回前，唐僧须已进入世界状态。

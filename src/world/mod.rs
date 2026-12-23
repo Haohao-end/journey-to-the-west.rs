@@ -103,6 +103,13 @@ impl WorldState {
                 Character::name_of(by)
             ));
         }
+        // held 必须是被操作的唐僧本体——其他已注册角色不得被错误识别为唐僧。
+        if held != CharacterId::TANG_SANZANG {
+            return Err(format!(
+                "capture 失败：持有者 {} 不是唐僧，无法按唐僧实体转移",
+                Character::name_of(held)
+            ));
+        }
         // 优先复用 free_tang（解救后回归自由身的实体），
         // 而非重建——实体从 free_tang 取回，再入池前标记为 `by` 捕获。
         let mut tang = self.free_tang.take().unwrap_or_else(|| {
@@ -133,8 +140,12 @@ impl WorldState {
                 Character::name_of(by)
             ));
         }
-        // 实体归还自由身——持久化，不销毁、不重建。
-        self.free_tang = self.held.tang.take();
+        // 实体归还自由身——仅在确实取回实体时更新 free_tang（防止重复 rescue 覆盖已有实体）。
+        // 同时恢复唐僧 Alive 状态（复用 Character::rescued_by）。
+        if let Some(mut tang) = self.held.tang.take() {
+            tang.rescued_by(by);
+            self.free_tang = Some(tang);
+        }
         Ok(())
     }
 
@@ -152,15 +163,33 @@ impl WorldState {
         }
         // 易主必须转移同一实体：优先复用 held.staff（当前持有者失去），
         // 否则复用 free_staff（释放后持久化的），否则新建。
-        let staff = self
-            .held
-            .staff
-            .take()
-            .or_else(|| self.free_staff.take())
-            .unwrap_or(GoldenStaff {
-                id: item,
-                name: "如意金箍棒",
-            });
+        // held.staff 实体必须与请求的法宝 ID 一致——其他法宝不得被错误识别为金箍棒。
+        let staff = match self.held.staff.take() {
+            Some(existing) if existing.id == item => existing,
+            Some(existing) => {
+                // 实体 ID 与请求法宝不一致——实体保留在 held，不得以其他法宝冒充金箍棒。
+                let name = existing.name;
+                self.held.staff = Some(existing);
+                return Err(format!(
+                    "take_item 失败：当前持有实体是 {}，请求的法宝 {:?} 不是金箍棒",
+                    name, item
+                ));
+            }
+            None => {
+                // held 与 free_staff 均空——金箍棒首次入持有者。
+                // 其他法宝不得被错误识别为金箍棒——仅允许 JIN_GU_BANG。
+                if item != ItemId::JIN_GU_BANG {
+                    return Err(format!(
+                        "take_item 失败：法宝 {:?} 不是金箍棒，不得以其他法宝冒充",
+                        item
+                    ));
+                }
+                self.free_staff.take().unwrap_or(GoldenStaff {
+                    id: item,
+                    name: "如意金箍棒",
+                })
+            }
+        };
         self.held.staff = Some(staff);
         self.held_staff_holder = Some(by);
         Ok(())
@@ -174,9 +203,11 @@ impl WorldState {
             return Err(format!("drop_item 失败：法宝 {:?} 是未注册的 ID", item));
         }
         let _ = item;
-        // 实体回归自由身——不得销毁。
-        self.free_staff = self.held.staff.take();
-        self.held_staff_holder = None;
+        // 实体回归自由身——仅在确实取回实体时更新 free_staff（防止重复 drop 覆盖已有实体）。
+        if let Some(staff) = self.held.staff.take() {
+            self.free_staff = Some(staff);
+            self.held_staff_holder = None;
+        }
         Ok(())
     }
 
