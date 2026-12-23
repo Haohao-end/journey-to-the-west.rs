@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Journey to the West — 100 chapters rewritten in Rust. Sun Wukong, Tang Sanzang, and the Eighty-One Tribulations.">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#0d0b09">
 <title>Journey to the West Rust — 西游记 Rust 重制版</title>
 <style>
   :root {
-    --ink: #100f0f;
-    --paper: #faf9f6;
-    --faint: #8d8a84;
-    --line: rgba(16,15,15,.10);
+    --ink: #f2ecdc;
+    --paper: #0d0b09;
+    --gold: #c8995a;
+    --gold-ink: #a8763e;
+    --faint: #7f7763;
+    --line: rgba(200,153,90,.12);
     --size: clamp(1.5rem, 4.2vw, 3.5rem);
     --baseline: clamp(1.05rem, 1.9vw, 1.25rem);
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
@@ -39,7 +41,7 @@
   .eyebrow {
     font-size: .82rem;
     letter-spacing: .16em;
-    color: var(--faint);
+    color: var(--gold);
     text-transform: uppercase;
     margin-bottom: 1.6rem;
   }
@@ -53,7 +55,7 @@
   .subtitle {
     font-size: clamp(1.12rem, 2.2vw, 1.45rem);
     line-height: 1.45;
-    color: #3d3a35;
+    color: #c8c0aa;
     max-width: 60ch;
   }
   hr {
@@ -81,13 +83,14 @@
     font-size: .92rem;
     transition: color .2s;
   }
-  nav a:hover { color: var(--ink); }
+  nav a:hover { color: var(--gold); }
 
   .section-title {
     font-size: 1.55rem;
     font-weight: 700;
     margin-bottom: 2rem;
     letter-spacing: -.01em;
+    color: var(--gold);
   }
   .p { padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
   .p:last-child { border-bottom: none; }
@@ -99,7 +102,7 @@
     font-variant-numeric: tabular-nums;
   }
   .p h3 { font-size: 1.18rem; font-weight: 650; line-height: 1.35; margin-bottom: .9rem; }
-  .p p { max-width: 64ch; color: #3d3a35; }
+  .p p { max-width: 64ch; color: #c8c0aa; }
 
   /* Chapter list */
   .chapters {
@@ -117,6 +120,7 @@
     align-items: baseline;
     transition: background .2s;
   }
+  .chapter-item:hover { background: rgba(200,153,90,.03); }
   .chapter-item:last-child { border-bottom: none; }
   .chapter-no {
     font-size: .78rem;
@@ -140,10 +144,11 @@
     gap: 1rem;
     align-items: baseline;
   }
+  .trib-item:hover { background: rgba(200,153,90,.03); }
   .trib-item:last-child { border-bottom: none; }
   .trib-no {
     font-size: .78rem;
-    color: var(--faint);
+    color: var(--gold);
     font-variant-numeric: tabular-nums;
     text-align: right;
     padding-top: .15rem;
@@ -183,6 +188,7 @@
     letter-spacing: -.02em;
     line-height: 1.1;
     margin-bottom: .4rem;
+    color: var(--gold);
   }
   .stat-label {
     font-size: .85rem;
@@ -191,8 +197,8 @@
   }
 
   footer.page { color: var(--faint); font-size: .88rem; padding: 3rem 0 2rem; }
-  footer a { color: #5a5650; text-decoration: none; }
-  footer a:hover { color: var(--ink); }
+  footer a { color: #7f7763; text-decoration: none; }
+  footer a:hover { color: var(--gold); }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -248,7 +254,7 @@
 
     <section aria-labelledby="tribulations-title">
       <h2 class="section-title" id="tribulations-title" translate="no">Tribulations</h2>
-      <p style="color:#3d3a35; margin-bottom:1.2rem; max-width:64ch">The Eighty-One Tribulations (八十一难) recorded in Chapter 89's 揭谛簿. Each entry links back to the chapter where it unfolded.</p>
+      <p style="color:#c8c0aa; margin-bottom:1.2rem; max-width:64ch">The Eighty-One Tribulations (八十一难) recorded in Chapter 89's 揭谛簿. Each entry links back to the chapter where it unfolded.</p>
       <div id="tribulations-list" role="list"></div>
     </section>
   </main>
@@ -394,7 +400,7 @@
     {"id": 21, "chapter": 29, "title": "黑松林失散", "brief": "黄袍怪抓走唐僧，八戒去请悟空。"},
     {"id": 22, "chapter": 29, "title": "寶象國捎書", "brief": "百花羞公主捎书求救，唐僧至宝象国。"},
     {"id": 23, "chapter": 30, "title": "金鑾殿變虎", "brief": "唐僧在宝象国金殿被黄袍怪变成猛虎。"},
-    {"id": 24, "chapter": 31, "title": "平頂山逢魔", "brief": "平顶山金角银角大王，设下重重法宝。"},
+    {"id": 24, "chapter": 32, "title": "平頂山逢魔", "brief": "平顶山金角银角大王，设下重重法宝。"},
     {"id": 25, "chapter": 32, "title": "蓮花洞高懸", "brief": "莲花洞中唐僧被缚，悟空智取。"},
     {"id": 26, "chapter": 33, "title": "烏雞國救主", "brief": "乌鸡国国王托梦，悟空救活国王。"},
     {"id": 27, "chapter": 34, "title": "被魔化身", "brief": "红孩儿化身菩萨，骗取唐僧信任。"},
