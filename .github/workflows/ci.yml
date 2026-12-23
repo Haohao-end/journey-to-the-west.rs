@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # fault_inject.sh needs full history for `git archive <sha> -- <file>`.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-
+
+      - name: git check — no build artifacts in the index
+        run: |
+          git ls-files | grep -qE '^target/' && { echo 'ERROR: target/ must not be tracked by git'; git ls-files | grep -E '^target/' | head -20; exit 1; } || echo 'OK: no target/ in git index'
+
+      - name: cargo build --release
+        run: cargo build --release
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy -- -D warnings
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: cargo test
+        run: cargo test --all-features
+
+      - name: cargo test --doc
+        run: cargo test --doc
+
+      - name: acceptance.sh — full gate
+        run: bash scripts/acceptance.sh --full
+
+      - name: cargo run --all
+        run: cargo run -- --all
